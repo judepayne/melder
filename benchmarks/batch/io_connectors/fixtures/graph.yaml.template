@@ -1,0 +1,53 @@
+job:
+  name: native_phase1_graph
+datasets:
+  a:
+    path: ${FIXTURES}/a.csv
+    id_field: a_id
+  b:
+    path: ${FIXTURES}/b.csv
+    id_field: b_id
+cross_map:
+  backend: local
+  path: ${RUN}/crossmap.csv
+  a_id_field: a_id
+  b_id_field: b_id
+embeddings:
+  model: all-MiniLM-L6-v2
+  a_cache_dir: ${RUN}/cache-a
+  b_cache_dir: ${RUN}/cache-b
+vector_backend: flat
+blocking:
+  enabled: true
+  operator: and
+  fields:
+    - field_a: country
+      field_b: country
+top_n: 4
+bm25_fields:
+  - field_a: name
+    field_b: name
+match_fields:
+  - method: bm25
+    weight: 0.0
+  - field_a: name
+    field_b: name
+    method: fuzzy
+    scorer: ratio
+    weight: 0.8
+  - field_a: country
+    field_b: country
+    method: exact
+    weight: 0.2
+thresholds:
+  auto_match: 0.90
+  review_floor: 0.60
+batch:
+  assignment:
+    strategy: graph
+scoring_log:
+  enabled: true
+  compression: none
+output:
+  csv_dir_path: ${RUN}/output
+  db_path: ${RUN}/output.sqlite

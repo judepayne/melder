@@ -1,0 +1,10 @@
+a_id,b_id,field_a,field_b,method,score,weight
+a1,b1,bm25,bm25,bm25,1.0,0.0
+a1,b1,name,name,fuzzy,1.0,0.8
+a1,b1,country,country,exact,1.0,0.2
+a2,b2,bm25,bm25,bm25,1.0,0.0
+a2,b2,name,name,fuzzy,0.96,0.8
+a2,b2,country,country,exact,1.0,0.2
+a3,b3,bm25,bm25,bm25,1.0,0.0
+a3,b3,name,name,fuzzy,0.6666666666666667,0.8
+a3,b3,country,country,exact,1.0,0.2

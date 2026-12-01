@@ -1,0 +1,8 @@
+{
+  "source": "/tmp/melder-io-baseline.r3Ce1t",
+  "target": "/tmp/melder-io-baseline.r3Ce1t-private-target",
+  "work": "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj",
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "binary_sha256": "d159d21208e27557e177d374ce6cc672498d525ba3c3965139a2e1d91783892c",
+  "lock_sha256": "ab1849f9838f240da206986a18dfa64d760b0197fe9846b562b7f726e90bd2d1"
+}

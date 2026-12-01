@@ -1,0 +1,1 @@
+Error: meld export is for live mode. Batch mode already writes output files directly via meld run.

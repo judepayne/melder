@@ -1,0 +1,24 @@
+[2m2026-12-01T09:47:05.790521Z[0m [32m INFO[0m WAL opened for writing [3mpath[0m[2m=[0m/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/greedy/output/native_phase1_greedy.match_log_20261201T094705Z_000001.ndjson
+[2m2026-12-01T09:47:05.790642Z[0m [32m INFO[0m scoring log opened [3mpath[0m[2m=[0m/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/greedy/output/scores.native_phase1_greedy.match_log_20261201T094705Z_000001.scoring_log.ndjson [3mzstd[0m[2m=[0mfalse
+[2m2026-12-01T09:47:05.790689Z[0m [32m INFO[0m BM25 index build complete [3ma_records[0m[2m=[0m4 [3melapsed_ms[0m[2m=[0m"0.0"
+[2m2026-12-01T09:47:05.790761Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m1 [3mtotal[0m[2m=[0m1 [3mrate[0m[2m=[0m"14760" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T09:47:05.795397Z[0m [32m INFO[0m batch match log written [3mpath[0m[2m=[0m/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/greedy/output/native_phase1_greedy.match_log_20261201T094705Z_000001.ndjson
+[2m2026-12-01T09:47:05.795963Z[0m [32m INFO[0m WAL replayed legacy file [3mevents[0m[2m=[0m6 [3mpath[0m[2m=[0m/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/greedy/output/native_phase1_greedy.match_log_20261201T094705Z_000001.ndjson
+[2m2026-12-01T09:47:05.796041Z[0m [32m INFO[0m scoring log read [3mpath[0m[2m=[0m/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/greedy/output/scores.native_phase1_greedy.match_log_20261201T094705Z_000001.scoring_log.ndjson [3mfield_scores[0m[2m=[0m0 [3mcandidates[0m[2m=[0m0
+[2m2026-12-01T09:47:05.796301Z[0m [32m INFO[0m CSV output written [3mrelationships[0m[2m=[0m1 [3munmatched[0m[2m=[0m0 [3mfield_scores[0m[2m=[0m0 [3mdir[0m[2m=[0m/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/greedy/output
+[2m2026-12-01T09:47:05.804517Z[0m [32m INFO[0m SQLite DB written [3mpath[0m[2m=[0m/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/greedy/output.sqlite [3ma_records[0m[2m=[0m4 [3mb_records[0m[2m=[0m1 [3mrelationships[0m[2m=[0m1
+
+Batch matching complete:
+  Total B records: 1
+  Skipped (crossmap): 0
+  Auto-matched: 0
+  Review:       1
+  No match:     0
+  Scoring time: 0.0s
+  Total elapsed:0.0s
+  Throughput:   9581 records/sec
+
+Output files:
+  relationships: /var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/greedy/output/relationships.csv (1 rows)
+  unmatched:     /var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/greedy/output/unmatched.csv (0 rows)
+  database:      /var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/greedy/output.sqlite

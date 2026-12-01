@@ -1,0 +1,6 @@
+Initializing encoder pool (model=all-MiniLM-L6-v2, pool_size=1, device=cpu)...
+Encoder ready (dim=384), took 0.1s
+Loaded dataset A: 4 records in 0.0s
+State loaded in 0.1s (A: 4 records)
+Loaded 4 B records in 0.0s
+Batch graph log: /var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/greedy/full/output/native_phase1_greedy.match_log_20261201T094705Z_000001.ndjson

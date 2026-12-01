@@ -1,0 +1,10 @@
+Config valid: job="native_phase1_greedy"
+  datasets: A=/Users/jude/Library/CloudStorage/Dropbox/Projects/work/melder/benchmarks/batch/io_connectors/fixtures/a.csv, B=/Users/jude/Library/CloudStorage/Dropbox/Projects/work/melder/benchmarks/batch/io_connectors/fixtures/b.csv
+  match_fields: 3 fields
+  thresholds: auto_match=0.9, review_floor=0.6
+  blocking: enabled=true
+  top_n: 4
+  vector_backend: flat
+  encoder_pool_size: 1
+  required_fields_a: ["a_id", "country", "name"]
+  required_fields_b: ["b_id", "country", "name"]

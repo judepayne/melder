@@ -33,19 +33,35 @@ const WEIGHT_SUM_EPSILON: f64 = 0.01;
 
 /// Validate a match-mode config (batch or live).
 pub(crate) fn validate(cfg: &Config) -> Result<(), ConfigError> {
-    // Match-mode specific checks
-    validate_dataset(&cfg.datasets.a, "datasets.a")?;
-    validate_dataset(&cfg.datasets.b, "datasets.b")?;
+    validate_with_bindings(cfg, true)
+}
 
-    // cross_map
-    require_one_of(&cfg.cross_map.backend, VALID_BACKENDS, "cross_map.backend")?;
-    if cfg.cross_map.backend == "local" && cfg.cross_map.path.as_deref().unwrap_or("").is_empty() {
-        return Err(ConfigError::MissingField {
-            field: "cross_map.path".into(),
-        });
+/// Validate matching semantics without requiring filesystem bindings.
+pub(crate) fn validate_native(cfg: &Config) -> Result<(), ConfigError> {
+    validate_with_bindings(cfg, false)
+}
+
+fn validate_with_bindings(cfg: &Config, files: bool) -> Result<(), ConfigError> {
+    if files {
+        // Match-mode specific checks
+        validate_dataset(&cfg.datasets.a, "datasets.a")?;
+        validate_dataset(&cfg.datasets.b, "datasets.b")?;
+
+        // cross_map
+        require_one_of(&cfg.cross_map.backend, VALID_BACKENDS, "cross_map.backend")?;
+        if cfg.cross_map.backend == "local"
+            && cfg.cross_map.path.as_deref().unwrap_or("").is_empty()
+        {
+            return Err(ConfigError::MissingField {
+                field: "cross_map.path".into(),
+            });
+        }
+        require_non_empty(&cfg.cross_map.a_id_field, "cross_map.a_id_field")?;
+        require_non_empty(&cfg.cross_map.b_id_field, "cross_map.b_id_field")?;
+    } else {
+        require_non_empty(&cfg.datasets.a.id_field, "datasets.a.id_field")?;
+        require_non_empty(&cfg.datasets.b.id_field, "datasets.b.id_field")?;
     }
-    require_non_empty(&cfg.cross_map.a_id_field, "cross_map.a_id_field")?;
-    require_non_empty(&cfg.cross_map.b_id_field, "cross_map.b_id_field")?;
 
     // common_id_field symmetry
     let a_common = cfg.datasets.a.common_id_field.as_deref().unwrap_or("");
@@ -64,7 +80,8 @@ pub(crate) fn validate(cfg: &Config) -> Result<(), ConfigError> {
     }
 
     // output: at least one destination
-    if cfg.output.csv_dir_path.is_none()
+    if files
+        && cfg.output.csv_dir_path.is_none()
         && cfg.output.parquet_dir_path.is_none()
         && cfg.output.db_path.is_none()
     {
@@ -119,9 +136,11 @@ pub(crate) fn validate(cfg: &Config) -> Result<(), ConfigError> {
     }
 
     // Shared checks
-    validate_common(cfg)?;
-    validate_scratch(cfg, None)?;
-    validate_live_outputs(cfg, None)?;
+    validate_common(cfg, files)?;
+    if files {
+        validate_scratch(cfg, None)?;
+        validate_live_outputs(cfg, None)?;
+    }
 
     Ok(())
 }
@@ -130,7 +149,7 @@ pub(crate) fn validate(cfg: &Config) -> Result<(), ConfigError> {
 // Shared validation (called by both match and enroll)
 // ---------------------------------------------------------------------------
 
-fn validate_common(cfg: &Config) -> Result<(), ConfigError> {
+fn validate_common(cfg: &Config, files: bool) -> Result<(), ConfigError> {
     if cfg.batch.assignment.mode.is_some()
         && cfg.batch.assignment.strategy == BatchAssignmentStrategy::Greedy
     {
@@ -161,11 +180,13 @@ fn validate_common(cfg: &Config) -> Result<(), ConfigError> {
     }
 
     // embeddings: exactly one of `model` / `remote_encoder_cmd`
-    validate_embeddings_source(
-        &cfg.embeddings.model,
-        cfg.embeddings.remote_encoder_cmd.as_deref(),
-    )?;
-    require_non_empty(&cfg.embeddings.a_cache_dir, "embeddings.a_cache_dir")?;
+    if files {
+        validate_embeddings_source(
+            &cfg.embeddings.model,
+            cfg.embeddings.remote_encoder_cmd.as_deref(),
+        )?;
+        require_non_empty(&cfg.embeddings.a_cache_dir, "embeddings.a_cache_dir")?;
+    }
 
     // at least one match field
     if cfg.match_fields.is_empty() {

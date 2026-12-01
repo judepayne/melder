@@ -1,0 +1,8 @@
+[2m2026-12-01T09:47:05.620664Z[0m [32m INFO[0m scoring log read [3mpath[0m[2m=[0m/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/graph/full/output/scores.native_phase1_graph.graph.match_log_20261201T094705Z_000001.scoring_log.ndjson [3mfield_scores[0m[2m=[0m0 [3mcandidates[0m[2m=[0m0
+[2m2026-12-01T09:47:05.620979Z[0m [32m INFO[0m CSV output written [3mrelationships[0m[2m=[0m3 [3munmatched[0m[2m=[0m1 [3mfield_scores[0m[2m=[0m0 [3mdir[0m[2m=[0m/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/graph/full/export
+[2m2026-12-01T09:47:05.631480Z[0m [32m INFO[0m SQLite DB written [3mpath[0m[2m=[0m/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/graph/full/output.sqlite [3ma_records[0m[2m=[0m4 [3mb_records[0m[2m=[0m4 [3mrelationships[0m[2m=[0m3
+Export complete (build pipeline):
+  relationships.csv: 2 matches + 1 review
+  unmatched.csv:     1 records
+  database:          /var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/graph/full/output.sqlite
+  elapsed:           0.0s

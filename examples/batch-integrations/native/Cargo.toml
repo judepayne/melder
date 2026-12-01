@@ -1,0 +1,15 @@
+[package]
+name = "melder-native-example"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[features]
+default = ["melder/default"]
+
+[dependencies]
+melder = { path = "../../..", default-features = false }
+csv = "1"
+serde_yaml = "0.9"

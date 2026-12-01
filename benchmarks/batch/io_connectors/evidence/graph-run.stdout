@@ -1,0 +1,27 @@
+[2m2026-12-01T09:47:05.575183Z[0m [32m INFO[0m WAL opened for writing [3mpath[0m[2m=[0m/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/graph/full/output/native_phase1_graph.graph.match_log_20261201T094705Z_000001.ndjson
+[2m2026-12-01T09:47:05.575290Z[0m [32m INFO[0m scoring log opened [3mpath[0m[2m=[0m/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/graph/full/output/scores.native_phase1_graph.graph.match_log_20261201T094705Z_000001.scoring_log.ndjson [3mzstd[0m[2m=[0mfalse
+[2m2026-12-01T09:47:05.579618Z[0m [32m INFO[0m BM25 index build complete [3ma_records[0m[2m=[0m4 [3melapsed_ms[0m[2m=[0m"0.0"
+[2m2026-12-01T09:47:05.579719Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m4 [3mtotal[0m[2m=[0m4 [3mrate[0m[2m=[0m"50607" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T09:47:05.588801Z[0m [32m INFO[0m scoring log read [3mpath[0m[2m=[0m/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/graph/full/output/scores.native_phase1_graph.graph.match_log_20261201T094705Z_000001.scoring_log.ndjson [3mfield_scores[0m[2m=[0m0 [3mcandidates[0m[2m=[0m0
+[2m2026-12-01T09:47:05.589052Z[0m [32m INFO[0m CSV output written [3mrelationships[0m[2m=[0m3 [3munmatched[0m[2m=[0m1 [3mfield_scores[0m[2m=[0m0 [3mdir[0m[2m=[0m/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/graph/full/output
+[2m2026-12-01T09:47:05.597539Z[0m [32m INFO[0m SQLite DB written [3mpath[0m[2m=[0m/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/graph/full/output.sqlite [3ma_records[0m[2m=[0m4 [3mb_records[0m[2m=[0m4 [3mrelationships[0m[2m=[0m3
+
+Batch matching complete:
+  Total B records: 4
+  Skipped (crossmap): 0
+  Auto-matched: 2
+  Review:       1
+  No match:     1
+  Batch assignment: graph (approximate)
+  Groups: 2 exact · 0 approximate · largest: 2 records
+  Retained edges: 2 · fixed pairs: 0
+  Graph solver time: 0.000054s
+  Result: optimal over all retained eligible pairs.
+  Scoring time: 0.0s
+  Total elapsed:0.0s
+  Throughput:   28606 records/sec
+
+Output files:
+  relationships: /var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/graph/full/output/relationships.csv (3 rows)
+  unmatched:     /var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/graph/full/output/unmatched.csv (1 rows)
+  database:      /var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/graph/full/output.sqlite

@@ -1,0 +1,9 @@
+Dry run:
+  A records:       4
+  B records:       4
+  Limit:           none
+  Already mapped:  0
+  Would process:   ~4
+  Output:
+    csv_dir:   /var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/graph/output
+    db_path:   /var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/graph/output.sqlite

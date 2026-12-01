@@ -1,0 +1,2 @@
+b_id,a_id,score,relationship_type,reason,rank,country,name
+b1,a1,1.0000,match,graph_assignment,1,GB,Alpha Trading

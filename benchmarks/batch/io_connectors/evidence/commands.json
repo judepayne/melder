@@ -1,0 +1,220 @@
+[
+  {
+    "label": "build",
+    "argv": [
+      "cargo",
+      "build",
+      "--locked",
+      "--release",
+      "--manifest-path",
+      "/tmp/melder-io-baseline.r3Ce1t/Cargo.toml",
+      "--target-dir",
+      "/tmp/melder-io-baseline.r3Ce1t-private-target"
+    ],
+    "cwd": "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj",
+    "exit": 0
+  },
+  {
+    "label": "rustc",
+    "argv": [
+      "rustc",
+      "-Vv"
+    ],
+    "cwd": "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj",
+    "exit": 0
+  },
+  {
+    "label": "cargo",
+    "argv": [
+      "cargo",
+      "-V"
+    ],
+    "cwd": "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj",
+    "exit": 0
+  },
+  {
+    "label": "graph-validate",
+    "argv": [
+      "/tmp/melder-io-baseline.r3Ce1t-private-target/release/meld",
+      "validate",
+      "-c",
+      "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/graph/config.yaml"
+    ],
+    "cwd": "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj",
+    "exit": 0
+  },
+  {
+    "label": "graph-dry-run",
+    "argv": [
+      "/tmp/melder-io-baseline.r3Ce1t-private-target/release/meld",
+      "run",
+      "-c",
+      "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/graph/config.yaml",
+      "--dry-run"
+    ],
+    "cwd": "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj",
+    "exit": 0
+  },
+  {
+    "label": "graph-failed-export",
+    "argv": [
+      "/tmp/melder-io-baseline.r3Ce1t-private-target/release/meld",
+      "export",
+      "-c",
+      "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/graph/config.yaml",
+      "-o",
+      "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/graph/missing-export"
+    ],
+    "cwd": "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj",
+    "exit": 1
+  },
+  {
+    "label": "graph-limit",
+    "argv": [
+      "/tmp/melder-io-baseline.r3Ce1t-private-target/release/meld",
+      "run",
+      "-c",
+      "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/graph/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj",
+    "exit": 0
+  },
+  {
+    "label": "graph-run",
+    "argv": [
+      "/tmp/melder-io-baseline.r3Ce1t-private-target/release/meld",
+      "run",
+      "-c",
+      "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/graph/config.yaml"
+    ],
+    "cwd": "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj",
+    "exit": 0
+  },
+  {
+    "label": "graph-export-without-log-selection",
+    "argv": [
+      "/tmp/melder-io-baseline.r3Ce1t-private-target/release/meld",
+      "export",
+      "-c",
+      "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/graph/config.yaml",
+      "-o",
+      "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/graph/full/unselected-export"
+    ],
+    "cwd": "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj",
+    "exit": 1
+  },
+  {
+    "label": "graph-completed-export",
+    "argv": [
+      "/tmp/melder-io-baseline.r3Ce1t-private-target/release/meld",
+      "export",
+      "-c",
+      "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/graph/config.yaml",
+      "-o",
+      "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/graph/full/export"
+    ],
+    "cwd": "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj",
+    "exit": 0
+  },
+  {
+    "label": "graph-incomplete-export",
+    "argv": [
+      "/tmp/melder-io-baseline.r3Ce1t-private-target/release/meld",
+      "export",
+      "-c",
+      "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/graph/config.yaml",
+      "-o",
+      "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/graph/full/incomplete-export"
+    ],
+    "cwd": "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj",
+    "exit": 1
+  },
+  {
+    "label": "greedy-validate",
+    "argv": [
+      "/tmp/melder-io-baseline.r3Ce1t-private-target/release/meld",
+      "validate",
+      "-c",
+      "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/greedy/config.yaml"
+    ],
+    "cwd": "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj",
+    "exit": 0
+  },
+  {
+    "label": "greedy-dry-run",
+    "argv": [
+      "/tmp/melder-io-baseline.r3Ce1t-private-target/release/meld",
+      "run",
+      "-c",
+      "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/greedy/config.yaml",
+      "--dry-run"
+    ],
+    "cwd": "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj",
+    "exit": 0
+  },
+  {
+    "label": "greedy-failed-export",
+    "argv": [
+      "/tmp/melder-io-baseline.r3Ce1t-private-target/release/meld",
+      "export",
+      "-c",
+      "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/greedy/config.yaml",
+      "-o",
+      "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/greedy/missing-export"
+    ],
+    "cwd": "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj",
+    "exit": 1
+  },
+  {
+    "label": "greedy-limit",
+    "argv": [
+      "/tmp/melder-io-baseline.r3Ce1t-private-target/release/meld",
+      "run",
+      "-c",
+      "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/greedy/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj",
+    "exit": 0
+  },
+  {
+    "label": "greedy-run",
+    "argv": [
+      "/tmp/melder-io-baseline.r3Ce1t-private-target/release/meld",
+      "run",
+      "-c",
+      "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/greedy/config.yaml"
+    ],
+    "cwd": "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj",
+    "exit": 0
+  },
+  {
+    "label": "greedy-export-without-log-selection",
+    "argv": [
+      "/tmp/melder-io-baseline.r3Ce1t-private-target/release/meld",
+      "export",
+      "-c",
+      "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/greedy/config.yaml",
+      "-o",
+      "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/greedy/full/unselected-export"
+    ],
+    "cwd": "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj",
+    "exit": 1
+  },
+  {
+    "label": "greedy-completed-export",
+    "argv": [
+      "/tmp/melder-io-baseline.r3Ce1t-private-target/release/meld",
+      "export",
+      "-c",
+      "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/greedy/config.yaml",
+      "-o",
+      "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj/greedy/full/export"
+    ],
+    "cwd": "/var/folders/g6/zfm6_wzj20g4dq7x42bv4_l40000gn/T/melder-io-evidence-8uzbr5xj",
+    "exit": 0
+  }
+]

@@ -99,6 +99,7 @@ pub struct Config {
     pub cross_map: CrossMapConfig,
     #[serde(default)]
     pub exclusions: ExclusionsConfig,
+    #[serde(default)]
     pub embeddings: EmbeddingsConfig,
     #[serde(default)]
     pub blocking: BlockingConfig,
