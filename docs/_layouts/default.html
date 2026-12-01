@@ -104,19 +104,16 @@ body {
 .content table {
   width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 0.9rem;
 }
+.content.prose-tables table { max-width: 68ch; }
 .content th {
   font-family: var(--font-display); font-weight: 600; text-align: left;
   padding: 10px 12px; border-bottom: 2px solid var(--accent); background: var(--bg-warm);
-  white-space: nowrap;
 }
 .content td {
   padding: 8px 12px; border-bottom: 1px solid var(--border-light);
 }
-.content td:first-child {
-  white-space: nowrap;
-}
-.content td:nth-child(2) {
-  white-space: nowrap;
+.content th, .content td {
+  white-space: normal; overflow-wrap: anywhere; vertical-align: top;
 }
 .content tr:hover td { background: var(--accent-light); }
 
@@ -173,7 +170,7 @@ body {
   </div>
 </nav>
 
-<main class="content">
+<main class="content{% if page.prose_tables %} prose-tables{% endif %}">
   {{ content }}
 </main>
 
