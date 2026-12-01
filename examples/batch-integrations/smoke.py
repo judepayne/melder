@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Run against a packaged meld, from an isolated directory; never fetch a model."""
 import argparse
+from contextlib import closing
 import io
 import json
 import os
@@ -26,7 +27,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="melder-io-") as work:
         root = Path(work)
         database = root / "input.sqlite"
-        with sqlite3.connect(database) as db:
+        with closing(sqlite3.connect(database)) as db, db:
             for side in ("a", "b"):
                 db.execute(f"CREATE TABLE {side}(id TEXT, name TEXT)")
                 db.execute(f"INSERT INTO {side} VALUES (?, ?)", (side + "1", "Acme Limited"))
@@ -48,7 +49,7 @@ def main():
         path = root / "job.yaml"
         path.write_text(json.dumps(config), encoding="utf-8")
         subprocess.run([str(meld), "run", "--config", str(path)], cwd=root, check=True)
-        with sqlite3.connect(root / "output.sqlite") as db:
+        with closing(sqlite3.connect(root / "output.sqlite")) as db:
             assert db.execute("SELECT a_id,b_id FROM relationships").fetchall() == [("a1", "b1")]
         print("PASS packaged meld SQLite A/B -> relationships")
         stream = io.BytesIO()
@@ -76,7 +77,7 @@ def main():
             caller = root / 'caller'
             caller.mkdir()
             subprocess.run([str(meld), 'run', '--config', str(path)], cwd=caller, check=True)
-            with sqlite3.connect(root / 'compiled.sqlite') as db:
+            with closing(sqlite3.connect(root / 'compiled.sqlite')) as db:
                 assert db.execute('SELECT a_id,b_id FROM relationships').fetchall() == [('a1', 'b1')]
             print("PASS compiled Arrow command")
         assert len(list(strict_batches(io.BytesIO(raw)))) == 1
@@ -91,7 +92,7 @@ def main():
         env = dict(os.environ, MELDER_IO_VERSION="1", MELDER_IO_ROLE="sink", MELDER_IO_DATASET="relationships", MELDER_IO_RUN_ID="abort-test")
         failed = subprocess.run([sys.executable, str(HERE / "python/sqlite_connector.py"), str(abort_db)], input=raw[:-8], env=env, cwd=root, capture_output=True)
         assert failed.returncode != 0
-        with sqlite3.connect(abort_db) as db:
+        with closing(sqlite3.connect(abort_db)) as db:
             assert db.execute("SELECT count(*) FROM sqlite_master WHERE name='relationships'").fetchone()[0] == 0
         print("PASS strict EOS and transactional abort")
 

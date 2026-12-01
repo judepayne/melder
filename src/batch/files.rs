@@ -780,26 +780,31 @@ fn command_sinks(
     cwd: &Path,
     run_id: &str,
 ) -> anyhow::Result<Vec<Box<dyn crate::batch::io::BatchSink>>> {
-    #[allow(unused_mut)]
-    let mut sinks: Vec<Box<dyn crate::batch::io::BatchSink>> = Vec::new();
-    for (index, sink) in cfg.output.sinks.iter().enumerate() {
-        #[cfg(feature = "connector-ipc")]
-        sinks.push(Box::new(
-            crate::batch::connector::CommandSink::new(
-                sink.command.clone(),
-                cwd.to_owned(),
-                sink.dataset.into(),
-                run_id.to_owned(),
-            )
-            .at_index(index),
-        ));
-        #[cfg(not(feature = "connector-ipc"))]
-        {
-            let _ = (index, sink, cwd, run_id);
-            anyhow::bail!("command connectors feature is disabled");
+    #[cfg(feature = "connector-ipc")]
+    {
+        let mut sinks: Vec<Box<dyn crate::batch::io::BatchSink>> = Vec::new();
+        for (index, sink) in cfg.output.sinks.iter().enumerate() {
+            sinks.push(Box::new(
+                crate::batch::connector::CommandSink::new(
+                    sink.command.clone(),
+                    cwd.to_owned(),
+                    sink.dataset.into(),
+                    run_id.to_owned(),
+                )
+                .at_index(index),
+            ));
         }
+        Ok(sinks)
     }
-    Ok(sinks)
+    #[cfg(not(feature = "connector-ipc"))]
+    {
+        let _ = (cwd, run_id);
+        anyhow::ensure!(
+            cfg.output.sinks.is_empty(),
+            "command connectors feature is disabled"
+        );
+        Ok(Vec::new())
+    }
 }
 
 #[cfg(test)]
