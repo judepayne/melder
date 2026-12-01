@@ -2,7 +2,7 @@
 
 The [changelog](CHANGELOG.md) says what shipped; this log explains why. Keep IDs stable. If a choice changes, add a new entry and mark the old one **superseded by D-XXX**.
 
-## 0.1.6 (unreleased) — accepted decisions
+## 0.1.6 — accepted decisions
 
 ### D-013 — Ship batch IPC connectors without adding Arrow to library defaults
 
