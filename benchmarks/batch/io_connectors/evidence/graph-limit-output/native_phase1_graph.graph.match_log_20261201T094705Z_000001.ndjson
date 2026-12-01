@@ -1,0 +1,8 @@
+{"ts":"2026-12-01T09:47:05Z","type":"batch_assignment_started","mode":"approximate"}
+{"ts":"2026-12-01T09:47:05Z","type":"upsert_record","side":"a","record":{"a_id":"a1","name":"Alpha Trading","country":"GB"}}
+{"ts":"2026-12-01T09:47:05Z","type":"upsert_record","side":"a","record":{"a_id":"a2","country":"US","name":"Beta Holdings"}}
+{"ts":"2026-12-01T09:47:05Z","type":"upsert_record","side":"a","record":{"a_id":"a3","country":"FR","name":"Gamma Limited"}}
+{"ts":"2026-12-01T09:47:05Z","type":"upsert_record","side":"a","record":{"country":"DE","name":"Unused Entity","a_id":"a4"}}
+{"ts":"2026-12-01T09:47:05Z","type":"upsert_record","side":"b","record":{"b_id":"b1","name":"Alpha Trading","country":"GB"}}
+{"ts":"2026-12-01T09:47:05Z","type":"crossmap_confirm","a_id":"a1","b_id":"b1","score":1.0,"rank":1,"reason":"graph_assignment"}
+{"ts":"2026-12-01T09:47:05Z","type":"batch_assignment_completed","retained_edges":1,"fixed_pairs":0,"scale":1000000000,"exact_groups":1,"approximate_groups":0,"largest_group":2,"objective_units":"1000000000","upper_units":"1000000000"}

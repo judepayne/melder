@@ -1,0 +1,6 @@
+{"ts":"2026-12-01T09:47:05Z","type":"upsert_record","side":"a","record":{"a_id":"a3","name":"Gamma Limited","country":"FR"}}
+{"ts":"2026-12-01T09:47:05Z","type":"upsert_record","side":"a","record":{"name":"Alpha Trading","country":"GB","a_id":"a1"}}
+{"ts":"2026-12-01T09:47:05Z","type":"upsert_record","side":"a","record":{"name":"Beta Holdings","a_id":"a2","country":"US"}}
+{"ts":"2026-12-01T09:47:05Z","type":"upsert_record","side":"a","record":{"country":"DE","name":"Unused Entity","a_id":"a4"}}
+{"ts":"2026-12-01T09:47:05Z","type":"upsert_record","side":"b","record":{"country":"FR","b_id":"b3","name":"Gamma Other"}}
+{"ts":"2026-12-01T09:47:05Z","type":"review_match","id":"b3","side":"b","candidate_id":"a3","score":0.7333333333333334,"rank":1,"reason":"top_scoring"}
