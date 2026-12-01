@@ -1,0 +1,5 @@
+Initializing encoder pool (model=all-MiniLM-L6-v2, pool_size=1, device=cpu)...
+Encoder ready (dim=384), took 10.3s
+Loaded crossmap: 1 existing pairs
+Loaded 4 B records in 0.0s
+Batch graph log: /tmp/melder-phase2-ob30orwe/graph-memory-plain-combined-protected/csv/native_phase1_graph.graph.match_log_20261201T105726Z_000001.ndjson

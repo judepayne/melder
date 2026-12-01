@@ -1,0 +1,20 @@
+[
+  {
+    "n": 10000,
+    "baseline_subset": true,
+    "missing": 0,
+    "extra": 33442,
+    "extra_types": [
+      "candidate"
+    ]
+  },
+  {
+    "n": 100000,
+    "baseline_subset": true,
+    "missing": 0,
+    "extra": 343074,
+    "extra_types": [
+      "candidate"
+    ]
+  }
+]

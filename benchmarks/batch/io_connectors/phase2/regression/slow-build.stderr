@@ -1,0 +1,161 @@
+     Locking 6 packages to latest Rust 1.94.0 compatible versions
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling thiserror v2.0.21
+   Compiling syn v3.0.10
+   Compiling thiserror-impl v2.0.21
+   Compiling slow_probe v0.1.0 (/private/tmp/melder-slow-sink-j0pzh2sm)
+warning: type alias `Record` is never used
+ --> src/main.rs:5:14
+  |
+5 |     pub type Record=std::collections::HashMap<String,String>;
+  |              ^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: variant `A` is never constructed
+ --> src/main.rs:6:49
+  |
+6 |     #[derive(Clone,Copy,Debug)] pub enum Side { A, B }
+  |                                          ----   ^
+  |                                          |
+  |                                          variant in this enum
+  |
+  = note: `Side` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: fields `a_id`, `b_id`, `score`, `rank`, `relationship_type`, and `reason` are never read
+  --> src/io.rs:19:9
+   |
+18 | pub struct RelationshipRow {
+   |            --------------- fields in this struct
+19 |     pub a_id: String,
+   |         ^^^^
+20 |     pub b_id: String,
+   |         ^^^^
+21 |     pub score: Option<f64>,
+   |         ^^^^^
+22 |     pub rank: Option<u8>,
+   |         ^^^^
+23 |     pub relationship_type: String,
+   |         ^^^^^^^^^^^^^^^^^
+24 |     pub reason: Option<String>,
+   |         ^^^^^^
+   |
+   = note: `RelationshipRow` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: fields `side`, `id`, `best_id`, and `best_score` are never read
+  --> src/io.rs:30:9
+   |
+29 | pub struct UnmatchedRow {
+   |            ------------ fields in this struct
+30 |     pub side: Side,
+   |         ^^^^
+31 |     pub id: String,
+   |         ^^
+32 |     pub best_id: Option<String>,
+   |         ^^^^^^^
+33 |     pub best_score: Option<f64>,
+   |         ^^^^^^^^^^
+   |
+   = note: `UnmatchedRow` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: fields `a_id`, `b_id`, `rank`, and `score` are never read
+  --> src/io.rs:39:9
+   |
+38 | pub struct CandidateEdgeRow {
+   |            ---------------- fields in this struct
+39 |     pub a_id: String,
+   |         ^^^^
+40 |     pub b_id: String,
+   |         ^^^^
+41 |     pub rank: i64,
+   |         ^^^^
+42 |     pub score: f64,
+   |         ^^^^^
+   |
+   = note: `CandidateEdgeRow` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: multiple fields are never read
+  --> src/io.rs:48:9
+   |
+47 | pub struct FieldScoreRow {
+   |            ------------- fields in this struct
+48 |     pub a_id: String,
+   |         ^^^^
+49 |     pub b_id: String,
+   |         ^^^^
+50 |     pub field_a: String,
+   |         ^^^^^^^
+51 |     pub field_b: String,
+   |         ^^^^^^^
+52 |     pub method: String,
+   |         ^^^^^^
+53 |     pub score: f64,
+   |         ^^^^^
+54 |     pub weight: f64,
+   |         ^^^^^^
+   |
+   = note: `FieldScoreRow` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: variants `Relationships`, `CandidateEdges`, and `FieldScores` are never constructed
+  --> src/io.rs:60:5
+   |
+59 | pub enum BatchRows<'a> {
+   |          --------- variants in this enum
+60 |     Relationships(&'a [RelationshipRow]),
+   |     ^^^^^^^^^^^^^
+61 |     Unmatched(&'a [UnmatchedRow]),
+62 |     CandidateEdges(&'a [CandidateEdgeRow]),
+   |     ^^^^^^^^^^^^^^
+63 |     FieldScores(&'a [FieldScoreRow]),
+   |     ^^^^^^^^^^^
+   |
+   = note: `BatchRows` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: variants `Open`, `Read`, `Insert`, and `Close` are never constructed
+  --> src/io.rs:82:5
+   |
+80 | pub enum IoStage {
+   |          ------- variants in this enum
+81 |     Validate,
+82 |     Open,
+   |     ^^^^
+83 |     Read,
+   |     ^^^^
+84 |     Insert,
+   |     ^^^^^^
+85 |     Close,
+   |     ^^^^^
+   |
+   = note: `IoStage` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: enum `SourcePolicy` is never used
+   --> src/io.rs:127:10
+    |
+127 | pub enum SourcePolicy {
+    |          ^^^^^^^^^^^^
+
+warning: trait `BatchSource` is never used
+   --> src/io.rs:137:11
+    |
+137 | pub trait BatchSource {
+    |           ^^^^^^^^^^^
+
+warning: function `ingest_source` is never used
+   --> src/io.rs:154:8
+    |
+154 | pub fn ingest_source(
+    |        ^^^^^^^^^^^^^
+
+warning: method `wants` is never used
+   --> src/io.rs:282:12
+    |
+253 | impl<'a, 'b> Dispatcher<'a, 'b> {
+    | ------------------------------- method in this implementation
+...
+282 |     pub fn wants(&self, dataset: Dataset) -> bool {
+    |            ^^^^^
+
+warning: `slow_probe` (bin "slow_probe") generated 12 warnings
+    Finished `release` profile [optimized] target(s) in 3.08s

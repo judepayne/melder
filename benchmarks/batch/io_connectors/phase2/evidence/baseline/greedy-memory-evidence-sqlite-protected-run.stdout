@@ -1,0 +1,21 @@
+[2m2026-12-01T10:12:44.192984Z[0m [32m INFO[0m WAL opened for writing [3mpath[0m[2m=[0m./native_phase1_greedy.match_log_20261201T101244Z_000001.ndjson
+[2m2026-12-01T10:12:44.193200Z[0m [32m INFO[0m scoring log opened [3mpath[0m[2m=[0m./scores.native_phase1_greedy.match_log_20261201T101244Z_000001.scoring_log.ndjson [3mzstd[0m[2m=[0mfalse
+[2m2026-12-01T10:12:44.193290Z[0m [32m INFO[0m BM25 index build complete [3ma_records[0m[2m=[0m4 [3melapsed_ms[0m[2m=[0m"0.0"
+[2m2026-12-01T10:12:44.193441Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m3 [3mtotal[0m[2m=[0m3 [3mrate[0m[2m=[0m"20833" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T10:12:44.200511Z[0m [32m INFO[0m batch match log written [3mpath[0m[2m=[0m./native_phase1_greedy.match_log_20261201T101244Z_000001.ndjson
+[2m2026-12-01T10:12:44.201407Z[0m [32m INFO[0m WAL replayed legacy file [3mevents[0m[2m=[0m12 [3mpath[0m[2m=[0m./native_phase1_greedy.match_log_20261201T101244Z_000001.ndjson
+[2m2026-12-01T10:12:44.201575Z[0m [32m INFO[0m scoring log read [3mpath[0m[2m=[0m./scores.native_phase1_greedy.match_log_20261201T101244Z_000001.scoring_log.ndjson [3mfield_scores[0m[2m=[0m0 [3mcandidates[0m[2m=[0m0
+[2m2026-12-01T10:12:44.212987Z[0m [32m INFO[0m SQLite DB written [3mpath[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/greedy-memory-evidence-sqlite-protected/output.sqlite [3ma_records[0m[2m=[0m4 [3mb_records[0m[2m=[0m4 [3mrelationships[0m[2m=[0m3
+
+Batch matching complete:
+  Total B records: 4
+  Skipped (crossmap): 1
+  Auto-matched: 1
+  Review:       1
+  No match:     1
+  Scoring time: 0.0s
+  Total elapsed:0.0s
+  Throughput:   9200 records/sec
+
+Output files:
+  database:      /tmp/melder-phase2-ykrt4f3z/greedy-memory-evidence-sqlite-protected/output.sqlite

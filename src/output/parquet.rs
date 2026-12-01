@@ -12,6 +12,10 @@ use crate::models::Record;
 
 use super::build::{CandidateRow, FieldScoreRow, Relationship};
 
+#[path = "file_sinks/legacy_parquet.rs"]
+mod legacy_sink;
+pub use legacy_sink::LegacyParquetSink;
+
 /// Write relationships.parquet: all confirmed matches and review-band pairs.
 pub fn write_relationships_parquet(
     path: &Path,
@@ -222,9 +226,9 @@ pub fn write_candidates_parquet(
 
 /// Write field_scores.parquet with SQLite column order and Float64 numeric columns.
 /// Each bounded batch is flushed as a row group to limit additional write memory.
-pub fn write_field_scores_parquet(
+pub fn write_field_scores_parquet<R: std::borrow::Borrow<FieldScoreRow>>(
     path: &Path,
-    rows: &[FieldScoreRow],
+    rows: impl IntoIterator<Item = R>,
 ) -> Result<(), Box<dyn std::error::Error>> {
     const BATCH_SIZE: usize = 4096;
     let schema = Arc::new(Schema::new(vec![
@@ -239,11 +243,17 @@ pub fn write_field_scores_parquet(
     let tmp = path.with_extension("parquet.tmp");
     let file = std::fs::File::create(&tmp)?;
     let mut writer = ArrowWriter::try_new(file, schema.clone(), None)?;
-    for chunk in rows.chunks(BATCH_SIZE) {
+    let mut rows = rows.into_iter();
+    loop {
+        let chunk: Vec<_> = rows.by_ref().take(BATCH_SIZE).collect();
+        if chunk.is_empty() {
+            break;
+        }
         let mut strings: [StringBuilder; 5] = std::array::from_fn(|_| StringBuilder::new());
         let mut scores = Float64Builder::new();
         let mut weights = Float64Builder::new();
         for row in chunk {
+            let row = row.borrow();
             for (builder, value) in strings.iter_mut().zip([
                 &row.a_id,
                 &row.b_id,

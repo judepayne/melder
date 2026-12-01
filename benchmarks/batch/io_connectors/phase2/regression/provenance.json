@@ -1,0 +1,14 @@
+{
+  "baseline": {
+    "source": "/tmp/melder-io-baseline.r3Ce1t",
+    "binary": "/tmp/melder-phase2-target-baseline/release/meld",
+    "binary_sha256": "4e9412fb6606a23c42f12355876c21ab493c7c520a12cd1e63eda5f9ec93fea7",
+    "lock_sha256": "ab1849f9838f240da206986a18dfa64d760b0197fe9846b562b7f726e90bd2d1"
+  },
+  "candidate": {
+    "source": "/tmp/melder-io-final-7qe988on",
+    "binary": "/tmp/melder-phase2-target-final/release/meld",
+    "binary_sha256": "d80d8bb6475648c24ba3d092a156b64b2d401986e00f28c217ed0b812bf26078",
+    "lock_sha256": "ab1849f9838f240da206986a18dfa64d760b0197fe9846b562b7f726e90bd2d1"
+  }
+}

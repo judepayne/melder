@@ -1,0 +1,293 @@
+{
+  "10000": {
+    "exact_all_tables": true,
+    "foreign_key_check": [],
+    "runs": 8,
+    "tables": {
+      "parquet/candidate_edges.parquet": {
+        "rows": 41279,
+        "sha256": "1b9f8a8471cc2c55c61051d755a7bd526fb64d73eaa11639a2ab984831d8d6f9",
+        "schema": "a_id: string not null\nb_id: string not null\nrank: int64 not null\nscore: double not null"
+      },
+      "parquet/field_scores.parquet": {
+        "rows": 123837,
+        "sha256": "f49e3442a95e23ae36e5d6e6ede222e98b7c1fb77fe251adcdf09d2143042799",
+        "schema": "a_id: string not null\nb_id: string not null\nfield_a: string not null\nfield_b: string not null\nmethod: string not null\nscore: double not null\nweight: double not null"
+      },
+      "parquet/relationships.parquet": {
+        "rows": 7837,
+        "sha256": "026f5091da166c61c77dcd0902982b4a7b308ee9dabb74d600c159532ed298b8",
+        "schema": "counterparty_id: string not null\nentity_id: string not null\nscore: double\nrelationship_type: string not null\nreason: string\nrank: uint8\ncountry_code: string\nlegal_name: string"
+      },
+      "parquet/unmatched.parquet": {
+        "rows": 2163,
+        "sha256": "37e7be3d52ad6319d1b7ecacb820aa732895822b5051b27adfb6f7ea271364cb",
+        "schema": "counterparty_id: string not null\ncounterparty_name: string\ndomicile: string\nbest_score: double\nbest_a_id: string"
+      },
+      "sqlite/a_records": {
+        "rows": 10000,
+        "sha256": "41878d6288a7d6d2292a00b3e0d99390f809817be37c6ec84e19cb1a536954e6",
+        "columns": [
+          "id",
+          "country_code",
+          "entity_id",
+          "legal_name"
+        ]
+      },
+      "sqlite/b_records": {
+        "rows": 10000,
+        "sha256": "68ad0a520490062085198dc38fcdd08ff61a2d14de6dc9b86c56fe8f95ec5061",
+        "columns": [
+          "id",
+          "counterparty_id",
+          "counterparty_name",
+          "domicile"
+        ]
+      },
+      "sqlite/relationships": {
+        "rows": 7837,
+        "sha256": "cfb252c9f4b540294ff6bcf2ea68cd09f73cbb70c46d91114f3959c9ba2ffa5e",
+        "columns": [
+          "a_id",
+          "b_id",
+          "score",
+          "rank",
+          "relationship_type",
+          "reason"
+        ]
+      },
+      "sqlite/metadata": {
+        "rows": 11,
+        "sha256": "5bf2b695f9be2d7dc276f06176b9d07d0154046b4e6417a4f3560d2575eaddd1",
+        "columns": [
+          "key",
+          "value"
+        ]
+      },
+      "sqlite/candidate_edges": {
+        "rows": 41279,
+        "sha256": "1b9f8a8471cc2c55c61051d755a7bd526fb64d73eaa11639a2ab984831d8d6f9",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "sqlite/field_scores": {
+        "rows": 123837,
+        "sha256": "f49e3442a95e23ae36e5d6e6ede222e98b7c1fb77fe251adcdf09d2143042799",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      }
+    },
+    "dispersion": {
+      "baseline": {
+        "wall": {
+          "min": 0.8937012079986744,
+          "max": 0.9237183749937685,
+          "stdev": 0.015551513354128872
+        },
+        "rss_bytes": {
+          "min": 95371264,
+          "max": 96206848,
+          "stdev": 417818.7703841623
+        }
+      },
+      "candidate": {
+        "wall": {
+          "min": 0.9889877079986036,
+          "max": 1.0025560000067344,
+          "stdev": 0.006869776636297905
+        },
+        "rss_bytes": {
+          "min": 83886080,
+          "max": 84279296,
+          "stdev": 197516.1249248611
+        }
+      }
+    }
+  },
+  "100000": {
+    "exact_all_tables": true,
+    "foreign_key_check": [],
+    "runs": 8,
+    "tables": {
+      "parquet/candidate_edges.parquet": {
+        "rows": 428561,
+        "sha256": "1acbca4cad71170153e9c59bd8ad083188f848bb7e0d27cf7f45cde77ce8d352",
+        "schema": "a_id: string not null\nb_id: string not null\nrank: int64 not null\nscore: double not null"
+      },
+      "parquet/field_scores.parquet": {
+        "rows": 1285683,
+        "sha256": "8d6d645ccfaba80c80e9f6f5bcdf80e3b78e9ac0d6f28b6bcf0b02d248755283",
+        "schema": "a_id: string not null\nb_id: string not null\nfield_a: string not null\nfield_b: string not null\nmethod: string not null\nscore: double not null\nweight: double not null"
+      },
+      "parquet/relationships.parquet": {
+        "rows": 85487,
+        "sha256": "ae00296fb471fcdee97741697642e0efdb9bc693335bf80f3ce8a2fc3c41cdf7",
+        "schema": "counterparty_id: string not null\nentity_id: string not null\nscore: double\nrelationship_type: string not null\nreason: string\nrank: uint8\ncountry_code: string\nlegal_name: string"
+      },
+      "parquet/unmatched.parquet": {
+        "rows": 14513,
+        "sha256": "dcb10ab077295525727b1a01dd7392dca7b33a29b29a338af2e2bb52b759c030",
+        "schema": "counterparty_id: string not null\ncounterparty_name: string\ndomicile: string\nbest_score: double\nbest_a_id: string"
+      },
+      "sqlite/a_records": {
+        "rows": 100000,
+        "sha256": "e7a287b1685e4ce1889dc25cf89fa193207200a8c0814a47481f9ac302fc3004",
+        "columns": [
+          "id",
+          "country_code",
+          "entity_id",
+          "legal_name"
+        ]
+      },
+      "sqlite/b_records": {
+        "rows": 100000,
+        "sha256": "502313d356a1805546efa6d9236c18fde8dccb3a833a045cf08bbf6f8bd433ab",
+        "columns": [
+          "id",
+          "counterparty_id",
+          "counterparty_name",
+          "domicile"
+        ]
+      },
+      "sqlite/relationships": {
+        "rows": 85487,
+        "sha256": "e9d88e345915934818953d5f43bbf628a221f028423c658aaf267fc446c16d5d",
+        "columns": [
+          "a_id",
+          "b_id",
+          "score",
+          "rank",
+          "relationship_type",
+          "reason"
+        ]
+      },
+      "sqlite/metadata": {
+        "rows": 11,
+        "sha256": "a7ddb4c93813929107e7dca4f07aa48f2a304d54246d5353467d6f7046fcaa70",
+        "columns": [
+          "key",
+          "value"
+        ]
+      },
+      "sqlite/candidate_edges": {
+        "rows": 428561,
+        "sha256": "1acbca4cad71170153e9c59bd8ad083188f848bb7e0d27cf7f45cde77ce8d352",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "sqlite/field_scores": {
+        "rows": 1285683,
+        "sha256": "8d6d645ccfaba80c80e9f6f5bcdf80e3b78e9ac0d6f28b6bcf0b02d248755283",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      }
+    },
+    "dispersion": {
+      "baseline": {
+        "wall": {
+          "min": 18.845856125000864,
+          "max": 19.21693520799454,
+          "stdev": 0.21195431901070316
+        },
+        "rss_bytes": {
+          "min": 675856384,
+          "max": 684670976,
+          "stdev": 4724760.41259406
+        }
+      },
+      "candidate": {
+        "wall": {
+          "min": 19.455267166995327,
+          "max": 20.483987333005643,
+          "stdev": 0.5244424039251611
+        },
+        "rss_bytes": {
+          "min": 516194304,
+          "max": 528891904,
+          "stdev": 6350957.740855574
+        }
+      }
+    }
+  },
+  "evidence_off": {
+    "exit": 0,
+    "samples": 81,
+    "scratch_tables": {
+      "a_blocking_keys": 10000,
+      "b_blocking_keys": 10000,
+      "a_unmatched": 10000,
+      "b_unmatched": 10000,
+      "a_common_ids": 0,
+      "b_common_ids": 0,
+      "crossmap": 1020,
+      "reviews": 0,
+      "a_records": 10000,
+      "b_records": 10000
+    },
+    "ddl": [
+      [
+        "a_blocking_keys",
+        "CREATE TABLE a_blocking_keys (\n    record_id   TEXT    NOT NULL,\n    field_index INTEGER NOT NULL,\n    value       TEXT    NOT NULL\n)"
+      ],
+      [
+        "b_blocking_keys",
+        "CREATE TABLE b_blocking_keys (\n    record_id   TEXT    NOT NULL,\n    field_index INTEGER NOT NULL,\n    value       TEXT    NOT NULL\n)"
+      ],
+      [
+        "a_unmatched",
+        "CREATE TABLE a_unmatched (id TEXT PRIMARY KEY)"
+      ],
+      [
+        "b_unmatched",
+        "CREATE TABLE b_unmatched (id TEXT PRIMARY KEY)"
+      ],
+      [
+        "a_common_ids",
+        "CREATE TABLE a_common_ids (\n    common_id TEXT PRIMARY KEY,\n    record_id TEXT NOT NULL\n)"
+      ],
+      [
+        "b_common_ids",
+        "CREATE TABLE b_common_ids (\n    common_id TEXT PRIMARY KEY,\n    record_id TEXT NOT NULL\n)"
+      ],
+      [
+        "crossmap",
+        "CREATE TABLE crossmap (\n    a_id TEXT NOT NULL UNIQUE,\n    b_id TEXT NOT NULL UNIQUE\n)"
+      ],
+      [
+        "reviews",
+        "CREATE TABLE reviews (\n    key          TEXT PRIMARY KEY,\n    id           TEXT NOT NULL,\n    side         TEXT NOT NULL,\n    candidate_id TEXT NOT NULL,\n    score        REAL NOT NULL\n)"
+      ],
+      [
+        "a_records",
+        "CREATE TABLE a_records (\n    id TEXT PRIMARY KEY,\n    \"country_code\" TEXT NOT NULL DEFAULT '',\n    \"entity_id\" TEXT NOT NULL DEFAULT '',\n    \"legal_name\" TEXT NOT NULL DEFAULT ''\n)"
+      ],
+      [
+        "b_records",
+        "CREATE TABLE b_records (\n    id TEXT PRIMARY KEY,\n    \"counterparty_id\" TEXT NOT NULL DEFAULT '',\n    \"counterparty_name\" TEXT NOT NULL DEFAULT '',\n    \"domicile\" TEXT NOT NULL DEFAULT ''\n)"
+      ]
+    ],
+    "scratch_removed_after_exit": true
+  }
+}

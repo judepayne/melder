@@ -1,0 +1,2726 @@
+[
+  {
+    "foreign_key_check": [],
+    "sink_tables": {
+      "parquet/candidate_edges.parquet": {
+        "rows": 41279,
+        "sha256": "1b9f8a8471cc2c55c61051d755a7bd526fb64d73eaa11639a2ab984831d8d6f9",
+        "schema": "a_id: string not null\nb_id: string not null\nrank: int64 not null\nscore: double not null"
+      },
+      "parquet/field_scores.parquet": {
+        "rows": 123837,
+        "sha256": "f49e3442a95e23ae36e5d6e6ede222e98b7c1fb77fe251adcdf09d2143042799",
+        "schema": "a_id: string not null\nb_id: string not null\nfield_a: string not null\nfield_b: string not null\nmethod: string not null\nscore: double not null\nweight: double not null"
+      },
+      "parquet/relationships.parquet": {
+        "rows": 7837,
+        "sha256": "026f5091da166c61c77dcd0902982b4a7b308ee9dabb74d600c159532ed298b8",
+        "schema": "counterparty_id: string not null\nentity_id: string not null\nscore: double\nrelationship_type: string not null\nreason: string\nrank: uint8\ncountry_code: string\nlegal_name: string"
+      },
+      "parquet/unmatched.parquet": {
+        "rows": 2163,
+        "sha256": "37e7be3d52ad6319d1b7ecacb820aa732895822b5051b27adfb6f7ea271364cb",
+        "schema": "counterparty_id: string not null\ncounterparty_name: string\ndomicile: string\nbest_score: double\nbest_a_id: string"
+      },
+      "sqlite/a_records": {
+        "rows": 10000,
+        "sha256": "41878d6288a7d6d2292a00b3e0d99390f809817be37c6ec84e19cb1a536954e6",
+        "columns": [
+          "id",
+          "country_code",
+          "entity_id",
+          "legal_name"
+        ]
+      },
+      "sqlite/b_records": {
+        "rows": 10000,
+        "sha256": "68ad0a520490062085198dc38fcdd08ff61a2d14de6dc9b86c56fe8f95ec5061",
+        "columns": [
+          "id",
+          "counterparty_id",
+          "counterparty_name",
+          "domicile"
+        ]
+      },
+      "sqlite/relationships": {
+        "rows": 7837,
+        "sha256": "cfb252c9f4b540294ff6bcf2ea68cd09f73cbb70c46d91114f3959c9ba2ffa5e",
+        "columns": [
+          "a_id",
+          "b_id",
+          "score",
+          "rank",
+          "relationship_type",
+          "reason"
+        ]
+      },
+      "sqlite/metadata": {
+        "rows": 11,
+        "sha256": "5bf2b695f9be2d7dc276f06176b9d07d0154046b4e6417a4f3560d2575eaddd1",
+        "columns": [
+          "key",
+          "value"
+        ]
+      },
+      "sqlite/candidate_edges": {
+        "rows": 41279,
+        "sha256": "1b9f8a8471cc2c55c61051d755a7bd526fb64d73eaa11639a2ab984831d8d6f9",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "sqlite/field_scores": {
+        "rows": 123837,
+        "sha256": "f49e3442a95e23ae36e5d6e6ede222e98b7c1fb77fe251adcdf09d2143042799",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      }
+    },
+    "label": "baseline",
+    "n": 10000,
+    "rep": "warmup",
+    "sinks": "all",
+    "exit": 0,
+    "wall": 1.486628667000332,
+    "stages": {
+      "input": 0.124693125,
+      "matching": 0.308654667,
+      "output": 0.46686925
+    },
+    "rss_bytes": 94863360,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 41279,
+        "sha256": "897c916f34159acb0da8c53866a3099cb6dd25292d6e89f8de372639c8f61cdd",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 123837,
+        "sha256": "1e46072acc6ff365d5ff26849ee32c2702f711b586fb0785a78e30d9f4851bce",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 7837,
+        "sha256": "3185e8a471f0d2ba109f1d9ec5bd483b77d2b532f4e666e728917bc45c821e6c",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 2163,
+        "sha256": "86691bcf09519fdb8e591b6e8057164c227fdd0407a92a557ee1f162e8a148f2",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "        1.48 real         1.74 user         0.63 sys\n            94863360  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                6269  page reclaims\n                   2  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                 197  voluntary context switches\n               66400  involuntary context switches\n         18769520912  instructions retired\n          7973754187  cycles elapsed\n            82805240  peak memory footprint\n",
+    "input_rows": 20000,
+    "output_bytes": 47946978
+  },
+  {
+    "foreign_key_check": [],
+    "sink_tables": {
+      "parquet/candidate_edges.parquet": {
+        "rows": 41279,
+        "sha256": "1b9f8a8471cc2c55c61051d755a7bd526fb64d73eaa11639a2ab984831d8d6f9",
+        "schema": "a_id: string not null\nb_id: string not null\nrank: int64 not null\nscore: double not null"
+      },
+      "parquet/field_scores.parquet": {
+        "rows": 123837,
+        "sha256": "f49e3442a95e23ae36e5d6e6ede222e98b7c1fb77fe251adcdf09d2143042799",
+        "schema": "a_id: string not null\nb_id: string not null\nfield_a: string not null\nfield_b: string not null\nmethod: string not null\nscore: double not null\nweight: double not null"
+      },
+      "parquet/relationships.parquet": {
+        "rows": 7837,
+        "sha256": "026f5091da166c61c77dcd0902982b4a7b308ee9dabb74d600c159532ed298b8",
+        "schema": "counterparty_id: string not null\nentity_id: string not null\nscore: double\nrelationship_type: string not null\nreason: string\nrank: uint8\ncountry_code: string\nlegal_name: string"
+      },
+      "parquet/unmatched.parquet": {
+        "rows": 2163,
+        "sha256": "37e7be3d52ad6319d1b7ecacb820aa732895822b5051b27adfb6f7ea271364cb",
+        "schema": "counterparty_id: string not null\ncounterparty_name: string\ndomicile: string\nbest_score: double\nbest_a_id: string"
+      },
+      "sqlite/a_records": {
+        "rows": 10000,
+        "sha256": "41878d6288a7d6d2292a00b3e0d99390f809817be37c6ec84e19cb1a536954e6",
+        "columns": [
+          "id",
+          "country_code",
+          "entity_id",
+          "legal_name"
+        ]
+      },
+      "sqlite/b_records": {
+        "rows": 10000,
+        "sha256": "68ad0a520490062085198dc38fcdd08ff61a2d14de6dc9b86c56fe8f95ec5061",
+        "columns": [
+          "id",
+          "counterparty_id",
+          "counterparty_name",
+          "domicile"
+        ]
+      },
+      "sqlite/relationships": {
+        "rows": 7837,
+        "sha256": "cfb252c9f4b540294ff6bcf2ea68cd09f73cbb70c46d91114f3959c9ba2ffa5e",
+        "columns": [
+          "a_id",
+          "b_id",
+          "score",
+          "rank",
+          "relationship_type",
+          "reason"
+        ]
+      },
+      "sqlite/metadata": {
+        "rows": 11,
+        "sha256": "5bf2b695f9be2d7dc276f06176b9d07d0154046b4e6417a4f3560d2575eaddd1",
+        "columns": [
+          "key",
+          "value"
+        ]
+      },
+      "sqlite/candidate_edges": {
+        "rows": 41279,
+        "sha256": "1b9f8a8471cc2c55c61051d755a7bd526fb64d73eaa11639a2ab984831d8d6f9",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "sqlite/field_scores": {
+        "rows": 123837,
+        "sha256": "f49e3442a95e23ae36e5d6e6ede222e98b7c1fb77fe251adcdf09d2143042799",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      }
+    },
+    "label": "candidate",
+    "n": 10000,
+    "rep": "warmup",
+    "sinks": "all",
+    "exit": 0,
+    "wall": 1.5715929580037482,
+    "stages": {
+      "input": 0.159561084,
+      "matching": 0.325658375,
+      "output": 0.494408167
+    },
+    "rss_bytes": 83525632,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 41279,
+        "sha256": "897c916f34159acb0da8c53866a3099cb6dd25292d6e89f8de372639c8f61cdd",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 123837,
+        "sha256": "1e46072acc6ff365d5ff26849ee32c2702f711b586fb0785a78e30d9f4851bce",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 7837,
+        "sha256": "3185e8a471f0d2ba109f1d9ec5bd483b77d2b532f4e666e728917bc45c821e6c",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 2163,
+        "sha256": "86691bcf09519fdb8e591b6e8057164c227fdd0407a92a557ee1f162e8a148f2",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "        1.56 real         1.80 user         0.77 sys\n            83525632  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                5489  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                  91  voluntary context switches\n               77623  involuntary context switches\n         20446144266  instructions retired\n          8653182934  cycles elapsed\n            70992352  peak memory footprint\n",
+    "input_rows": 20000,
+    "output_bytes": 47164381
+  },
+  {
+    "foreign_key_check": [],
+    "sink_tables": {
+      "parquet/candidate_edges.parquet": {
+        "rows": 41279,
+        "sha256": "1b9f8a8471cc2c55c61051d755a7bd526fb64d73eaa11639a2ab984831d8d6f9",
+        "schema": "a_id: string not null\nb_id: string not null\nrank: int64 not null\nscore: double not null"
+      },
+      "parquet/field_scores.parquet": {
+        "rows": 123837,
+        "sha256": "f49e3442a95e23ae36e5d6e6ede222e98b7c1fb77fe251adcdf09d2143042799",
+        "schema": "a_id: string not null\nb_id: string not null\nfield_a: string not null\nfield_b: string not null\nmethod: string not null\nscore: double not null\nweight: double not null"
+      },
+      "parquet/relationships.parquet": {
+        "rows": 7837,
+        "sha256": "026f5091da166c61c77dcd0902982b4a7b308ee9dabb74d600c159532ed298b8",
+        "schema": "counterparty_id: string not null\nentity_id: string not null\nscore: double\nrelationship_type: string not null\nreason: string\nrank: uint8\ncountry_code: string\nlegal_name: string"
+      },
+      "parquet/unmatched.parquet": {
+        "rows": 2163,
+        "sha256": "37e7be3d52ad6319d1b7ecacb820aa732895822b5051b27adfb6f7ea271364cb",
+        "schema": "counterparty_id: string not null\ncounterparty_name: string\ndomicile: string\nbest_score: double\nbest_a_id: string"
+      },
+      "sqlite/a_records": {
+        "rows": 10000,
+        "sha256": "41878d6288a7d6d2292a00b3e0d99390f809817be37c6ec84e19cb1a536954e6",
+        "columns": [
+          "id",
+          "country_code",
+          "entity_id",
+          "legal_name"
+        ]
+      },
+      "sqlite/b_records": {
+        "rows": 10000,
+        "sha256": "68ad0a520490062085198dc38fcdd08ff61a2d14de6dc9b86c56fe8f95ec5061",
+        "columns": [
+          "id",
+          "counterparty_id",
+          "counterparty_name",
+          "domicile"
+        ]
+      },
+      "sqlite/relationships": {
+        "rows": 7837,
+        "sha256": "cfb252c9f4b540294ff6bcf2ea68cd09f73cbb70c46d91114f3959c9ba2ffa5e",
+        "columns": [
+          "a_id",
+          "b_id",
+          "score",
+          "rank",
+          "relationship_type",
+          "reason"
+        ]
+      },
+      "sqlite/metadata": {
+        "rows": 11,
+        "sha256": "5bf2b695f9be2d7dc276f06176b9d07d0154046b4e6417a4f3560d2575eaddd1",
+        "columns": [
+          "key",
+          "value"
+        ]
+      },
+      "sqlite/candidate_edges": {
+        "rows": 41279,
+        "sha256": "1b9f8a8471cc2c55c61051d755a7bd526fb64d73eaa11639a2ab984831d8d6f9",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "sqlite/field_scores": {
+        "rows": 123837,
+        "sha256": "f49e3442a95e23ae36e5d6e6ede222e98b7c1fb77fe251adcdf09d2143042799",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      }
+    },
+    "label": "baseline",
+    "n": 10000,
+    "rep": 0,
+    "sinks": "all",
+    "exit": 0,
+    "wall": 0.8937012079986744,
+    "stages": {
+      "input": 0.113741542,
+      "matching": 0.306376583,
+      "output": 0.451913
+    },
+    "rss_bytes": 96206848,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 41279,
+        "sha256": "897c916f34159acb0da8c53866a3099cb6dd25292d6e89f8de372639c8f61cdd",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 123837,
+        "sha256": "1e46072acc6ff365d5ff26849ee32c2702f711b586fb0785a78e30d9f4851bce",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 7837,
+        "sha256": "3185e8a471f0d2ba109f1d9ec5bd483b77d2b532f4e666e728917bc45c821e6c",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 2163,
+        "sha256": "86691bcf09519fdb8e591b6e8057164c227fdd0407a92a557ee1f162e8a148f2",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "        0.88 real         1.75 user         0.64 sys\n            96206848  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                6438  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                 194  voluntary context switches\n               69447  involuntary context switches\n         18792168000  instructions retired\n          8044041715  cycles elapsed\n            84148728  peak memory footprint\n",
+    "input_rows": 20000,
+    "output_bytes": 47945806
+  },
+  {
+    "foreign_key_check": [],
+    "sink_tables": {
+      "parquet/candidate_edges.parquet": {
+        "rows": 41279,
+        "sha256": "1b9f8a8471cc2c55c61051d755a7bd526fb64d73eaa11639a2ab984831d8d6f9",
+        "schema": "a_id: string not null\nb_id: string not null\nrank: int64 not null\nscore: double not null"
+      },
+      "parquet/field_scores.parquet": {
+        "rows": 123837,
+        "sha256": "f49e3442a95e23ae36e5d6e6ede222e98b7c1fb77fe251adcdf09d2143042799",
+        "schema": "a_id: string not null\nb_id: string not null\nfield_a: string not null\nfield_b: string not null\nmethod: string not null\nscore: double not null\nweight: double not null"
+      },
+      "parquet/relationships.parquet": {
+        "rows": 7837,
+        "sha256": "026f5091da166c61c77dcd0902982b4a7b308ee9dabb74d600c159532ed298b8",
+        "schema": "counterparty_id: string not null\nentity_id: string not null\nscore: double\nrelationship_type: string not null\nreason: string\nrank: uint8\ncountry_code: string\nlegal_name: string"
+      },
+      "parquet/unmatched.parquet": {
+        "rows": 2163,
+        "sha256": "37e7be3d52ad6319d1b7ecacb820aa732895822b5051b27adfb6f7ea271364cb",
+        "schema": "counterparty_id: string not null\ncounterparty_name: string\ndomicile: string\nbest_score: double\nbest_a_id: string"
+      },
+      "sqlite/a_records": {
+        "rows": 10000,
+        "sha256": "41878d6288a7d6d2292a00b3e0d99390f809817be37c6ec84e19cb1a536954e6",
+        "columns": [
+          "id",
+          "country_code",
+          "entity_id",
+          "legal_name"
+        ]
+      },
+      "sqlite/b_records": {
+        "rows": 10000,
+        "sha256": "68ad0a520490062085198dc38fcdd08ff61a2d14de6dc9b86c56fe8f95ec5061",
+        "columns": [
+          "id",
+          "counterparty_id",
+          "counterparty_name",
+          "domicile"
+        ]
+      },
+      "sqlite/relationships": {
+        "rows": 7837,
+        "sha256": "cfb252c9f4b540294ff6bcf2ea68cd09f73cbb70c46d91114f3959c9ba2ffa5e",
+        "columns": [
+          "a_id",
+          "b_id",
+          "score",
+          "rank",
+          "relationship_type",
+          "reason"
+        ]
+      },
+      "sqlite/metadata": {
+        "rows": 11,
+        "sha256": "5bf2b695f9be2d7dc276f06176b9d07d0154046b4e6417a4f3560d2575eaddd1",
+        "columns": [
+          "key",
+          "value"
+        ]
+      },
+      "sqlite/candidate_edges": {
+        "rows": 41279,
+        "sha256": "1b9f8a8471cc2c55c61051d755a7bd526fb64d73eaa11639a2ab984831d8d6f9",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "sqlite/field_scores": {
+        "rows": 123837,
+        "sha256": "f49e3442a95e23ae36e5d6e6ede222e98b7c1fb77fe251adcdf09d2143042799",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      }
+    },
+    "label": "candidate",
+    "n": 10000,
+    "rep": 0,
+    "sinks": "all",
+    "exit": 0,
+    "wall": 1.0025560000067344,
+    "stages": {
+      "input": 0.139478542,
+      "matching": 0.335741458,
+      "output": 0.504177459
+    },
+    "rss_bytes": 84049920,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 41279,
+        "sha256": "897c916f34159acb0da8c53866a3099cb6dd25292d6e89f8de372639c8f61cdd",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 123837,
+        "sha256": "1e46072acc6ff365d5ff26849ee32c2702f711b586fb0785a78e30d9f4851bce",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 7837,
+        "sha256": "3185e8a471f0d2ba109f1d9ec5bd483b77d2b532f4e666e728917bc45c821e6c",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 2163,
+        "sha256": "86691bcf09519fdb8e591b6e8057164c227fdd0407a92a557ee1f162e8a148f2",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "        0.99 real         1.83 user         0.72 sys\n            84049920  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                5539  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                  96  voluntary context switches\n               76429  involuntary context switches\n         20413418634  instructions retired\n          8624216796  cycles elapsed\n            71565792  peak memory footprint\n",
+    "input_rows": 20000,
+    "output_bytes": 47124074
+  },
+  {
+    "foreign_key_check": [],
+    "sink_tables": {
+      "parquet/candidate_edges.parquet": {
+        "rows": 41279,
+        "sha256": "1b9f8a8471cc2c55c61051d755a7bd526fb64d73eaa11639a2ab984831d8d6f9",
+        "schema": "a_id: string not null\nb_id: string not null\nrank: int64 not null\nscore: double not null"
+      },
+      "parquet/field_scores.parquet": {
+        "rows": 123837,
+        "sha256": "f49e3442a95e23ae36e5d6e6ede222e98b7c1fb77fe251adcdf09d2143042799",
+        "schema": "a_id: string not null\nb_id: string not null\nfield_a: string not null\nfield_b: string not null\nmethod: string not null\nscore: double not null\nweight: double not null"
+      },
+      "parquet/relationships.parquet": {
+        "rows": 7837,
+        "sha256": "026f5091da166c61c77dcd0902982b4a7b308ee9dabb74d600c159532ed298b8",
+        "schema": "counterparty_id: string not null\nentity_id: string not null\nscore: double\nrelationship_type: string not null\nreason: string\nrank: uint8\ncountry_code: string\nlegal_name: string"
+      },
+      "parquet/unmatched.parquet": {
+        "rows": 2163,
+        "sha256": "37e7be3d52ad6319d1b7ecacb820aa732895822b5051b27adfb6f7ea271364cb",
+        "schema": "counterparty_id: string not null\ncounterparty_name: string\ndomicile: string\nbest_score: double\nbest_a_id: string"
+      },
+      "sqlite/a_records": {
+        "rows": 10000,
+        "sha256": "41878d6288a7d6d2292a00b3e0d99390f809817be37c6ec84e19cb1a536954e6",
+        "columns": [
+          "id",
+          "country_code",
+          "entity_id",
+          "legal_name"
+        ]
+      },
+      "sqlite/b_records": {
+        "rows": 10000,
+        "sha256": "68ad0a520490062085198dc38fcdd08ff61a2d14de6dc9b86c56fe8f95ec5061",
+        "columns": [
+          "id",
+          "counterparty_id",
+          "counterparty_name",
+          "domicile"
+        ]
+      },
+      "sqlite/relationships": {
+        "rows": 7837,
+        "sha256": "cfb252c9f4b540294ff6bcf2ea68cd09f73cbb70c46d91114f3959c9ba2ffa5e",
+        "columns": [
+          "a_id",
+          "b_id",
+          "score",
+          "rank",
+          "relationship_type",
+          "reason"
+        ]
+      },
+      "sqlite/metadata": {
+        "rows": 11,
+        "sha256": "5bf2b695f9be2d7dc276f06176b9d07d0154046b4e6417a4f3560d2575eaddd1",
+        "columns": [
+          "key",
+          "value"
+        ]
+      },
+      "sqlite/candidate_edges": {
+        "rows": 41279,
+        "sha256": "1b9f8a8471cc2c55c61051d755a7bd526fb64d73eaa11639a2ab984831d8d6f9",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "sqlite/field_scores": {
+        "rows": 123837,
+        "sha256": "f49e3442a95e23ae36e5d6e6ede222e98b7c1fb77fe251adcdf09d2143042799",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      }
+    },
+    "label": "candidate",
+    "n": 10000,
+    "rep": 1,
+    "sinks": "all",
+    "exit": 0,
+    "wall": 0.9889877079986036,
+    "stages": {
+      "input": 0.138498667,
+      "matching": 0.319595459,
+      "output": 0.507565458
+    },
+    "rss_bytes": 83886080,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 41279,
+        "sha256": "897c916f34159acb0da8c53866a3099cb6dd25292d6e89f8de372639c8f61cdd",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 123837,
+        "sha256": "1e46072acc6ff365d5ff26849ee32c2702f711b586fb0785a78e30d9f4851bce",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 7837,
+        "sha256": "3185e8a471f0d2ba109f1d9ec5bd483b77d2b532f4e666e728917bc45c821e6c",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 2163,
+        "sha256": "86691bcf09519fdb8e591b6e8057164c227fdd0407a92a557ee1f162e8a148f2",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "        0.98 real         1.77 user         0.67 sys\n            83886080  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                5536  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                 155  voluntary context switches\n               76715  involuntary context switches\n         20376812486  instructions retired\n          8336014060  cycles elapsed\n            71369184  peak memory footprint\n",
+    "input_rows": 20000,
+    "output_bytes": 47188772
+  },
+  {
+    "foreign_key_check": [],
+    "sink_tables": {
+      "parquet/candidate_edges.parquet": {
+        "rows": 41279,
+        "sha256": "1b9f8a8471cc2c55c61051d755a7bd526fb64d73eaa11639a2ab984831d8d6f9",
+        "schema": "a_id: string not null\nb_id: string not null\nrank: int64 not null\nscore: double not null"
+      },
+      "parquet/field_scores.parquet": {
+        "rows": 123837,
+        "sha256": "f49e3442a95e23ae36e5d6e6ede222e98b7c1fb77fe251adcdf09d2143042799",
+        "schema": "a_id: string not null\nb_id: string not null\nfield_a: string not null\nfield_b: string not null\nmethod: string not null\nscore: double not null\nweight: double not null"
+      },
+      "parquet/relationships.parquet": {
+        "rows": 7837,
+        "sha256": "026f5091da166c61c77dcd0902982b4a7b308ee9dabb74d600c159532ed298b8",
+        "schema": "counterparty_id: string not null\nentity_id: string not null\nscore: double\nrelationship_type: string not null\nreason: string\nrank: uint8\ncountry_code: string\nlegal_name: string"
+      },
+      "parquet/unmatched.parquet": {
+        "rows": 2163,
+        "sha256": "37e7be3d52ad6319d1b7ecacb820aa732895822b5051b27adfb6f7ea271364cb",
+        "schema": "counterparty_id: string not null\ncounterparty_name: string\ndomicile: string\nbest_score: double\nbest_a_id: string"
+      },
+      "sqlite/a_records": {
+        "rows": 10000,
+        "sha256": "41878d6288a7d6d2292a00b3e0d99390f809817be37c6ec84e19cb1a536954e6",
+        "columns": [
+          "id",
+          "country_code",
+          "entity_id",
+          "legal_name"
+        ]
+      },
+      "sqlite/b_records": {
+        "rows": 10000,
+        "sha256": "68ad0a520490062085198dc38fcdd08ff61a2d14de6dc9b86c56fe8f95ec5061",
+        "columns": [
+          "id",
+          "counterparty_id",
+          "counterparty_name",
+          "domicile"
+        ]
+      },
+      "sqlite/relationships": {
+        "rows": 7837,
+        "sha256": "cfb252c9f4b540294ff6bcf2ea68cd09f73cbb70c46d91114f3959c9ba2ffa5e",
+        "columns": [
+          "a_id",
+          "b_id",
+          "score",
+          "rank",
+          "relationship_type",
+          "reason"
+        ]
+      },
+      "sqlite/metadata": {
+        "rows": 11,
+        "sha256": "5bf2b695f9be2d7dc276f06176b9d07d0154046b4e6417a4f3560d2575eaddd1",
+        "columns": [
+          "key",
+          "value"
+        ]
+      },
+      "sqlite/candidate_edges": {
+        "rows": 41279,
+        "sha256": "1b9f8a8471cc2c55c61051d755a7bd526fb64d73eaa11639a2ab984831d8d6f9",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "sqlite/field_scores": {
+        "rows": 123837,
+        "sha256": "f49e3442a95e23ae36e5d6e6ede222e98b7c1fb77fe251adcdf09d2143042799",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      }
+    },
+    "label": "baseline",
+    "n": 10000,
+    "rep": 1,
+    "sinks": "all",
+    "exit": 0,
+    "wall": 0.9237183749937685,
+    "stages": {
+      "input": 0.1143835,
+      "matching": 0.308980875,
+      "output": 0.478154084
+    },
+    "rss_bytes": 95371264,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 41279,
+        "sha256": "897c916f34159acb0da8c53866a3099cb6dd25292d6e89f8de372639c8f61cdd",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 123837,
+        "sha256": "1e46072acc6ff365d5ff26849ee32c2702f711b586fb0785a78e30d9f4851bce",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 7837,
+        "sha256": "3185e8a471f0d2ba109f1d9ec5bd483b77d2b532f4e666e728917bc45c821e6c",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 2163,
+        "sha256": "86691bcf09519fdb8e591b6e8057164c227fdd0407a92a557ee1f162e8a148f2",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "        0.91 real         1.73 user         0.64 sys\n            95371264  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                6316  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                 190  voluntary context switches\n               68931  involuntary context switches\n         18816267618  instructions retired\n          8052918190  cycles elapsed\n            83296736  peak memory footprint\n",
+    "input_rows": 20000,
+    "output_bytes": 47936406
+  },
+  {
+    "foreign_key_check": [],
+    "sink_tables": {
+      "parquet/candidate_edges.parquet": {
+        "rows": 41279,
+        "sha256": "1b9f8a8471cc2c55c61051d755a7bd526fb64d73eaa11639a2ab984831d8d6f9",
+        "schema": "a_id: string not null\nb_id: string not null\nrank: int64 not null\nscore: double not null"
+      },
+      "parquet/field_scores.parquet": {
+        "rows": 123837,
+        "sha256": "f49e3442a95e23ae36e5d6e6ede222e98b7c1fb77fe251adcdf09d2143042799",
+        "schema": "a_id: string not null\nb_id: string not null\nfield_a: string not null\nfield_b: string not null\nmethod: string not null\nscore: double not null\nweight: double not null"
+      },
+      "parquet/relationships.parquet": {
+        "rows": 7837,
+        "sha256": "026f5091da166c61c77dcd0902982b4a7b308ee9dabb74d600c159532ed298b8",
+        "schema": "counterparty_id: string not null\nentity_id: string not null\nscore: double\nrelationship_type: string not null\nreason: string\nrank: uint8\ncountry_code: string\nlegal_name: string"
+      },
+      "parquet/unmatched.parquet": {
+        "rows": 2163,
+        "sha256": "37e7be3d52ad6319d1b7ecacb820aa732895822b5051b27adfb6f7ea271364cb",
+        "schema": "counterparty_id: string not null\ncounterparty_name: string\ndomicile: string\nbest_score: double\nbest_a_id: string"
+      },
+      "sqlite/a_records": {
+        "rows": 10000,
+        "sha256": "41878d6288a7d6d2292a00b3e0d99390f809817be37c6ec84e19cb1a536954e6",
+        "columns": [
+          "id",
+          "country_code",
+          "entity_id",
+          "legal_name"
+        ]
+      },
+      "sqlite/b_records": {
+        "rows": 10000,
+        "sha256": "68ad0a520490062085198dc38fcdd08ff61a2d14de6dc9b86c56fe8f95ec5061",
+        "columns": [
+          "id",
+          "counterparty_id",
+          "counterparty_name",
+          "domicile"
+        ]
+      },
+      "sqlite/relationships": {
+        "rows": 7837,
+        "sha256": "cfb252c9f4b540294ff6bcf2ea68cd09f73cbb70c46d91114f3959c9ba2ffa5e",
+        "columns": [
+          "a_id",
+          "b_id",
+          "score",
+          "rank",
+          "relationship_type",
+          "reason"
+        ]
+      },
+      "sqlite/metadata": {
+        "rows": 11,
+        "sha256": "5bf2b695f9be2d7dc276f06176b9d07d0154046b4e6417a4f3560d2575eaddd1",
+        "columns": [
+          "key",
+          "value"
+        ]
+      },
+      "sqlite/candidate_edges": {
+        "rows": 41279,
+        "sha256": "1b9f8a8471cc2c55c61051d755a7bd526fb64d73eaa11639a2ab984831d8d6f9",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "sqlite/field_scores": {
+        "rows": 123837,
+        "sha256": "f49e3442a95e23ae36e5d6e6ede222e98b7c1fb77fe251adcdf09d2143042799",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      }
+    },
+    "label": "baseline",
+    "n": 10000,
+    "rep": 2,
+    "sinks": "all",
+    "exit": 0,
+    "wall": 0.9157649999979185,
+    "stages": {
+      "input": 0.111535625,
+      "matching": 0.305586084,
+      "output": 0.476092166
+    },
+    "rss_bytes": 95780864,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 41279,
+        "sha256": "897c916f34159acb0da8c53866a3099cb6dd25292d6e89f8de372639c8f61cdd",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 123837,
+        "sha256": "1e46072acc6ff365d5ff26849ee32c2702f711b586fb0785a78e30d9f4851bce",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 7837,
+        "sha256": "3185e8a471f0d2ba109f1d9ec5bd483b77d2b532f4e666e728917bc45c821e6c",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 2163,
+        "sha256": "86691bcf09519fdb8e591b6e8057164c227fdd0407a92a557ee1f162e8a148f2",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "        0.91 real         1.73 user         0.62 sys\n            95780864  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                6311  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                 189  voluntary context switches\n               66941  involuntary context switches\n         18769457544  instructions retired\n          7983167253  cycles elapsed\n            83722744  peak memory footprint\n",
+    "input_rows": 20000,
+    "output_bytes": 47965307
+  },
+  {
+    "foreign_key_check": [],
+    "sink_tables": {
+      "parquet/candidate_edges.parquet": {
+        "rows": 41279,
+        "sha256": "1b9f8a8471cc2c55c61051d755a7bd526fb64d73eaa11639a2ab984831d8d6f9",
+        "schema": "a_id: string not null\nb_id: string not null\nrank: int64 not null\nscore: double not null"
+      },
+      "parquet/field_scores.parquet": {
+        "rows": 123837,
+        "sha256": "f49e3442a95e23ae36e5d6e6ede222e98b7c1fb77fe251adcdf09d2143042799",
+        "schema": "a_id: string not null\nb_id: string not null\nfield_a: string not null\nfield_b: string not null\nmethod: string not null\nscore: double not null\nweight: double not null"
+      },
+      "parquet/relationships.parquet": {
+        "rows": 7837,
+        "sha256": "026f5091da166c61c77dcd0902982b4a7b308ee9dabb74d600c159532ed298b8",
+        "schema": "counterparty_id: string not null\nentity_id: string not null\nscore: double\nrelationship_type: string not null\nreason: string\nrank: uint8\ncountry_code: string\nlegal_name: string"
+      },
+      "parquet/unmatched.parquet": {
+        "rows": 2163,
+        "sha256": "37e7be3d52ad6319d1b7ecacb820aa732895822b5051b27adfb6f7ea271364cb",
+        "schema": "counterparty_id: string not null\ncounterparty_name: string\ndomicile: string\nbest_score: double\nbest_a_id: string"
+      },
+      "sqlite/a_records": {
+        "rows": 10000,
+        "sha256": "41878d6288a7d6d2292a00b3e0d99390f809817be37c6ec84e19cb1a536954e6",
+        "columns": [
+          "id",
+          "country_code",
+          "entity_id",
+          "legal_name"
+        ]
+      },
+      "sqlite/b_records": {
+        "rows": 10000,
+        "sha256": "68ad0a520490062085198dc38fcdd08ff61a2d14de6dc9b86c56fe8f95ec5061",
+        "columns": [
+          "id",
+          "counterparty_id",
+          "counterparty_name",
+          "domicile"
+        ]
+      },
+      "sqlite/relationships": {
+        "rows": 7837,
+        "sha256": "cfb252c9f4b540294ff6bcf2ea68cd09f73cbb70c46d91114f3959c9ba2ffa5e",
+        "columns": [
+          "a_id",
+          "b_id",
+          "score",
+          "rank",
+          "relationship_type",
+          "reason"
+        ]
+      },
+      "sqlite/metadata": {
+        "rows": 11,
+        "sha256": "5bf2b695f9be2d7dc276f06176b9d07d0154046b4e6417a4f3560d2575eaddd1",
+        "columns": [
+          "key",
+          "value"
+        ]
+      },
+      "sqlite/candidate_edges": {
+        "rows": 41279,
+        "sha256": "1b9f8a8471cc2c55c61051d755a7bd526fb64d73eaa11639a2ab984831d8d6f9",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "sqlite/field_scores": {
+        "rows": 123837,
+        "sha256": "f49e3442a95e23ae36e5d6e6ede222e98b7c1fb77fe251adcdf09d2143042799",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      }
+    },
+    "label": "candidate",
+    "n": 10000,
+    "rep": 2,
+    "sinks": "all",
+    "exit": 0,
+    "wall": 0.9976447079970967,
+    "stages": {
+      "input": 0.13952,
+      "matching": 0.329821708,
+      "output": 0.501592458
+    },
+    "rss_bytes": 84279296,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 41279,
+        "sha256": "897c916f34159acb0da8c53866a3099cb6dd25292d6e89f8de372639c8f61cdd",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 123837,
+        "sha256": "1e46072acc6ff365d5ff26849ee32c2702f711b586fb0785a78e30d9f4851bce",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 7837,
+        "sha256": "3185e8a471f0d2ba109f1d9ec5bd483b77d2b532f4e666e728917bc45c821e6c",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 2163,
+        "sha256": "86691bcf09519fdb8e591b6e8057164c227fdd0407a92a557ee1f162e8a148f2",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "        0.99 real         1.81 user         0.69 sys\n            84279296  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                5619  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                  91  voluntary context switches\n               74721  involuntary context switches\n         20365305249  instructions retired\n          8498794505  cycles elapsed\n            71778784  peak memory footprint\n",
+    "input_rows": 20000,
+    "output_bytes": 47154834
+  },
+  {
+    "foreign_key_check": [],
+    "sink_tables": {},
+    "label": "baseline",
+    "n": 10000,
+    "rep": 0,
+    "sinks": "csv",
+    "exit": 0,
+    "wall": 0.5938406670029508,
+    "stages": {
+      "input": 0.110274042,
+      "matching": 0.310238916,
+      "output": 0.15609075
+    },
+    "rss_bytes": 91275264,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 41279,
+        "sha256": "897c916f34159acb0da8c53866a3099cb6dd25292d6e89f8de372639c8f61cdd",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 123837,
+        "sha256": "1e46072acc6ff365d5ff26849ee32c2702f711b586fb0785a78e30d9f4851bce",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 7837,
+        "sha256": "3185e8a471f0d2ba109f1d9ec5bd483b77d2b532f4e666e728917bc45c821e6c",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 2163,
+        "sha256": "86691bcf09519fdb8e591b6e8057164c227fdd0407a92a557ee1f162e8a148f2",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "        0.58 real         1.46 user         0.60 sys\n            91275264  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                5987  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                  15  voluntary context switches\n               68901  involuntary context switches\n         14322214437  instructions retired\n          6858954671  cycles elapsed\n            80544248  peak memory footprint\n",
+    "input_rows": 20000,
+    "output_bytes": 26634210
+  },
+  {
+    "foreign_key_check": [],
+    "sink_tables": {},
+    "label": "candidate",
+    "n": 10000,
+    "rep": 0,
+    "sinks": "csv",
+    "exit": 0,
+    "wall": 0.7246570419956697,
+    "stages": {
+      "input": 0.138239208,
+      "matching": 0.340588708,
+      "output": 0.224188875
+    },
+    "rss_bytes": 78200832,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 41279,
+        "sha256": "897c916f34159acb0da8c53866a3099cb6dd25292d6e89f8de372639c8f61cdd",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 123837,
+        "sha256": "1e46072acc6ff365d5ff26849ee32c2702f711b586fb0785a78e30d9f4851bce",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 7837,
+        "sha256": "3185e8a471f0d2ba109f1d9ec5bd483b77d2b532f4e666e728917bc45c821e6c",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 2163,
+        "sha256": "86691bcf09519fdb8e591b6e8057164c227fdd0407a92a557ee1f162e8a148f2",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "        0.72 real         1.50 user         0.52 sys\n            78200832  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                5165  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                  17  voluntary context switches\n               60015  involuntary context switches\n         15895891304  instructions retired\n          6846186051  cycles elapsed\n            67158520  peak memory footprint\n",
+    "input_rows": 20000,
+    "output_bytes": 26633959
+  },
+  {
+    "foreign_key_check": [],
+    "sink_tables": {
+      "parquet/candidate_edges.parquet": {
+        "rows": 428561,
+        "sha256": "1acbca4cad71170153e9c59bd8ad083188f848bb7e0d27cf7f45cde77ce8d352",
+        "schema": "a_id: string not null\nb_id: string not null\nrank: int64 not null\nscore: double not null"
+      },
+      "parquet/field_scores.parquet": {
+        "rows": 1285683,
+        "sha256": "8d6d645ccfaba80c80e9f6f5bcdf80e3b78e9ac0d6f28b6bcf0b02d248755283",
+        "schema": "a_id: string not null\nb_id: string not null\nfield_a: string not null\nfield_b: string not null\nmethod: string not null\nscore: double not null\nweight: double not null"
+      },
+      "parquet/relationships.parquet": {
+        "rows": 85487,
+        "sha256": "ae00296fb471fcdee97741697642e0efdb9bc693335bf80f3ce8a2fc3c41cdf7",
+        "schema": "counterparty_id: string not null\nentity_id: string not null\nscore: double\nrelationship_type: string not null\nreason: string\nrank: uint8\ncountry_code: string\nlegal_name: string"
+      },
+      "parquet/unmatched.parquet": {
+        "rows": 14513,
+        "sha256": "dcb10ab077295525727b1a01dd7392dca7b33a29b29a338af2e2bb52b759c030",
+        "schema": "counterparty_id: string not null\ncounterparty_name: string\ndomicile: string\nbest_score: double\nbest_a_id: string"
+      },
+      "sqlite/a_records": {
+        "rows": 100000,
+        "sha256": "e7a287b1685e4ce1889dc25cf89fa193207200a8c0814a47481f9ac302fc3004",
+        "columns": [
+          "id",
+          "country_code",
+          "entity_id",
+          "legal_name"
+        ]
+      },
+      "sqlite/b_records": {
+        "rows": 100000,
+        "sha256": "502313d356a1805546efa6d9236c18fde8dccb3a833a045cf08bbf6f8bd433ab",
+        "columns": [
+          "id",
+          "counterparty_id",
+          "counterparty_name",
+          "domicile"
+        ]
+      },
+      "sqlite/relationships": {
+        "rows": 85487,
+        "sha256": "e9d88e345915934818953d5f43bbf628a221f028423c658aaf267fc446c16d5d",
+        "columns": [
+          "a_id",
+          "b_id",
+          "score",
+          "rank",
+          "relationship_type",
+          "reason"
+        ]
+      },
+      "sqlite/metadata": {
+        "rows": 11,
+        "sha256": "a7ddb4c93813929107e7dca4f07aa48f2a304d54246d5353467d6f7046fcaa70",
+        "columns": [
+          "key",
+          "value"
+        ]
+      },
+      "sqlite/candidate_edges": {
+        "rows": 428561,
+        "sha256": "1acbca4cad71170153e9c59bd8ad083188f848bb7e0d27cf7f45cde77ce8d352",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "sqlite/field_scores": {
+        "rows": 1285683,
+        "sha256": "8d6d645ccfaba80c80e9f6f5bcdf80e3b78e9ac0d6f28b6bcf0b02d248755283",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      }
+    },
+    "label": "baseline",
+    "n": 100000,
+    "rep": "warmup",
+    "sinks": "all",
+    "exit": 0,
+    "wall": 17.61915020798915,
+    "stages": {
+      "input": 1.127095417,
+      "matching": 11.093372833,
+      "output": 5.343052542
+    },
+    "rss_bytes": 677724160,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 428561,
+        "sha256": "6d8face3fdf50587b393697c4034b43609e49ba7c53f4e16a106847e77b26186",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 1285683,
+        "sha256": "d364f37f24ce32285b852e005d628b66f3b7f610331341b329fb6bf787e11145",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 85487,
+        "sha256": "3e1a7b0bcb79d8da8b5b7004aaecbf717964f162b374bd69a8361ceec2237ab5",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 14513,
+        "sha256": "a3df9c7dd25cac68b633e0d1deb1a6013d22a1b5a56547fc550204c973377c5a",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "       17.61 real        79.10 user         3.97 sys\n           677724160  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               45627  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                2245  voluntary context switches\n              426561  involuntary context switches\n        492862356157  instructions retired\n        271117020936  cycles elapsed\n           595264472  peak memory footprint\n",
+    "input_rows": 200000,
+    "output_bytes": 498950881
+  },
+  {
+    "foreign_key_check": [],
+    "sink_tables": {
+      "parquet/candidate_edges.parquet": {
+        "rows": 428561,
+        "sha256": "1acbca4cad71170153e9c59bd8ad083188f848bb7e0d27cf7f45cde77ce8d352",
+        "schema": "a_id: string not null\nb_id: string not null\nrank: int64 not null\nscore: double not null"
+      },
+      "parquet/field_scores.parquet": {
+        "rows": 1285683,
+        "sha256": "8d6d645ccfaba80c80e9f6f5bcdf80e3b78e9ac0d6f28b6bcf0b02d248755283",
+        "schema": "a_id: string not null\nb_id: string not null\nfield_a: string not null\nfield_b: string not null\nmethod: string not null\nscore: double not null\nweight: double not null"
+      },
+      "parquet/relationships.parquet": {
+        "rows": 85487,
+        "sha256": "ae00296fb471fcdee97741697642e0efdb9bc693335bf80f3ce8a2fc3c41cdf7",
+        "schema": "counterparty_id: string not null\nentity_id: string not null\nscore: double\nrelationship_type: string not null\nreason: string\nrank: uint8\ncountry_code: string\nlegal_name: string"
+      },
+      "parquet/unmatched.parquet": {
+        "rows": 14513,
+        "sha256": "dcb10ab077295525727b1a01dd7392dca7b33a29b29a338af2e2bb52b759c030",
+        "schema": "counterparty_id: string not null\ncounterparty_name: string\ndomicile: string\nbest_score: double\nbest_a_id: string"
+      },
+      "sqlite/a_records": {
+        "rows": 100000,
+        "sha256": "e7a287b1685e4ce1889dc25cf89fa193207200a8c0814a47481f9ac302fc3004",
+        "columns": [
+          "id",
+          "country_code",
+          "entity_id",
+          "legal_name"
+        ]
+      },
+      "sqlite/b_records": {
+        "rows": 100000,
+        "sha256": "502313d356a1805546efa6d9236c18fde8dccb3a833a045cf08bbf6f8bd433ab",
+        "columns": [
+          "id",
+          "counterparty_id",
+          "counterparty_name",
+          "domicile"
+        ]
+      },
+      "sqlite/relationships": {
+        "rows": 85487,
+        "sha256": "e9d88e345915934818953d5f43bbf628a221f028423c658aaf267fc446c16d5d",
+        "columns": [
+          "a_id",
+          "b_id",
+          "score",
+          "rank",
+          "relationship_type",
+          "reason"
+        ]
+      },
+      "sqlite/metadata": {
+        "rows": 11,
+        "sha256": "a7ddb4c93813929107e7dca4f07aa48f2a304d54246d5353467d6f7046fcaa70",
+        "columns": [
+          "key",
+          "value"
+        ]
+      },
+      "sqlite/candidate_edges": {
+        "rows": 428561,
+        "sha256": "1acbca4cad71170153e9c59bd8ad083188f848bb7e0d27cf7f45cde77ce8d352",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "sqlite/field_scores": {
+        "rows": 1285683,
+        "sha256": "8d6d645ccfaba80c80e9f6f5bcdf80e3b78e9ac0d6f28b6bcf0b02d248755283",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      }
+    },
+    "label": "candidate",
+    "n": 100000,
+    "rep": "warmup",
+    "sinks": "all",
+    "exit": 0,
+    "wall": 17.51979012499214,
+    "stages": {
+      "input": 1.336089666,
+      "matching": 10.8867095,
+      "output": 5.212993167
+    },
+    "rss_bytes": 527564800,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 428561,
+        "sha256": "6d8face3fdf50587b393697c4034b43609e49ba7c53f4e16a106847e77b26186",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 1285683,
+        "sha256": "d364f37f24ce32285b852e005d628b66f3b7f610331341b329fb6bf787e11145",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 85487,
+        "sha256": "3e1a7b0bcb79d8da8b5b7004aaecbf717964f162b374bd69a8361ceec2237ab5",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 14513,
+        "sha256": "a3df9c7dd25cac68b633e0d1deb1a6013d22a1b5a56547fc550204c973377c5a",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "       17.51 real        77.15 user         4.62 sys\n           527564800  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               35931  page reclaims\n                 216  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                1077  voluntary context switches\n              514996  involuntary context switches\n        506791682960  instructions retired\n        267459044937  cycles elapsed\n           487867208  peak memory footprint\n",
+    "input_rows": 200000,
+    "output_bytes": 490208333
+  },
+  {
+    "foreign_key_check": [],
+    "sink_tables": {
+      "parquet/candidate_edges.parquet": {
+        "rows": 428561,
+        "sha256": "1acbca4cad71170153e9c59bd8ad083188f848bb7e0d27cf7f45cde77ce8d352",
+        "schema": "a_id: string not null\nb_id: string not null\nrank: int64 not null\nscore: double not null"
+      },
+      "parquet/field_scores.parquet": {
+        "rows": 1285683,
+        "sha256": "8d6d645ccfaba80c80e9f6f5bcdf80e3b78e9ac0d6f28b6bcf0b02d248755283",
+        "schema": "a_id: string not null\nb_id: string not null\nfield_a: string not null\nfield_b: string not null\nmethod: string not null\nscore: double not null\nweight: double not null"
+      },
+      "parquet/relationships.parquet": {
+        "rows": 85487,
+        "sha256": "ae00296fb471fcdee97741697642e0efdb9bc693335bf80f3ce8a2fc3c41cdf7",
+        "schema": "counterparty_id: string not null\nentity_id: string not null\nscore: double\nrelationship_type: string not null\nreason: string\nrank: uint8\ncountry_code: string\nlegal_name: string"
+      },
+      "parquet/unmatched.parquet": {
+        "rows": 14513,
+        "sha256": "dcb10ab077295525727b1a01dd7392dca7b33a29b29a338af2e2bb52b759c030",
+        "schema": "counterparty_id: string not null\ncounterparty_name: string\ndomicile: string\nbest_score: double\nbest_a_id: string"
+      },
+      "sqlite/a_records": {
+        "rows": 100000,
+        "sha256": "e7a287b1685e4ce1889dc25cf89fa193207200a8c0814a47481f9ac302fc3004",
+        "columns": [
+          "id",
+          "country_code",
+          "entity_id",
+          "legal_name"
+        ]
+      },
+      "sqlite/b_records": {
+        "rows": 100000,
+        "sha256": "502313d356a1805546efa6d9236c18fde8dccb3a833a045cf08bbf6f8bd433ab",
+        "columns": [
+          "id",
+          "counterparty_id",
+          "counterparty_name",
+          "domicile"
+        ]
+      },
+      "sqlite/relationships": {
+        "rows": 85487,
+        "sha256": "e9d88e345915934818953d5f43bbf628a221f028423c658aaf267fc446c16d5d",
+        "columns": [
+          "a_id",
+          "b_id",
+          "score",
+          "rank",
+          "relationship_type",
+          "reason"
+        ]
+      },
+      "sqlite/metadata": {
+        "rows": 11,
+        "sha256": "a7ddb4c93813929107e7dca4f07aa48f2a304d54246d5353467d6f7046fcaa70",
+        "columns": [
+          "key",
+          "value"
+        ]
+      },
+      "sqlite/candidate_edges": {
+        "rows": 428561,
+        "sha256": "1acbca4cad71170153e9c59bd8ad083188f848bb7e0d27cf7f45cde77ce8d352",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "sqlite/field_scores": {
+        "rows": 1285683,
+        "sha256": "8d6d645ccfaba80c80e9f6f5bcdf80e3b78e9ac0d6f28b6bcf0b02d248755283",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      }
+    },
+    "label": "baseline",
+    "n": 100000,
+    "rep": 0,
+    "sinks": "all",
+    "exit": 0,
+    "wall": 18.845856125000864,
+    "stages": {
+      "input": 1.18533875,
+      "matching": 12.044469458,
+      "output": 5.523482166
+    },
+    "rss_bytes": 675856384,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 428561,
+        "sha256": "6d8face3fdf50587b393697c4034b43609e49ba7c53f4e16a106847e77b26186",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 1285683,
+        "sha256": "d364f37f24ce32285b852e005d628b66f3b7f610331341b329fb6bf787e11145",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 85487,
+        "sha256": "3e1a7b0bcb79d8da8b5b7004aaecbf717964f162b374bd69a8361ceec2237ab5",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 14513,
+        "sha256": "a3df9c7dd25cac68b633e0d1deb1a6013d22a1b5a56547fc550204c973377c5a",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "       18.83 real        74.29 user         3.35 sys\n           675856384  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               49929  page reclaims\n                 578  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                2119  voluntary context switches\n              388679  involuntary context switches\n        491525338301  instructions retired\n        254862736893  cycles elapsed\n           604111808  peak memory footprint\n",
+    "input_rows": 200000,
+    "output_bytes": 498983986
+  },
+  {
+    "foreign_key_check": [],
+    "sink_tables": {
+      "parquet/candidate_edges.parquet": {
+        "rows": 428561,
+        "sha256": "1acbca4cad71170153e9c59bd8ad083188f848bb7e0d27cf7f45cde77ce8d352",
+        "schema": "a_id: string not null\nb_id: string not null\nrank: int64 not null\nscore: double not null"
+      },
+      "parquet/field_scores.parquet": {
+        "rows": 1285683,
+        "sha256": "8d6d645ccfaba80c80e9f6f5bcdf80e3b78e9ac0d6f28b6bcf0b02d248755283",
+        "schema": "a_id: string not null\nb_id: string not null\nfield_a: string not null\nfield_b: string not null\nmethod: string not null\nscore: double not null\nweight: double not null"
+      },
+      "parquet/relationships.parquet": {
+        "rows": 85487,
+        "sha256": "ae00296fb471fcdee97741697642e0efdb9bc693335bf80f3ce8a2fc3c41cdf7",
+        "schema": "counterparty_id: string not null\nentity_id: string not null\nscore: double\nrelationship_type: string not null\nreason: string\nrank: uint8\ncountry_code: string\nlegal_name: string"
+      },
+      "parquet/unmatched.parquet": {
+        "rows": 14513,
+        "sha256": "dcb10ab077295525727b1a01dd7392dca7b33a29b29a338af2e2bb52b759c030",
+        "schema": "counterparty_id: string not null\ncounterparty_name: string\ndomicile: string\nbest_score: double\nbest_a_id: string"
+      },
+      "sqlite/a_records": {
+        "rows": 100000,
+        "sha256": "e7a287b1685e4ce1889dc25cf89fa193207200a8c0814a47481f9ac302fc3004",
+        "columns": [
+          "id",
+          "country_code",
+          "entity_id",
+          "legal_name"
+        ]
+      },
+      "sqlite/b_records": {
+        "rows": 100000,
+        "sha256": "502313d356a1805546efa6d9236c18fde8dccb3a833a045cf08bbf6f8bd433ab",
+        "columns": [
+          "id",
+          "counterparty_id",
+          "counterparty_name",
+          "domicile"
+        ]
+      },
+      "sqlite/relationships": {
+        "rows": 85487,
+        "sha256": "e9d88e345915934818953d5f43bbf628a221f028423c658aaf267fc446c16d5d",
+        "columns": [
+          "a_id",
+          "b_id",
+          "score",
+          "rank",
+          "relationship_type",
+          "reason"
+        ]
+      },
+      "sqlite/metadata": {
+        "rows": 11,
+        "sha256": "a7ddb4c93813929107e7dca4f07aa48f2a304d54246d5353467d6f7046fcaa70",
+        "columns": [
+          "key",
+          "value"
+        ]
+      },
+      "sqlite/candidate_edges": {
+        "rows": 428561,
+        "sha256": "1acbca4cad71170153e9c59bd8ad083188f848bb7e0d27cf7f45cde77ce8d352",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "sqlite/field_scores": {
+        "rows": 1285683,
+        "sha256": "8d6d645ccfaba80c80e9f6f5bcdf80e3b78e9ac0d6f28b6bcf0b02d248755283",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      }
+    },
+    "label": "candidate",
+    "n": 100000,
+    "rep": 0,
+    "sinks": "all",
+    "exit": 0,
+    "wall": 20.483987333005643,
+    "stages": {
+      "input": 1.391516041,
+      "matching": 13.29457075,
+      "output": 5.693140083
+    },
+    "rss_bytes": 528891904,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 428561,
+        "sha256": "6d8face3fdf50587b393697c4034b43609e49ba7c53f4e16a106847e77b26186",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 1285683,
+        "sha256": "d364f37f24ce32285b852e005d628b66f3b7f610331341b329fb6bf787e11145",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 85487,
+        "sha256": "3e1a7b0bcb79d8da8b5b7004aaecbf717964f162b374bd69a8361ceec2237ab5",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 14513,
+        "sha256": "a3df9c7dd25cac68b633e0d1deb1a6013d22a1b5a56547fc550204c973377c5a",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "       20.47 real        88.95 user         4.43 sys\n           528891904  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               35301  page reclaims\n                 572  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                1433  voluntary context switches\n              489089  involuntary context switches\n        506116965391  instructions retired\n        285315146928  cycles elapsed\n           473580384  peak memory footprint\n",
+    "input_rows": 200000,
+    "output_bytes": 490352517
+  },
+  {
+    "foreign_key_check": [],
+    "sink_tables": {
+      "parquet/candidate_edges.parquet": {
+        "rows": 428561,
+        "sha256": "1acbca4cad71170153e9c59bd8ad083188f848bb7e0d27cf7f45cde77ce8d352",
+        "schema": "a_id: string not null\nb_id: string not null\nrank: int64 not null\nscore: double not null"
+      },
+      "parquet/field_scores.parquet": {
+        "rows": 1285683,
+        "sha256": "8d6d645ccfaba80c80e9f6f5bcdf80e3b78e9ac0d6f28b6bcf0b02d248755283",
+        "schema": "a_id: string not null\nb_id: string not null\nfield_a: string not null\nfield_b: string not null\nmethod: string not null\nscore: double not null\nweight: double not null"
+      },
+      "parquet/relationships.parquet": {
+        "rows": 85487,
+        "sha256": "ae00296fb471fcdee97741697642e0efdb9bc693335bf80f3ce8a2fc3c41cdf7",
+        "schema": "counterparty_id: string not null\nentity_id: string not null\nscore: double\nrelationship_type: string not null\nreason: string\nrank: uint8\ncountry_code: string\nlegal_name: string"
+      },
+      "parquet/unmatched.parquet": {
+        "rows": 14513,
+        "sha256": "dcb10ab077295525727b1a01dd7392dca7b33a29b29a338af2e2bb52b759c030",
+        "schema": "counterparty_id: string not null\ncounterparty_name: string\ndomicile: string\nbest_score: double\nbest_a_id: string"
+      },
+      "sqlite/a_records": {
+        "rows": 100000,
+        "sha256": "e7a287b1685e4ce1889dc25cf89fa193207200a8c0814a47481f9ac302fc3004",
+        "columns": [
+          "id",
+          "country_code",
+          "entity_id",
+          "legal_name"
+        ]
+      },
+      "sqlite/b_records": {
+        "rows": 100000,
+        "sha256": "502313d356a1805546efa6d9236c18fde8dccb3a833a045cf08bbf6f8bd433ab",
+        "columns": [
+          "id",
+          "counterparty_id",
+          "counterparty_name",
+          "domicile"
+        ]
+      },
+      "sqlite/relationships": {
+        "rows": 85487,
+        "sha256": "e9d88e345915934818953d5f43bbf628a221f028423c658aaf267fc446c16d5d",
+        "columns": [
+          "a_id",
+          "b_id",
+          "score",
+          "rank",
+          "relationship_type",
+          "reason"
+        ]
+      },
+      "sqlite/metadata": {
+        "rows": 11,
+        "sha256": "a7ddb4c93813929107e7dca4f07aa48f2a304d54246d5353467d6f7046fcaa70",
+        "columns": [
+          "key",
+          "value"
+        ]
+      },
+      "sqlite/candidate_edges": {
+        "rows": 428561,
+        "sha256": "1acbca4cad71170153e9c59bd8ad083188f848bb7e0d27cf7f45cde77ce8d352",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "sqlite/field_scores": {
+        "rows": 1285683,
+        "sha256": "8d6d645ccfaba80c80e9f6f5bcdf80e3b78e9ac0d6f28b6bcf0b02d248755283",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      }
+    },
+    "label": "candidate",
+    "n": 100000,
+    "rep": 1,
+    "sinks": "all",
+    "exit": 0,
+    "wall": 20.146885875001317,
+    "stages": {
+      "input": 1.345049583,
+      "matching": 12.857937416,
+      "output": 5.844287375
+    },
+    "rss_bytes": 522256384,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 428561,
+        "sha256": "6d8face3fdf50587b393697c4034b43609e49ba7c53f4e16a106847e77b26186",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 1285683,
+        "sha256": "d364f37f24ce32285b852e005d628b66f3b7f610331341b329fb6bf787e11145",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 85487,
+        "sha256": "3e1a7b0bcb79d8da8b5b7004aaecbf717964f162b374bd69a8361ceec2237ab5",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 14513,
+        "sha256": "a3df9c7dd25cac68b633e0d1deb1a6013d22a1b5a56547fc550204c973377c5a",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "       20.13 real        87.85 user         4.69 sys\n           522256384  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               35590  page reclaims\n                 572  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                5471  voluntary context switches\n              481061  involuntary context switches\n        506483144323  instructions retired\n        288491426671  cycles elapsed\n           466666288  peak memory footprint\n",
+    "input_rows": 200000,
+    "output_bytes": 490315934
+  },
+  {
+    "foreign_key_check": [],
+    "sink_tables": {
+      "parquet/candidate_edges.parquet": {
+        "rows": 428561,
+        "sha256": "1acbca4cad71170153e9c59bd8ad083188f848bb7e0d27cf7f45cde77ce8d352",
+        "schema": "a_id: string not null\nb_id: string not null\nrank: int64 not null\nscore: double not null"
+      },
+      "parquet/field_scores.parquet": {
+        "rows": 1285683,
+        "sha256": "8d6d645ccfaba80c80e9f6f5bcdf80e3b78e9ac0d6f28b6bcf0b02d248755283",
+        "schema": "a_id: string not null\nb_id: string not null\nfield_a: string not null\nfield_b: string not null\nmethod: string not null\nscore: double not null\nweight: double not null"
+      },
+      "parquet/relationships.parquet": {
+        "rows": 85487,
+        "sha256": "ae00296fb471fcdee97741697642e0efdb9bc693335bf80f3ce8a2fc3c41cdf7",
+        "schema": "counterparty_id: string not null\nentity_id: string not null\nscore: double\nrelationship_type: string not null\nreason: string\nrank: uint8\ncountry_code: string\nlegal_name: string"
+      },
+      "parquet/unmatched.parquet": {
+        "rows": 14513,
+        "sha256": "dcb10ab077295525727b1a01dd7392dca7b33a29b29a338af2e2bb52b759c030",
+        "schema": "counterparty_id: string not null\ncounterparty_name: string\ndomicile: string\nbest_score: double\nbest_a_id: string"
+      },
+      "sqlite/a_records": {
+        "rows": 100000,
+        "sha256": "e7a287b1685e4ce1889dc25cf89fa193207200a8c0814a47481f9ac302fc3004",
+        "columns": [
+          "id",
+          "country_code",
+          "entity_id",
+          "legal_name"
+        ]
+      },
+      "sqlite/b_records": {
+        "rows": 100000,
+        "sha256": "502313d356a1805546efa6d9236c18fde8dccb3a833a045cf08bbf6f8bd433ab",
+        "columns": [
+          "id",
+          "counterparty_id",
+          "counterparty_name",
+          "domicile"
+        ]
+      },
+      "sqlite/relationships": {
+        "rows": 85487,
+        "sha256": "e9d88e345915934818953d5f43bbf628a221f028423c658aaf267fc446c16d5d",
+        "columns": [
+          "a_id",
+          "b_id",
+          "score",
+          "rank",
+          "relationship_type",
+          "reason"
+        ]
+      },
+      "sqlite/metadata": {
+        "rows": 11,
+        "sha256": "a7ddb4c93813929107e7dca4f07aa48f2a304d54246d5353467d6f7046fcaa70",
+        "columns": [
+          "key",
+          "value"
+        ]
+      },
+      "sqlite/candidate_edges": {
+        "rows": 428561,
+        "sha256": "1acbca4cad71170153e9c59bd8ad083188f848bb7e0d27cf7f45cde77ce8d352",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "sqlite/field_scores": {
+        "rows": 1285683,
+        "sha256": "8d6d645ccfaba80c80e9f6f5bcdf80e3b78e9ac0d6f28b6bcf0b02d248755283",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      }
+    },
+    "label": "baseline",
+    "n": 100000,
+    "rep": 1,
+    "sinks": "all",
+    "exit": 0,
+    "wall": 19.21693520799454,
+    "stages": {
+      "input": 1.189814792,
+      "matching": 12.442689375,
+      "output": 5.492813833
+    },
+    "rss_bytes": 677314560,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 428561,
+        "sha256": "6d8face3fdf50587b393697c4034b43609e49ba7c53f4e16a106847e77b26186",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 1285683,
+        "sha256": "d364f37f24ce32285b852e005d628b66f3b7f610331341b329fb6bf787e11145",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 85487,
+        "sha256": "3e1a7b0bcb79d8da8b5b7004aaecbf717964f162b374bd69a8361ceec2237ab5",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 14513,
+        "sha256": "a3df9c7dd25cac68b633e0d1deb1a6013d22a1b5a56547fc550204c973377c5a",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "       19.20 real        82.20 user         4.05 sys\n           677314560  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               45312  page reclaims\n                 578  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                2452  voluntary context switches\n              430192  involuntary context switches\n        492407939081  instructions retired\n        273927133701  cycles elapsed\n           584254376  peak memory footprint\n",
+    "input_rows": 200000,
+    "output_bytes": 499194782
+  },
+  {
+    "foreign_key_check": [],
+    "sink_tables": {
+      "parquet/candidate_edges.parquet": {
+        "rows": 428561,
+        "sha256": "1acbca4cad71170153e9c59bd8ad083188f848bb7e0d27cf7f45cde77ce8d352",
+        "schema": "a_id: string not null\nb_id: string not null\nrank: int64 not null\nscore: double not null"
+      },
+      "parquet/field_scores.parquet": {
+        "rows": 1285683,
+        "sha256": "8d6d645ccfaba80c80e9f6f5bcdf80e3b78e9ac0d6f28b6bcf0b02d248755283",
+        "schema": "a_id: string not null\nb_id: string not null\nfield_a: string not null\nfield_b: string not null\nmethod: string not null\nscore: double not null\nweight: double not null"
+      },
+      "parquet/relationships.parquet": {
+        "rows": 85487,
+        "sha256": "ae00296fb471fcdee97741697642e0efdb9bc693335bf80f3ce8a2fc3c41cdf7",
+        "schema": "counterparty_id: string not null\nentity_id: string not null\nscore: double\nrelationship_type: string not null\nreason: string\nrank: uint8\ncountry_code: string\nlegal_name: string"
+      },
+      "parquet/unmatched.parquet": {
+        "rows": 14513,
+        "sha256": "dcb10ab077295525727b1a01dd7392dca7b33a29b29a338af2e2bb52b759c030",
+        "schema": "counterparty_id: string not null\ncounterparty_name: string\ndomicile: string\nbest_score: double\nbest_a_id: string"
+      },
+      "sqlite/a_records": {
+        "rows": 100000,
+        "sha256": "e7a287b1685e4ce1889dc25cf89fa193207200a8c0814a47481f9ac302fc3004",
+        "columns": [
+          "id",
+          "country_code",
+          "entity_id",
+          "legal_name"
+        ]
+      },
+      "sqlite/b_records": {
+        "rows": 100000,
+        "sha256": "502313d356a1805546efa6d9236c18fde8dccb3a833a045cf08bbf6f8bd433ab",
+        "columns": [
+          "id",
+          "counterparty_id",
+          "counterparty_name",
+          "domicile"
+        ]
+      },
+      "sqlite/relationships": {
+        "rows": 85487,
+        "sha256": "e9d88e345915934818953d5f43bbf628a221f028423c658aaf267fc446c16d5d",
+        "columns": [
+          "a_id",
+          "b_id",
+          "score",
+          "rank",
+          "relationship_type",
+          "reason"
+        ]
+      },
+      "sqlite/metadata": {
+        "rows": 11,
+        "sha256": "a7ddb4c93813929107e7dca4f07aa48f2a304d54246d5353467d6f7046fcaa70",
+        "columns": [
+          "key",
+          "value"
+        ]
+      },
+      "sqlite/candidate_edges": {
+        "rows": 428561,
+        "sha256": "1acbca4cad71170153e9c59bd8ad083188f848bb7e0d27cf7f45cde77ce8d352",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "sqlite/field_scores": {
+        "rows": 1285683,
+        "sha256": "8d6d645ccfaba80c80e9f6f5bcdf80e3b78e9ac0d6f28b6bcf0b02d248755283",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      }
+    },
+    "label": "baseline",
+    "n": 100000,
+    "rep": 2,
+    "sinks": "all",
+    "exit": 0,
+    "wall": 19.20887562498683,
+    "stages": {
+      "input": 1.171583375,
+      "matching": 12.482875042,
+      "output": 5.450194125
+    },
+    "rss_bytes": 684670976,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 428561,
+        "sha256": "6d8face3fdf50587b393697c4034b43609e49ba7c53f4e16a106847e77b26186",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 1285683,
+        "sha256": "d364f37f24ce32285b852e005d628b66f3b7f610331341b329fb6bf787e11145",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 85487,
+        "sha256": "3e1a7b0bcb79d8da8b5b7004aaecbf717964f162b374bd69a8361ceec2237ab5",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 14513,
+        "sha256": "a3df9c7dd25cac68b633e0d1deb1a6013d22a1b5a56547fc550204c973377c5a",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "       19.19 real        81.49 user         4.11 sys\n           684670976  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               45346  page reclaims\n                 575  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                1872  voluntary context switches\n              440191  involuntary context switches\n        492512722756  instructions retired\n        275494022684  cycles elapsed\n           598279104  peak memory footprint\n",
+    "input_rows": 200000,
+    "output_bytes": 498985128
+  },
+  {
+    "foreign_key_check": [],
+    "sink_tables": {
+      "parquet/candidate_edges.parquet": {
+        "rows": 428561,
+        "sha256": "1acbca4cad71170153e9c59bd8ad083188f848bb7e0d27cf7f45cde77ce8d352",
+        "schema": "a_id: string not null\nb_id: string not null\nrank: int64 not null\nscore: double not null"
+      },
+      "parquet/field_scores.parquet": {
+        "rows": 1285683,
+        "sha256": "8d6d645ccfaba80c80e9f6f5bcdf80e3b78e9ac0d6f28b6bcf0b02d248755283",
+        "schema": "a_id: string not null\nb_id: string not null\nfield_a: string not null\nfield_b: string not null\nmethod: string not null\nscore: double not null\nweight: double not null"
+      },
+      "parquet/relationships.parquet": {
+        "rows": 85487,
+        "sha256": "ae00296fb471fcdee97741697642e0efdb9bc693335bf80f3ce8a2fc3c41cdf7",
+        "schema": "counterparty_id: string not null\nentity_id: string not null\nscore: double\nrelationship_type: string not null\nreason: string\nrank: uint8\ncountry_code: string\nlegal_name: string"
+      },
+      "parquet/unmatched.parquet": {
+        "rows": 14513,
+        "sha256": "dcb10ab077295525727b1a01dd7392dca7b33a29b29a338af2e2bb52b759c030",
+        "schema": "counterparty_id: string not null\ncounterparty_name: string\ndomicile: string\nbest_score: double\nbest_a_id: string"
+      },
+      "sqlite/a_records": {
+        "rows": 100000,
+        "sha256": "e7a287b1685e4ce1889dc25cf89fa193207200a8c0814a47481f9ac302fc3004",
+        "columns": [
+          "id",
+          "country_code",
+          "entity_id",
+          "legal_name"
+        ]
+      },
+      "sqlite/b_records": {
+        "rows": 100000,
+        "sha256": "502313d356a1805546efa6d9236c18fde8dccb3a833a045cf08bbf6f8bd433ab",
+        "columns": [
+          "id",
+          "counterparty_id",
+          "counterparty_name",
+          "domicile"
+        ]
+      },
+      "sqlite/relationships": {
+        "rows": 85487,
+        "sha256": "e9d88e345915934818953d5f43bbf628a221f028423c658aaf267fc446c16d5d",
+        "columns": [
+          "a_id",
+          "b_id",
+          "score",
+          "rank",
+          "relationship_type",
+          "reason"
+        ]
+      },
+      "sqlite/metadata": {
+        "rows": 11,
+        "sha256": "a7ddb4c93813929107e7dca4f07aa48f2a304d54246d5353467d6f7046fcaa70",
+        "columns": [
+          "key",
+          "value"
+        ]
+      },
+      "sqlite/candidate_edges": {
+        "rows": 428561,
+        "sha256": "1acbca4cad71170153e9c59bd8ad083188f848bb7e0d27cf7f45cde77ce8d352",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "sqlite/field_scores": {
+        "rows": 1285683,
+        "sha256": "8d6d645ccfaba80c80e9f6f5bcdf80e3b78e9ac0d6f28b6bcf0b02d248755283",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      }
+    },
+    "label": "candidate",
+    "n": 100000,
+    "rep": 2,
+    "sinks": "all",
+    "exit": 0,
+    "wall": 19.455267166995327,
+    "stages": {
+      "input": 1.378904584,
+      "matching": 12.581536459,
+      "output": 5.387836917
+    },
+    "rss_bytes": 516194304,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 428561,
+        "sha256": "6d8face3fdf50587b393697c4034b43609e49ba7c53f4e16a106847e77b26186",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 1285683,
+        "sha256": "d364f37f24ce32285b852e005d628b66f3b7f610331341b329fb6bf787e11145",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 85487,
+        "sha256": "3e1a7b0bcb79d8da8b5b7004aaecbf717964f162b374bd69a8361ceec2237ab5",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 14513,
+        "sha256": "a3df9c7dd25cac68b633e0d1deb1a6013d22a1b5a56547fc550204c973377c5a",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "       19.44 real        80.32 user         3.96 sys\n           516194304  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               35731  page reclaims\n                 584  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                1936  voluntary context switches\n              429667  involuntary context switches\n        504799676208  instructions retired\n        271854349355  cycles elapsed\n           488391472  peak memory footprint\n",
+    "input_rows": 200000,
+    "output_bytes": 490268763
+  },
+  {
+    "foreign_key_check": [],
+    "sink_tables": {},
+    "label": "baseline",
+    "n": 100000,
+    "rep": 0,
+    "sinks": "csv",
+    "exit": 0,
+    "wall": 15.403128207995906,
+    "stages": {
+      "input": 1.190512667,
+      "matching": 12.577997458,
+      "output": 1.536784042
+    },
+    "rss_bytes": 679903232,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 428561,
+        "sha256": "6d8face3fdf50587b393697c4034b43609e49ba7c53f4e16a106847e77b26186",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 1285683,
+        "sha256": "d364f37f24ce32285b852e005d628b66f3b7f610331341b329fb6bf787e11145",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 85487,
+        "sha256": "3e1a7b0bcb79d8da8b5b7004aaecbf717964f162b374bd69a8361ceec2237ab5",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 14513,
+        "sha256": "a3df9c7dd25cac68b633e0d1deb1a6013d22a1b5a56547fc550204c973377c5a",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "       15.39 real        76.93 user         3.56 sys\n           679903232  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               44997  page reclaims\n                 498  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                 699  voluntary context switches\n              400979  involuntary context switches\n        445381991833  instructions retired\n        257529631872  cycles elapsed\n           595510232  peak memory footprint\n",
+    "input_rows": 200000,
+    "output_bytes": 273783057
+  },
+  {
+    "foreign_key_check": [],
+    "sink_tables": {},
+    "label": "candidate",
+    "n": 100000,
+    "rep": 0,
+    "sinks": "csv",
+    "exit": 0,
+    "wall": 16.812158041997463,
+    "stages": {
+      "input": 1.397602792,
+      "matching": 13.054326708,
+      "output": 2.263909708
+    },
+    "rss_bytes": 520912896,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 428561,
+        "sha256": "6d8face3fdf50587b393697c4034b43609e49ba7c53f4e16a106847e77b26186",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 1285683,
+        "sha256": "d364f37f24ce32285b852e005d628b66f3b7f610331341b329fb6bf787e11145",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 85487,
+        "sha256": "3e1a7b0bcb79d8da8b5b7004aaecbf717964f162b374bd69a8361ceec2237ab5",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 14513,
+        "sha256": "a3df9c7dd25cac68b633e0d1deb1a6013d22a1b5a56547fc550204c973377c5a",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "       16.80 real        83.58 user         3.94 sys\n           520912896  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               35010  page reclaims\n                 495  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                 952  voluntary context switches\n              430660  involuntary context switches\n        463152540733  instructions retired\n        273548697740  cycles elapsed\n           493142880  peak memory footprint\n",
+    "input_rows": 200000,
+    "output_bytes": 273782802
+  }
+]

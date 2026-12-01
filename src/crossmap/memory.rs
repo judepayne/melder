@@ -18,7 +18,7 @@
 //! the critical path (encoding dominates at ~4–6 ms per request).  The coarser
 //! `RwLock` has no measurable throughput impact.
 
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::path::{Path, PathBuf};
 use std::sync::RwLock;
 
@@ -32,14 +32,14 @@ use crate::util::rename_replacing;
 
 #[derive(Debug)]
 struct Inner {
-    a_to_b: HashMap<String, String>,
+    a_to_b: BTreeMap<String, String>,
     b_to_a: HashMap<String, String>,
 }
 
 impl Inner {
     fn new() -> Self {
         Self {
-            a_to_b: HashMap::new(),
+            a_to_b: BTreeMap::new(),
             b_to_a: HashMap::new(),
         }
     }
@@ -364,6 +364,22 @@ impl CrossMapOps for MemoryCrossMap {
         g.a_to_b.is_empty()
     }
 
+    fn pairs_page(
+        &self,
+        after_a: Option<&str>,
+        limit: usize,
+    ) -> Result<Vec<(String, String)>, CrossMapError> {
+        use std::ops::Bound::{Excluded, Unbounded};
+
+        let g = self.inner.read().unwrap_or_else(|e| e.into_inner());
+        let lower = after_a.map_or(Unbounded, Excluded);
+        Ok(g.a_to_b
+            .range::<str, _>((lower, Unbounded))
+            .take(limit)
+            .map(|(a, b)| (a.clone(), b.clone()))
+            .collect())
+    }
+
     fn pairs(&self) -> Vec<(String, String)> {
         let g = self.inner.read().unwrap_or_else(|e| e.into_inner());
         g.a_to_b
@@ -379,6 +395,11 @@ impl CrossMapOps for MemoryCrossMap {
 mod tests {
     use super::*;
     use tempfile::tempdir;
+
+    #[test]
+    fn bounded_pair_pages() {
+        super::super::traits::tests::check_paging(&MemoryCrossMap::new());
+    }
 
     #[test]
     fn strict_load_rejects_conflicting_ownership_in_both_directions() {

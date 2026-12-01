@@ -1,0 +1,17 @@
+[2m2026-12-01T11:03:19.324241Z[0m [32m INFO[0m bulk_load complete [3mside[0m[2m=[0m"a" [3mrecords[0m[2m=[0m4 [3melapsed_secs[0m[2m=[0m"0.0"
+[2m2026-12-01T11:03:19.324407Z[0m [32m INFO[0m bulk_load complete [3mside[0m[2m=[0m"b" [3mrecords[0m[2m=[0m4 [3melapsed_secs[0m[2m=[0m"0.0"
+[2m2026-12-01T11:03:19.324550Z[0m [32m INFO[0m BM25 index build complete [3ma_records[0m[2m=[0m4 [3melapsed_ms[0m[2m=[0m"0.1"
+[2m2026-12-01T11:03:19.324860Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m4 [3mtotal[0m[2m=[0m4 [3mrate[0m[2m=[0m"13061" [3meta_s[0m[2m=[0m"0"
+
+Batch matching complete:
+  Total B records: 4
+  Skipped (crossmap): 0
+  Auto-matched: 2
+  Review:       1
+  No match:     1
+  Scoring time: 0.0s
+  Total elapsed:0.0s
+  Throughput:   10553 records/sec
+
+Output files:
+  database:      /tmp/melder-phase2-ob30orwe/greedy-sqlite-plain-sqlite-full/output.sqlite

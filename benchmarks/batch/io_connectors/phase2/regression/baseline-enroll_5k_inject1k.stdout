@@ -1,0 +1,41 @@
+=== Phase 0: Using existing data ===
+
+=== Phase 1: Starting enroll server ===
+  [meld] Initializing encoder pool (model=all-MiniLM-L6-v2, pool_size=4, device=cpu)...
+  [meld] [2m2026-12-01T10:42:40.915913Z[0m [32m INFO[0m building combined embedding index [3mside[0m[2m=[0m"A" [3mrecords[0m[2m=[0m5000 [3mdim[0m[2m=[0m768 [3mfields[0m[2m=[0m2
+  [meld] [2m2026-12-01T10:42:42.815274Z[0m [32m INFO[0m embedding encoding progress [3mside[0m[2m=[0m"A" [3mencoded[0m[2m=[0m1024 [3mtotal[0m[2m=[0m5000 [3mpct[0m[2m=[0m"20"
+  [meld] [2m2026-12-01T10:42:44.729266Z[0m [32m INFO[0m embedding encoding progress [3mside[0m[2m=[0m"A" [3mencoded[0m[2m=[0m2048 [3mtotal[0m[2m=[0m5000 [3mpct[0m[2m=[0m"41"
+  [meld] [2m2026-12-01T10:42:46.622641Z[0m [32m INFO[0m embedding encoding progress [3mside[0m[2m=[0m"A" [3mencoded[0m[2m=[0m3072 [3mtotal[0m[2m=[0m5000 [3mpct[0m[2m=[0m"61"
+  [meld] [2m2026-12-01T10:42:48.552443Z[0m [32m INFO[0m embedding encoding progress [3mside[0m[2m=[0m"A" [3mencoded[0m[2m=[0m4096 [3mtotal[0m[2m=[0m5000 [3mpct[0m[2m=[0m"82"
+Server ready.
+
+=== Phase 2: Verify pool ===
+  Pool count: 5000
+  PASS — Pool loaded correctly
+
+=== Phase 3: Enrolling 1,000 records ===
+  Enrolled 200/1000 (207 rec/s, 413 edges so far)
+  Enrolled 400/1000 (210 rec/s, 799 edges so far)
+  Enrolled 600/1000 (210 rec/s, 1200 edges so far)
+  Enrolled 800/1000 (212 rec/s, 1626 edges so far)
+  Enrolled 1000/1000 (211 rec/s, 2019 edges so far)
+  Done: 1000 records in 4.7s, 0 errors, 2019 total edges
+  [enroll_edges] PASS — 2019 edge pairs match expected
+
+=== Phase 4: Removing 50 records ===
+  Removed: 50, Verified gone: 50, Errors: 0
+  PASS — All removals verified
+  Pool count: 5950 (expected ~5950)
+
+=== Phase 5: Post-removal enrollment (50 records) ===
+  Enrolled: 50, Edges: 112
+  [post_remove_edges] PASS — 112 edge pairs match expected
+
+=== Phase 6: Verify no edges to removed records ===
+  PASS — No edges to removed records
+
+Stopping server...
+
+============================================================
+RESULT: ALL CHECKS PASSED
+============================================================

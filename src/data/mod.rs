@@ -1,3 +1,7 @@
+//! Compatible file loaders and batch input adapters.
+
+pub mod source;
+pub use source::FileBatchSource;
 pub mod csv;
 pub mod jsonl;
 #[cfg(feature = "parquet-format")]
@@ -63,16 +67,55 @@ pub fn stream_dataset(
     chunk_size: usize,
     callback: &mut dyn FnMut(Vec<(String, Record)>),
 ) -> Result<usize, DataError> {
+    try_stream_dataset(
+        path,
+        id_field,
+        required_fields,
+        format,
+        chunk_size,
+        &mut |rows| {
+            callback(rows);
+            Ok(())
+        },
+    )
+}
+
+/// Stream file chunks with immediate propagation of consumer failures.
+pub fn try_stream_dataset(
+    path: &Path,
+    id_field: &str,
+    required_fields: &[String],
+    format: Option<&str>,
+    chunk_size: usize,
+    callback: &mut dyn FnMut(Vec<(String, Record)>) -> Result<(), DataError>,
+) -> Result<usize, DataError> {
+    let mut source = FileBatchSource::new(path, id_field, required_fields, format);
+    source.stream(chunk_size, callback)
+}
+
+// Parser dispatch is private to the file adapter; all runners pull that adapter.
+fn parse_dataset(
+    path: &Path,
+    id_field: &str,
+    required_fields: &[String],
+    format: Option<&str>,
+    chunk_size: usize,
+    callback: &mut dyn FnMut(Vec<(String, Record)>) -> Result<(), DataError>,
+) -> Result<usize, DataError> {
     let fmt = match format {
         Some(f) => f.to_lowercase(),
         None => infer_format(path),
     };
 
     match fmt.as_str() {
-        "csv" => stream_csv(path, id_field, required_fields, chunk_size, callback),
-        "jsonl" | "ndjson" => stream_jsonl(path, id_field, required_fields, chunk_size, callback),
+        "csv" => csv::try_stream_csv(path, id_field, required_fields, chunk_size, callback),
+        "jsonl" | "ndjson" => {
+            jsonl::try_stream_jsonl(path, id_field, required_fields, chunk_size, callback)
+        }
         #[cfg(feature = "parquet-format")]
-        "parquet" => stream_parquet(path, id_field, required_fields, chunk_size, callback),
+        "parquet" => {
+            parquet::try_stream_parquet(path, id_field, required_fields, chunk_size, callback)
+        }
         #[cfg(not(feature = "parquet-format"))]
         "parquet" => Err(DataError::Parse(format!(
             "parquet format requires the 'parquet-format' feature: cargo build --features parquet-format (file: {})",

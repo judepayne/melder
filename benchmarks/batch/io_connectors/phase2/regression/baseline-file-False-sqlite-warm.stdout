@@ -1,0 +1,40 @@
+[2m2026-12-01T10:43:13.600011Z[0m [32m INFO[0m bulk_load progress [3mside[0m[2m=[0m"a" [3mrecords[0m[2m=[0m10000 [3mrate[0m[2m=[0m"205203"
+[2m2026-12-01T10:43:13.611330Z[0m [32m INFO[0m bulk_load complete [3mside[0m[2m=[0m"a" [3mrecords[0m[2m=[0m10000 [3melapsed_secs[0m[2m=[0m"0.1"
+[2m2026-12-01T10:43:13.660710Z[0m [32m INFO[0m bulk_load progress [3mside[0m[2m=[0m"b" [3mrecords[0m[2m=[0m10000 [3mrate[0m[2m=[0m"202729"
+[2m2026-12-01T10:43:13.668647Z[0m [32m INFO[0m bulk_load complete [3mside[0m[2m=[0m"b" [3mrecords[0m[2m=[0m10000 [3melapsed_secs[0m[2m=[0m"0.1"
+[2m2026-12-01T10:43:13.668872Z[0m [32m INFO[0m scoring log opened [3mpath[0m[2m=[0m/tmp/melder-phase2-regression-ynz8imzu/baseline-file-False-sqlite/warm/csv/scores.phase2_regression.sqlite.70044.1796121793668769000.scoring_log.ndjson [3mzstd[0m[2m=[0mfalse
+[2m2026-12-01T10:43:14.075711Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m1000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"2555" [3meta_s[0m[2m=[0m"4"
+[2m2026-12-01T10:43:14.459232Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m2000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"2581" [3meta_s[0m[2m=[0m"3"
+[2m2026-12-01T10:43:14.804068Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m3000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"2679" [3meta_s[0m[2m=[0m"3"
+[2m2026-12-01T10:43:15.193231Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m4000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"2651" [3meta_s[0m[2m=[0m"2"
+[2m2026-12-01T10:43:15.625685Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m5000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"2575" [3meta_s[0m[2m=[0m"2"
+[2m2026-12-01T10:43:16.075183Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m6000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"2509" [3meta_s[0m[2m=[0m"2"
+[2m2026-12-01T10:43:16.434491Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m7000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"2545" [3meta_s[0m[2m=[0m"1"
+[2m2026-12-01T10:43:16.797443Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m8000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"2570" [3meta_s[0m[2m=[0m"1"
+[2m2026-12-01T10:43:17.199368Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m9000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"2560" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T10:43:17.611852Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m10000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"2546" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T10:43:17.682962Z[0m [32m INFO[0m CSV output written [3mrelationships[0m[2m=[0m0 [3munmatched[0m[2m=[0m10000 [3mfield_scores[0m[2m=[0m0 [3mdir[0m[2m=[0m/tmp/melder-phase2-regression-ynz8imzu/baseline-file-False-sqlite/warm/csv
+[2m2026-12-01T10:43:17.686319Z[0m [32m INFO[0m Parquet output written [3mrelationships[0m[2m=[0m0 [3munmatched[0m[2m=[0m10000 [3mfield_scores[0m[2m=[0m0 [3mdir[0m[2m=[0m/tmp/melder-phase2-regression-ynz8imzu/baseline-file-False-sqlite/warm/parquet
+[2m2026-12-01T10:43:17.718947Z[0m [32m INFO[0m SQLite DB written [3mpath[0m[2m=[0m/tmp/melder-phase2-regression-ynz8imzu/baseline-file-False-sqlite/warm/out.sqlite [3ma_records[0m[2m=[0m10000 [3mb_records[0m[2m=[0m10000 [3mrelationships[0m[2m=[0m0
+
+Batch matching complete:
+  Total B records: 10000
+  Skipped (crossmap): 0
+  Auto-matched: 0
+  Review:       0
+  No match:     10000
+  Batch assignment: graph (approximate)
+  Groups: 0 exact · 0 approximate · largest: 0 records
+  Retained edges: 0 · fixed pairs: 0
+  Graph solver time: 0.000027s
+  Result: no positive eligible score.
+  Scoring time: 3.9s
+  Total elapsed:4.0s
+  Throughput:   2545 records/sec
+
+Output files:
+  relationships: /tmp/melder-phase2-regression-ynz8imzu/baseline-file-False-sqlite/warm/csv/relationships.csv (0 rows)
+  unmatched:     /tmp/melder-phase2-regression-ynz8imzu/baseline-file-False-sqlite/warm/csv/unmatched.csv (10000 rows)
+  relationships: /tmp/melder-phase2-regression-ynz8imzu/baseline-file-False-sqlite/warm/parquet/relationships.parquet (0 rows)
+  unmatched:     /tmp/melder-phase2-regression-ynz8imzu/baseline-file-False-sqlite/warm/parquet/unmatched.parquet (10000 rows)
+  database:      /tmp/melder-phase2-regression-ynz8imzu/baseline-file-False-sqlite/warm/out.sqlite

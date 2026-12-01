@@ -1,0 +1,7 @@
+[2m2026-12-01T11:03:26.092849Z[0m [32m INFO[0m WAL replayed legacy file [3mevents[0m[2m=[0m12 [3mpath[0m[2m=[0m/tmp/melder-phase2-ob30orwe/greedy-memory-plain-csv-full/original-baseline-history/native_phase1_greedy.match_log_20261201T100855Z_000001.ndjson
+[2m2026-12-01T11:03:26.092951Z[0m [32m INFO[0m WAL replayed legacy file [3mevents[0m[2m=[0m12 [3mpath[0m[2m=[0m/tmp/melder-phase2-ob30orwe/greedy-memory-plain-csv-full/original-baseline-history/native_phase1_greedy.match_log_20261201T100855Z_000001.ndjson
+[2m2026-12-01T11:03:26.093326Z[0m [32m INFO[0m CSV output written [3mrelationships[0m[2m=[0m3 [3munmatched[0m[2m=[0m1 [3mfield_scores[0m[2m=[0m0 [3mdir[0m[2m=[0m/tmp/melder-phase2-ob30orwe/greedy-memory-plain-csv-full/baseline-replay/csv
+Export complete (build pipeline):
+  relationships.csv: 2 matches + 1 review
+  unmatched.csv:     1 records
+  elapsed:           0.0s

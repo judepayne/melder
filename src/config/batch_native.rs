@@ -7,8 +7,8 @@ use super::schema::{Config, MatchMethod};
 /// Validated matching configuration for the initial native, in-memory batch API.
 ///
 /// Construct from deserialized configuration; dataset paths and output bindings
-/// are not required. Embedding indexes, file persistence, hooks and scoring
-/// evidence are deliberately unsupported in this first slice.
+/// are not required. Embeddings require an explicit local or remote encoder.
+/// File persistence, hooks and scoring evidence remain unsupported.
 #[derive(Debug)]
 pub struct BatchJob {
     config: Config,
@@ -24,7 +24,13 @@ impl BatchJob {
             .match_fields
             .iter()
             .any(|f| f.method == MatchMethod::Embedding)
-            || config.batch.db_path.is_some()
+        {
+            super::validation::validate_embeddings_source(
+                &config.embeddings.model,
+                config.embeddings.remote_encoder_cmd.as_deref(),
+            )?;
+        }
+        if config.batch.db_path.is_some()
             || config.scoring_log.enabled
             || config.hooks.command.is_some()
             || config.exclusions.path.is_some()
@@ -32,7 +38,7 @@ impl BatchJob {
         {
             return Err(ConfigError::InvalidValue {
                 field: "native batch".into(),
-                message: "Phase 1 supports memory jobs without embeddings, scoring evidence, hooks or file exclusions".into(),
+                message: "Native batch supports memory jobs without scoring evidence, hooks or file exclusions".into(),
             });
         }
         super::defaults::normalise_blocking(&mut config);
@@ -67,6 +73,27 @@ match_fields: [{ field_a: name, field_b: name, method: exact, weight: 1.0 }]
 thresholds: { auto_match: 0.9, review_floor: 0.5 }
 "#,
         )
+    }
+
+    #[test]
+    fn embeddings_require_explicit_source_not_cache_paths() -> Result<(), Box<dyn std::error::Error>>
+    {
+        for remote in [false, true] {
+            let mut config = make_config()?;
+            config.match_fields[0].method = MatchMethod::Embedding;
+            if remote {
+                config.embeddings.remote_encoder_cmd = Some("python3 encoder.py".into());
+                config.performance.encoder_pool_size = Some(1);
+            } else {
+                config.embeddings.model = "explicit-model".into();
+            }
+            let job = BatchJob::new(config)?;
+            assert!(
+                job.config().embeddings.a_cache_dir.is_empty(),
+                "cache remains optional"
+            );
+        }
+        Ok(())
     }
 
     #[test]

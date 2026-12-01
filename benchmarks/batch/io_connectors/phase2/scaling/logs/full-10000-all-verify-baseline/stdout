@@ -1,0 +1,41 @@
+[2m2026-12-01T12:58:33.510434Z[0m [32m INFO[0m bulk_load progress [3mside[0m[2m=[0m"a" [3mrecords[0m[2m=[0m10000 [3mrate[0m[2m=[0m"207372"
+[2m2026-12-01T12:58:33.518354Z[0m [32m INFO[0m bulk_load complete [3mside[0m[2m=[0m"a" [3mrecords[0m[2m=[0m10000 [3melapsed_secs[0m[2m=[0m"0.1"
+[2m2026-12-01T12:58:33.566595Z[0m [32m INFO[0m bulk_load progress [3mside[0m[2m=[0m"b" [3mrecords[0m[2m=[0m10000 [3mrate[0m[2m=[0m"207502"
+[2m2026-12-01T12:58:33.573395Z[0m [32m INFO[0m bulk_load complete [3mside[0m[2m=[0m"b" [3mrecords[0m[2m=[0m10000 [3melapsed_secs[0m[2m=[0m"0.1"
+[2m2026-12-01T12:58:33.574919Z[0m [32m INFO[0m scoring log opened [3mpath[0m[2m=[0m/private/tmp/melder-scaling-yd95s_0n/full-10000-all-verify-baseline/csv/scores.phase2_regression.sqlite.9253.1796129913573852000.scoring_log.ndjson [3mzstd[0m[2m=[0mfalse
+[2m2026-12-01T12:58:33.608859Z[0m [32m INFO[0m BM25 index build complete [3ma_records[0m[2m=[0m10000 [3melapsed_ms[0m[2m=[0m"17.7"
+[2m2026-12-01T12:58:33.653113Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m1000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"22610" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T12:58:33.676424Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m2000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"29612" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T12:58:33.700037Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m3000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"32911" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T12:58:33.723030Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m4000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"35042" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T12:58:33.746301Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m5000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"36385" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T12:58:33.769387Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m6000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"37381" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T12:58:33.792781Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m7000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"38064" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T12:58:33.815843Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m8000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"38654" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T12:58:33.839694Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m9000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"38992" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T12:58:33.867331Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m10000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"38692" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T12:58:33.917643Z[0m [32m INFO[0m CSV output written [3mrelationships[0m[2m=[0m7837 [3munmatched[0m[2m=[0m2163 [3mfield_scores[0m[2m=[0m23511 [3mdir[0m[2m=[0m/private/tmp/melder-scaling-yd95s_0n/full-10000-all-verify-baseline/csv
+[2m2026-12-01T12:58:33.928393Z[0m [32m INFO[0m Parquet output written [3mrelationships[0m[2m=[0m7837 [3munmatched[0m[2m=[0m2163 [3mfield_scores[0m[2m=[0m23511 [3mdir[0m[2m=[0m/private/tmp/melder-scaling-yd95s_0n/full-10000-all-verify-baseline/parquet
+[2m2026-12-01T12:58:33.987288Z[0m [32m INFO[0m SQLite DB written [3mpath[0m[2m=[0m/private/tmp/melder-scaling-yd95s_0n/full-10000-all-verify-baseline/output.sqlite [3ma_records[0m[2m=[0m10000 [3mb_records[0m[2m=[0m10000 [3mrelationships[0m[2m=[0m7837
+
+Batch matching complete:
+  Total B records: 10000
+  Skipped (crossmap): 0
+  Auto-matched: 1020
+  Review:       6817
+  No match:     2163
+  Batch assignment: graph (approximate)
+  Groups: 944 exact · 0 approximate · largest: 17 records
+  Retained edges: 1314 · fixed pairs: 0
+  Graph solver time: 0.001395s
+  Result: optimal over all retained eligible pairs.
+  Scoring time: 0.3s
+  Total elapsed:0.3s
+  Throughput:   38628 records/sec
+
+Output files:
+  relationships: /private/tmp/melder-scaling-yd95s_0n/full-10000-all-verify-baseline/csv/relationships.csv (7837 rows)
+  unmatched:     /private/tmp/melder-scaling-yd95s_0n/full-10000-all-verify-baseline/csv/unmatched.csv (2163 rows)
+  relationships: /private/tmp/melder-scaling-yd95s_0n/full-10000-all-verify-baseline/parquet/relationships.parquet (7837 rows)
+  unmatched:     /private/tmp/melder-scaling-yd95s_0n/full-10000-all-verify-baseline/parquet/unmatched.parquet (2163 rows)
+  database:      /private/tmp/melder-scaling-yd95s_0n/full-10000-all-verify-baseline/output.sqlite

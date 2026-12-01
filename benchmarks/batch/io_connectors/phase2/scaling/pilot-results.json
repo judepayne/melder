@@ -1,0 +1,1342 @@
+[
+  {
+    "label": "baseline",
+    "n": 10000,
+    "rep": "warmup",
+    "sinks": "all",
+    "exit": 0,
+    "wall": 1.6576470829895698,
+    "stages": {
+      "input": 0.124442667,
+      "matching": 0.3043185,
+      "output": 0.4587875
+    },
+    "rss_bytes": 95633408,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 41279,
+        "sha256": "897c916f34159acb0da8c53866a3099cb6dd25292d6e89f8de372639c8f61cdd",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 123837,
+        "sha256": "1e46072acc6ff365d5ff26849ee32c2702f711b586fb0785a78e30d9f4851bce",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 7837,
+        "sha256": "3185e8a471f0d2ba109f1d9ec5bd483b77d2b532f4e666e728917bc45c821e6c",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 2163,
+        "sha256": "86691bcf09519fdb8e591b6e8057164c227fdd0407a92a557ee1f162e8a148f2",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "        1.65 real         1.71 user         0.62 sys\n            95633408  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                6375  page reclaims\n                  13  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                 202  voluntary context switches\n               63715  involuntary context switches\n         18742666183  instructions retired\n          7855719990  cycles elapsed\n            83575288  peak memory footprint\n",
+    "input_rows": 20000,
+    "output_bytes": 47893914
+  },
+  {
+    "label": "candidate",
+    "n": 10000,
+    "rep": "warmup",
+    "sinks": "all",
+    "exit": 0,
+    "wall": 1.6454339589981828,
+    "stages": {
+      "input": 0.156044708,
+      "matching": 0.337243791,
+      "output": 0.579647166
+    },
+    "rss_bytes": 84033536,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 41279,
+        "sha256": "897c916f34159acb0da8c53866a3099cb6dd25292d6e89f8de372639c8f61cdd",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 123837,
+        "sha256": "1e46072acc6ff365d5ff26849ee32c2702f711b586fb0785a78e30d9f4851bce",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 7837,
+        "sha256": "3185e8a471f0d2ba109f1d9ec5bd483b77d2b532f4e666e728917bc45c821e6c",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 2163,
+        "sha256": "86691bcf09519fdb8e591b6e8057164c227fdd0407a92a557ee1f162e8a148f2",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "        1.64 real         1.90 user         0.75 sys\n            84033536  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                5508  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                 121  voluntary context switches\n               74959  involuntary context switches\n         21486686385  instructions retired\n          8952435384  cycles elapsed\n            71533024  peak memory footprint\n",
+    "input_rows": 20000,
+    "output_bytes": 52644800
+  },
+  {
+    "label": "baseline",
+    "n": 10000,
+    "rep": 0,
+    "sinks": "all",
+    "exit": 0,
+    "wall": 0.9355658749991562,
+    "stages": {
+      "input": 0.111609916,
+      "matching": 0.315250834,
+      "output": 0.493838292
+    },
+    "rss_bytes": 95813632,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 41279,
+        "sha256": "897c916f34159acb0da8c53866a3099cb6dd25292d6e89f8de372639c8f61cdd",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 123837,
+        "sha256": "1e46072acc6ff365d5ff26849ee32c2702f711b586fb0785a78e30d9f4851bce",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 7837,
+        "sha256": "3185e8a471f0d2ba109f1d9ec5bd483b77d2b532f4e666e728917bc45c821e6c",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 2163,
+        "sha256": "86691bcf09519fdb8e591b6e8057164c227fdd0407a92a557ee1f162e8a148f2",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "        0.93 real         1.77 user         0.61 sys\n            95813632  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                6308  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                 190  voluntary context switches\n               64340  involuntary context switches\n         18717679636  instructions retired\n          8034023251  cycles elapsed\n            83771920  peak memory footprint\n",
+    "input_rows": 20000,
+    "output_bytes": 47925907
+  },
+  {
+    "label": "candidate",
+    "n": 10000,
+    "rep": 0,
+    "sinks": "all",
+    "exit": 0,
+    "wall": 1.0894456670066575,
+    "stages": {
+      "input": 0.140725209,
+      "matching": 0.328328542,
+      "output": 0.601464375
+    },
+    "rss_bytes": 84344832,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 41279,
+        "sha256": "897c916f34159acb0da8c53866a3099cb6dd25292d6e89f8de372639c8f61cdd",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 123837,
+        "sha256": "1e46072acc6ff365d5ff26849ee32c2702f711b586fb0785a78e30d9f4851bce",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 7837,
+        "sha256": "3185e8a471f0d2ba109f1d9ec5bd483b77d2b532f4e666e728917bc45c821e6c",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 2163,
+        "sha256": "86691bcf09519fdb8e591b6e8057164c227fdd0407a92a557ee1f162e8a148f2",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "        1.08 real         1.90 user         0.67 sys\n            84344832  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                5550  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                 129  voluntary context switches\n               74523  involuntary context switches\n         21396067628  instructions retired\n          8797291738  cycles elapsed\n            71844296  peak memory footprint\n",
+    "input_rows": 20000,
+    "output_bytes": 52657455
+  },
+  {
+    "label": "candidate",
+    "n": 10000,
+    "rep": 1,
+    "sinks": "all",
+    "exit": 0,
+    "wall": 1.0920906249957625,
+    "stages": {
+      "input": 0.142343792,
+      "matching": 0.328831292,
+      "output": 0.603114958
+    },
+    "rss_bytes": 84197376,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 41279,
+        "sha256": "897c916f34159acb0da8c53866a3099cb6dd25292d6e89f8de372639c8f61cdd",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 123837,
+        "sha256": "1e46072acc6ff365d5ff26849ee32c2702f711b586fb0785a78e30d9f4851bce",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 7837,
+        "sha256": "3185e8a471f0d2ba109f1d9ec5bd483b77d2b532f4e666e728917bc45c821e6c",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 2163,
+        "sha256": "86691bcf09519fdb8e591b6e8057164c227fdd0407a92a557ee1f162e8a148f2",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "        1.08 real         1.88 user         0.75 sys\n            84197376  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                5549  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                 122  voluntary context switches\n               77374  involuntary context switches\n         21488996012  instructions retired\n          8979682254  cycles elapsed\n            71729632  peak memory footprint\n",
+    "input_rows": 20000,
+    "output_bytes": 52625173
+  },
+  {
+    "label": "baseline",
+    "n": 10000,
+    "rep": 1,
+    "sinks": "all",
+    "exit": 0,
+    "wall": 1.0434328340052161,
+    "stages": {
+      "input": 0.117610125,
+      "matching": 0.307551417,
+      "output": 0.602764958
+    },
+    "rss_bytes": 95895552,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 41279,
+        "sha256": "897c916f34159acb0da8c53866a3099cb6dd25292d6e89f8de372639c8f61cdd",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 123837,
+        "sha256": "1e46072acc6ff365d5ff26849ee32c2702f711b586fb0785a78e30d9f4851bce",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 7837,
+        "sha256": "3185e8a471f0d2ba109f1d9ec5bd483b77d2b532f4e666e728917bc45c821e6c",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 2163,
+        "sha256": "86691bcf09519fdb8e591b6e8057164c227fdd0407a92a557ee1f162e8a148f2",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "        1.04 real         1.78 user         0.61 sys\n            95895552  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                6318  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                 199  voluntary context switches\n               60161  involuntary context switches\n         18661178726  instructions retired\n          8025326236  cycles elapsed\n            83853840  peak memory footprint\n",
+    "input_rows": 20000,
+    "output_bytes": 47899259
+  },
+  {
+    "label": "baseline",
+    "n": 10000,
+    "rep": 2,
+    "sinks": "all",
+    "exit": 0,
+    "wall": 0.9111198340106057,
+    "stages": {
+      "input": 0.114521958,
+      "matching": 0.3108395,
+      "output": 0.470069125
+    },
+    "rss_bytes": 95764480,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 41279,
+        "sha256": "897c916f34159acb0da8c53866a3099cb6dd25292d6e89f8de372639c8f61cdd",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 123837,
+        "sha256": "1e46072acc6ff365d5ff26849ee32c2702f711b586fb0785a78e30d9f4851bce",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 7837,
+        "sha256": "3185e8a471f0d2ba109f1d9ec5bd483b77d2b532f4e666e728917bc45c821e6c",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 2163,
+        "sha256": "86691bcf09519fdb8e591b6e8057164c227fdd0407a92a557ee1f162e8a148f2",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "        0.90 real         1.75 user         0.63 sys\n            95764480  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                6442  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                 197  voluntary context switches\n               67561  involuntary context switches\n         18780848157  instructions retired\n          8059845034  cycles elapsed\n            83722768  peak memory footprint\n",
+    "input_rows": 20000,
+    "output_bytes": 47930524
+  },
+  {
+    "label": "candidate",
+    "n": 10000,
+    "rep": 2,
+    "sinks": "all",
+    "exit": 0,
+    "wall": 1.087867374997586,
+    "stages": {
+      "input": 0.142966083,
+      "matching": 0.327370417,
+      "output": 0.599184542
+    },
+    "rss_bytes": 84393984,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 41279,
+        "sha256": "897c916f34159acb0da8c53866a3099cb6dd25292d6e89f8de372639c8f61cdd",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 123837,
+        "sha256": "1e46072acc6ff365d5ff26849ee32c2702f711b586fb0785a78e30d9f4851bce",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 7837,
+        "sha256": "3185e8a471f0d2ba109f1d9ec5bd483b77d2b532f4e666e728917bc45c821e6c",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 2163,
+        "sha256": "86691bcf09519fdb8e591b6e8057164c227fdd0407a92a557ee1f162e8a148f2",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "        1.08 real         1.89 user         0.77 sys\n            84393984  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                5538  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                 118  voluntary context switches\n               77745  involuntary context switches\n         21525165504  instructions retired\n          9045603559  cycles elapsed\n            71893472  peak memory footprint\n",
+    "input_rows": 20000,
+    "output_bytes": 52598265
+  },
+  {
+    "label": "baseline",
+    "n": 10000,
+    "rep": 0,
+    "sinks": "csv",
+    "exit": 0,
+    "wall": 0.5797765829920536,
+    "stages": {
+      "input": 0.11428425,
+      "matching": 0.309767417,
+      "output": 0.141868459
+    },
+    "rss_bytes": 91766784,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 41279,
+        "sha256": "897c916f34159acb0da8c53866a3099cb6dd25292d6e89f8de372639c8f61cdd",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 123837,
+        "sha256": "1e46072acc6ff365d5ff26849ee32c2702f711b586fb0785a78e30d9f4851bce",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 7837,
+        "sha256": "3185e8a471f0d2ba109f1d9ec5bd483b77d2b532f4e666e728917bc45c821e6c",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 2163,
+        "sha256": "86691bcf09519fdb8e591b6e8057164c227fdd0407a92a557ee1f162e8a148f2",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "        0.57 real         1.47 user         0.58 sys\n            91766784  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                6008  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   9  voluntary context switches\n               70420  involuntary context switches\n         14282949328  instructions retired\n          6792481182  cycles elapsed\n            81035768  peak memory footprint\n",
+    "input_rows": 20000,
+    "output_bytes": 26634169
+  },
+  {
+    "label": "candidate",
+    "n": 10000,
+    "rep": 0,
+    "sinks": "csv",
+    "exit": 0,
+    "wall": 0.6914781249943189,
+    "stages": {
+      "input": 0.141781667,
+      "matching": 0.325709333,
+      "output": 0.20421725
+    },
+    "rss_bytes": 77987840,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 41279,
+        "sha256": "897c916f34159acb0da8c53866a3099cb6dd25292d6e89f8de372639c8f61cdd",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 123837,
+        "sha256": "1e46072acc6ff365d5ff26849ee32c2702f711b586fb0785a78e30d9f4851bce",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 7837,
+        "sha256": "3185e8a471f0d2ba109f1d9ec5bd483b77d2b532f4e666e728917bc45c821e6c",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 2163,
+        "sha256": "86691bcf09519fdb8e591b6e8057164c227fdd0407a92a557ee1f162e8a148f2",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "        0.68 real         1.58 user         0.73 sys\n            77987840  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                5148  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                  16  voluntary context switches\n               78449  involuntary context switches\n         16277656679  instructions retired\n          7695035243  cycles elapsed\n            66961888  peak memory footprint\n",
+    "input_rows": 20000,
+    "output_bytes": 26633923
+  },
+  {
+    "label": "baseline",
+    "n": 100000,
+    "rep": "warmup",
+    "sinks": "all",
+    "exit": 0,
+    "wall": 17.619043416998466,
+    "stages": {
+      "input": 1.126390833,
+      "matching": 11.089916667,
+      "output": 5.347290416
+    },
+    "rss_bytes": 679231488,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 428561,
+        "sha256": "6d8face3fdf50587b393697c4034b43609e49ba7c53f4e16a106847e77b26186",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 1285683,
+        "sha256": "d364f37f24ce32285b852e005d628b66f3b7f610331341b329fb6bf787e11145",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 85487,
+        "sha256": "3e1a7b0bcb79d8da8b5b7004aaecbf717964f162b374bd69a8361ceec2237ab5",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 14513,
+        "sha256": "a3df9c7dd25cac68b633e0d1deb1a6013d22a1b5a56547fc550204c973377c5a",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "       17.61 real        78.90 user         3.90 sys\n           679231488  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               45883  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                1671  voluntary context switches\n              429316  involuntary context switches\n        492676461155  instructions retired\n        270664801369  cycles elapsed\n           595837912  peak memory footprint\n",
+    "input_rows": 200000,
+    "output_bytes": 499176447
+  },
+  {
+    "label": "candidate",
+    "n": 100000,
+    "rep": "warmup",
+    "sinks": "all",
+    "exit": 0,
+    "wall": 18.672290333008277,
+    "stages": {
+      "input": 1.300780417,
+      "matching": 10.771304042,
+      "output": 6.541199459
+    },
+    "rss_bytes": 513245184,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 428561,
+        "sha256": "6d8face3fdf50587b393697c4034b43609e49ba7c53f4e16a106847e77b26186",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 1285683,
+        "sha256": "d364f37f24ce32285b852e005d628b66f3b7f610331341b329fb6bf787e11145",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 85487,
+        "sha256": "3e1a7b0bcb79d8da8b5b7004aaecbf717964f162b374bd69a8361ceec2237ab5",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 14513,
+        "sha256": "a3df9c7dd25cac68b633e0d1deb1a6013d22a1b5a56547fc550204c973377c5a",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "       18.66 real        78.36 user         4.30 sys\n           513245184  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               35715  page reclaims\n                  22  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                2988  voluntary context switches\n              464055  involuntary context switches\n        518112451068  instructions retired\n        270598137886  cycles elapsed\n           483689288  peak memory footprint\n",
+    "input_rows": 200000,
+    "output_bytes": 547265388
+  },
+  {
+    "label": "baseline",
+    "n": 100000,
+    "rep": 0,
+    "sinks": "all",
+    "exit": 0,
+    "wall": 17.476839082999504,
+    "stages": {
+      "input": 1.153755167,
+      "matching": 10.793223833,
+      "output": 5.46937775
+    },
+    "rss_bytes": 677101568,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 428561,
+        "sha256": "6d8face3fdf50587b393697c4034b43609e49ba7c53f4e16a106847e77b26186",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 1285683,
+        "sha256": "d364f37f24ce32285b852e005d628b66f3b7f610331341b329fb6bf787e11145",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 85487,
+        "sha256": "3e1a7b0bcb79d8da8b5b7004aaecbf717964f162b374bd69a8361ceec2237ab5",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 14513,
+        "sha256": "a3df9c7dd25cac68b633e0d1deb1a6013d22a1b5a56547fc550204c973377c5a",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "       17.47 real        77.47 user         4.24 sys\n           677101568  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               45352  page reclaims\n                  22  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                3391  voluntary context switches\n              442520  involuntary context switches\n        493204427619  instructions retired\n        266341186576  cycles elapsed\n           594314200  peak memory footprint\n",
+    "input_rows": 200000,
+    "output_bytes": 498945092
+  },
+  {
+    "label": "candidate",
+    "n": 100000,
+    "rep": 0,
+    "sinks": "all",
+    "exit": 0,
+    "wall": 18.8164023339923,
+    "stages": {
+      "input": 1.308923125,
+      "matching": 11.044328584,
+      "output": 6.386090334
+    },
+    "rss_bytes": 514621440,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 428561,
+        "sha256": "6d8face3fdf50587b393697c4034b43609e49ba7c53f4e16a106847e77b26186",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 1285683,
+        "sha256": "d364f37f24ce32285b852e005d628b66f3b7f610331341b329fb6bf787e11145",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 85487,
+        "sha256": "3e1a7b0bcb79d8da8b5b7004aaecbf717964f162b374bd69a8361ceec2237ab5",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 14513,
+        "sha256": "a3df9c7dd25cac68b633e0d1deb1a6013d22a1b5a56547fc550204c973377c5a",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "       18.81 real        80.33 user         4.35 sys\n           514621440  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               35043  page reclaims\n                 583  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                1748  voluntary context switches\n              465089  involuntary context switches\n        517956018944  instructions retired\n        276913521127  cycles elapsed\n           486212424  peak memory footprint\n",
+    "input_rows": 200000,
+    "output_bytes": 547431028
+  },
+  {
+    "label": "candidate",
+    "n": 100000,
+    "rep": 1,
+    "sinks": "all",
+    "exit": 0,
+    "wall": 18.59306795799057,
+    "stages": {
+      "input": 1.294016083,
+      "matching": 10.905024583,
+      "output": 6.345986125
+    },
+    "rss_bytes": 513294336,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 428561,
+        "sha256": "6d8face3fdf50587b393697c4034b43609e49ba7c53f4e16a106847e77b26186",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 1285683,
+        "sha256": "d364f37f24ce32285b852e005d628b66f3b7f610331341b329fb6bf787e11145",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 85487,
+        "sha256": "3e1a7b0bcb79d8da8b5b7004aaecbf717964f162b374bd69a8361ceec2237ab5",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 14513,
+        "sha256": "a3df9c7dd25cac68b633e0d1deb1a6013d22a1b5a56547fc550204c973377c5a",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "       18.58 real        78.35 user         4.46 sys\n           513294336  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               35315  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                1216  voluntary context switches\n              475539  involuntary context switches\n        517972709632  instructions retired\n        271258819180  cycles elapsed\n           485622600  peak memory footprint\n",
+    "input_rows": 200000,
+    "output_bytes": 547581337
+  },
+  {
+    "label": "baseline",
+    "n": 100000,
+    "rep": 1,
+    "sinks": "all",
+    "exit": 0,
+    "wall": 17.505699166009435,
+    "stages": {
+      "input": 1.143109958,
+      "matching": 10.8342765,
+      "output": 5.466166833
+    },
+    "rss_bytes": 680001536,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 428561,
+        "sha256": "6d8face3fdf50587b393697c4034b43609e49ba7c53f4e16a106847e77b26186",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 1285683,
+        "sha256": "d364f37f24ce32285b852e005d628b66f3b7f610331341b329fb6bf787e11145",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 85487,
+        "sha256": "3e1a7b0bcb79d8da8b5b7004aaecbf717964f162b374bd69a8361ceec2237ab5",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 14513,
+        "sha256": "a3df9c7dd25cac68b633e0d1deb1a6013d22a1b5a56547fc550204c973377c5a",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "       17.50 real        77.12 user         4.01 sys\n           680001536  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               45546  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                3728  voluntary context switches\n              438502  involuntary context switches\n        493332992018  instructions retired\n        264867333475  cycles elapsed\n           598311896  peak memory footprint\n",
+    "input_rows": 200000,
+    "output_bytes": 499128037
+  },
+  {
+    "label": "baseline",
+    "n": 100000,
+    "rep": 2,
+    "sinks": "all",
+    "exit": 0,
+    "wall": 18.320015624994994,
+    "stages": {
+      "input": 1.141518292,
+      "matching": 11.73590475,
+      "output": 5.364557709
+    },
+    "rss_bytes": 689455104,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 428561,
+        "sha256": "6d8face3fdf50587b393697c4034b43609e49ba7c53f4e16a106847e77b26186",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 1285683,
+        "sha256": "d364f37f24ce32285b852e005d628b66f3b7f610331341b329fb6bf787e11145",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 85487,
+        "sha256": "3e1a7b0bcb79d8da8b5b7004aaecbf717964f162b374bd69a8361ceec2237ab5",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 14513,
+        "sha256": "a3df9c7dd25cac68b633e0d1deb1a6013d22a1b5a56547fc550204c973377c5a",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "       18.31 real        69.96 user         3.14 sys\n           689455104  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               52332  page reclaims\n                  16  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                1410  voluntary context switches\n              350665  involuntary context switches\n        490311923465  instructions retired\n        245529876589  cycles elapsed\n           606520280  peak memory footprint\n",
+    "input_rows": 200000,
+    "output_bytes": 499186875
+  },
+  {
+    "label": "candidate",
+    "n": 100000,
+    "rep": 2,
+    "sinks": "all",
+    "exit": 0,
+    "wall": 21.233510374993784,
+    "stages": {
+      "input": 1.352682375,
+      "matching": 12.948751459,
+      "output": 6.833513917
+    },
+    "rss_bytes": 524697600,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 428561,
+        "sha256": "6d8face3fdf50587b393697c4034b43609e49ba7c53f4e16a106847e77b26186",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 1285683,
+        "sha256": "d364f37f24ce32285b852e005d628b66f3b7f610331341b329fb6bf787e11145",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 85487,
+        "sha256": "3e1a7b0bcb79d8da8b5b7004aaecbf717964f162b374bd69a8361ceec2237ab5",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 14513,
+        "sha256": "a3df9c7dd25cac68b633e0d1deb1a6013d22a1b5a56547fc550204c973377c5a",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "       21.22 real        84.58 user         4.43 sys\n           524697600  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               35686  page reclaims\n                 583  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                3199  voluntary context switches\n              479639  involuntary context switches\n        517655645053  instructions retired\n        284437301016  cycles elapsed\n           497042272  peak memory footprint\n",
+    "input_rows": 200000,
+    "output_bytes": 547290572
+  },
+  {
+    "label": "baseline",
+    "n": 100000,
+    "rep": 0,
+    "sinks": "csv",
+    "exit": 0,
+    "wall": 15.54615779100277,
+    "stages": {
+      "input": 1.201659916,
+      "matching": 12.820919583,
+      "output": 1.439745416
+    },
+    "rss_bytes": 686440448,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 428561,
+        "sha256": "6d8face3fdf50587b393697c4034b43609e49ba7c53f4e16a106847e77b26186",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 1285683,
+        "sha256": "d364f37f24ce32285b852e005d628b66f3b7f610331341b329fb6bf787e11145",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 85487,
+        "sha256": "3e1a7b0bcb79d8da8b5b7004aaecbf717964f162b374bd69a8361ceec2237ab5",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 14513,
+        "sha256": "a3df9c7dd25cac68b633e0d1deb1a6013d22a1b5a56547fc550204c973377c5a",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "       15.54 real        73.41 user         3.18 sys\n           686440448  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               45380  page reclaims\n                 492  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                 794  voluntary context switches\n              391474  involuntary context switches\n        444875723863  instructions retired\n        248054529772  cycles elapsed\n           603407296  peak memory footprint\n",
+    "input_rows": 200000,
+    "output_bytes": 273783014
+  },
+  {
+    "label": "candidate",
+    "n": 100000,
+    "rep": 0,
+    "sinks": "csv",
+    "exit": 0,
+    "wall": 17.177917875000276,
+    "stages": {
+      "input": 1.363943125,
+      "matching": 13.554343375,
+      "output": 2.166629792
+    },
+    "rss_bytes": 525533184,
+    "tables": {
+      "candidate_edges.csv": {
+        "rows": 428561,
+        "sha256": "6d8face3fdf50587b393697c4034b43609e49ba7c53f4e16a106847e77b26186",
+        "columns": [
+          "a_id",
+          "b_id",
+          "rank",
+          "score"
+        ]
+      },
+      "field_scores.csv": {
+        "rows": 1285683,
+        "sha256": "d364f37f24ce32285b852e005d628b66f3b7f610331341b329fb6bf787e11145",
+        "columns": [
+          "a_id",
+          "b_id",
+          "field_a",
+          "field_b",
+          "method",
+          "score",
+          "weight"
+        ]
+      },
+      "relationships.csv": {
+        "rows": 85487,
+        "sha256": "3e1a7b0bcb79d8da8b5b7004aaecbf717964f162b374bd69a8361ceec2237ab5",
+        "columns": [
+          "counterparty_id",
+          "entity_id",
+          "score",
+          "relationship_type",
+          "reason",
+          "rank",
+          "country_code",
+          "legal_name"
+        ]
+      },
+      "unmatched.csv": {
+        "rows": 14513,
+        "sha256": "a3df9c7dd25cac68b633e0d1deb1a6013d22a1b5a56547fc550204c973377c5a",
+        "columns": [
+          "counterparty_id",
+          "counterparty_name",
+          "domicile",
+          "best_score",
+          "best_a_id"
+        ]
+      }
+    },
+    "time_l": "       17.17 real        81.40 user         3.92 sys\n           525533184  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               35050  page reclaims\n                 496  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                1029  voluntary context switches\n              439190  involuntary context switches\n        462863987895  instructions retired\n        267994668926  cycles elapsed\n           497861448  peak memory footprint\n",
+    "input_rows": 200000,
+    "output_bytes": 273782770
+  }
+]

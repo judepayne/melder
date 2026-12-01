@@ -1,0 +1,28 @@
+[2m2026-12-01T10:06:22.300873Z[0m [32m INFO[0m WAL opened for writing [3mpath[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/graph-memory-plain-combined-limit/csv/native_phase1_graph.graph.match_log_20261201T100622Z_000001.ndjson
+[2m2026-12-01T10:06:22.309018Z[0m [32m INFO[0m BM25 index build complete [3ma_records[0m[2m=[0m4 [3melapsed_ms[0m[2m=[0m"0.1"
+[2m2026-12-01T10:06:22.309208Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m1 [3mtotal[0m[2m=[0m1 [3mrate[0m[2m=[0m"5617" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T10:06:22.320192Z[0m [32m INFO[0m CSV output written [3mrelationships[0m[2m=[0m1 [3munmatched[0m[2m=[0m0 [3mfield_scores[0m[2m=[0m0 [3mdir[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/graph-memory-plain-combined-limit/csv
+[2m2026-12-01T10:06:22.321176Z[0m [32m INFO[0m Parquet output written [3mrelationships[0m[2m=[0m1 [3munmatched[0m[2m=[0m0 [3mfield_scores[0m[2m=[0m0 [3mdir[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/graph-memory-plain-combined-limit/parquet
+[2m2026-12-01T10:06:22.335344Z[0m [32m INFO[0m SQLite DB written [3mpath[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/graph-memory-plain-combined-limit/output.sqlite [3ma_records[0m[2m=[0m4 [3mb_records[0m[2m=[0m1 [3mrelationships[0m[2m=[0m1
+
+Batch matching complete:
+  Total B records: 1
+  Skipped (crossmap): 0
+  Auto-matched: 1
+  Review:       0
+  No match:     0
+  Batch assignment: graph (approximate)
+  Groups: 1 exact · 0 approximate · largest: 2 records
+  Retained edges: 1 · fixed pairs: 0
+  Graph solver time: 0.000012s
+  Result: optimal over all retained eligible pairs.
+  Scoring time: 0.0s
+  Total elapsed:0.0s
+  Throughput:   3870 records/sec
+
+Output files:
+  relationships: /tmp/melder-phase2-ykrt4f3z/graph-memory-plain-combined-limit/csv/relationships.csv (1 rows)
+  unmatched:     /tmp/melder-phase2-ykrt4f3z/graph-memory-plain-combined-limit/csv/unmatched.csv (0 rows)
+  relationships: /tmp/melder-phase2-ykrt4f3z/graph-memory-plain-combined-limit/parquet/relationships.parquet (1 rows)
+  unmatched:     /tmp/melder-phase2-ykrt4f3z/graph-memory-plain-combined-limit/parquet/unmatched.parquet (0 rows)
+  database:      /tmp/melder-phase2-ykrt4f3z/graph-memory-plain-combined-limit/output.sqlite

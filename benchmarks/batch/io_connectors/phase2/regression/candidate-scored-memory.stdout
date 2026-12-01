@@ -1,0 +1,13 @@
+[2m2026-12-01T10:49:10.359704Z[0m [32m INFO[0m WAL opened for writing [3mpath[0m[2m=[0m/tmp/melder-phase2-regression-ynz8imzu/candidate-file-False-memory/scored/csv/phase2_regression.graph.match_log_20261201T104910Z_000001.ndjson
+[2m2026-12-01T10:49:10.361158Z[0m [32m INFO[0m scoring log opened [3mpath[0m[2m=[0m/tmp/melder-phase2-regression-ynz8imzu/candidate-file-False-memory/scored/csv/scores.phase2_regression.graph.match_log_20261201T104910Z_000001.scoring_log.ndjson [3mzstd[0m[2m=[0mfalse
+[2m2026-12-01T10:49:10.435092Z[0m [32m INFO[0m BM25 index build complete [3ma_records[0m[2m=[0m10000 [3melapsed_ms[0m[2m=[0m"21.9"
+[2m2026-12-01T10:49:10.456039Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m1000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"47777" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T10:49:10.474956Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m2000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"50189" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T10:49:10.492272Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m3000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"52480" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T10:49:10.510485Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m4000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"53064" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T10:49:10.529428Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m5000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"53009" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T10:49:10.547897Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m6000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"53196" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T10:49:10.568041Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m7000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"52657" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T10:49:10.589735Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m8000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"51736" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T10:49:10.615603Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m9000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"49861" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T10:49:10.634828Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m10000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"50069" [3meta_s[0m[2m=[0m"0"

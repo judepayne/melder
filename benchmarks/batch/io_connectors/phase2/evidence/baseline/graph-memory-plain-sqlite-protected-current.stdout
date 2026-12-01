@@ -1,0 +1,7 @@
+[2m2026-12-01T10:06:02.459519Z[0m [32m INFO[0m CSV output written [3mrelationships[0m[2m=[0m3 [3munmatched[0m[2m=[0m1 [3mfield_scores[0m[2m=[0m0 [3mdir[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/graph-memory-plain-sqlite-protected/current/csv
+[2m2026-12-01T10:06:02.467907Z[0m [32m INFO[0m SQLite DB written [3mpath[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/graph-memory-plain-sqlite-protected/current/output.sqlite [3ma_records[0m[2m=[0m4 [3mb_records[0m[2m=[0m4 [3mrelationships[0m[2m=[0m3
+Export complete (build pipeline):
+  relationships.csv: 2 matches + 1 review
+  unmatched.csv:     1 records
+  database:          /tmp/melder-phase2-ykrt4f3z/graph-memory-plain-sqlite-protected/current/output.sqlite
+  elapsed:           0.0s

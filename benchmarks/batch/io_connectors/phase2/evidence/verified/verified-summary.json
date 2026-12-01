@@ -1,0 +1,12 @@
+{
+  "binary_sha256": "0ddc1d376eea10da9bebe71648d2117ce066723449a54bbf55e7d463c8dde53f",
+  "cases": 96,
+  "changed_case_phases": 91,
+  "changed_tables": 179,
+  "failed_replays": 0,
+  "failed_runs": 0,
+  "original_baseline_replays": 48,
+  "recorded_binary_sha256": "0ddc1d376eea10da9bebe71648d2117ce066723449a54bbf55e7d463c8dde53f",
+  "replay_changed_cases": 22,
+  "source_hash_mismatches": []
+}

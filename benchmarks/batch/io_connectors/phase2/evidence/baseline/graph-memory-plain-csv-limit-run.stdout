@@ -1,0 +1,23 @@
+[2m2026-12-01T10:04:52.436173Z[0m [32m INFO[0m WAL opened for writing [3mpath[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/graph-memory-plain-csv-limit/csv/native_phase1_graph.graph.match_log_20261201T100452Z_000001.ndjson
+[2m2026-12-01T10:04:52.441007Z[0m [32m INFO[0m BM25 index build complete [3ma_records[0m[2m=[0m4 [3melapsed_ms[0m[2m=[0m"0.0"
+[2m2026-12-01T10:04:52.441092Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m1 [3mtotal[0m[2m=[0m1 [3mrate[0m[2m=[0m"12493" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T10:04:52.449423Z[0m [32m INFO[0m CSV output written [3mrelationships[0m[2m=[0m1 [3munmatched[0m[2m=[0m0 [3mfield_scores[0m[2m=[0m0 [3mdir[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/graph-memory-plain-csv-limit/csv
+
+Batch matching complete:
+  Total B records: 1
+  Skipped (crossmap): 0
+  Auto-matched: 1
+  Review:       0
+  No match:     0
+  Batch assignment: graph (approximate)
+  Groups: 1 exact · 0 approximate · largest: 2 records
+  Retained edges: 1 · fixed pairs: 0
+  Graph solver time: 0.000005s
+  Result: optimal over all retained eligible pairs.
+  Scoring time: 0.0s
+  Total elapsed:0.0s
+  Throughput:   8259 records/sec
+
+Output files:
+  relationships: /tmp/melder-phase2-ykrt4f3z/graph-memory-plain-csv-limit/csv/relationships.csv (1 rows)
+  unmatched:     /tmp/melder-phase2-ykrt4f3z/graph-memory-plain-csv-limit/csv/unmatched.csv (0 rows)

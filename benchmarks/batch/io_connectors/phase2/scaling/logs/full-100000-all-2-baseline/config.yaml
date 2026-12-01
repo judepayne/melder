@@ -1,0 +1,63 @@
+ann_candidates: 50
+batch:
+  assignment:
+    strategy: graph
+  db_path: /private/tmp/melder-scaling-yd95s_0n/full-100000-all-2-baseline/scratch.sqlite
+blocking:
+  enabled: true
+  fields:
+  - field_a: country_code
+    field_b: domicile
+  operator: and
+bm25_fields:
+- field_a: legal_name
+  field_b: counterparty_name
+cross_map:
+  a_id_field: entity_id
+  b_id_field: counterparty_id
+  backend: local
+  path: /private/tmp/melder-scaling-yd95s_0n/full-100000-all-2-baseline/crossmap.csv
+datasets:
+  a:
+    format: csv
+    id_field: entity_id
+    path: /private/tmp/melder-scaling-yd95s_0n/a-100000.csv
+  b:
+    format: csv
+    id_field: counterparty_id
+    path: /private/tmp/melder-scaling-yd95s_0n/b-100000.csv
+embeddings:
+  a_cache_dir: /tmp/melder-settled-7n5h39ux/candidate-sqlite/cache-a
+  b_cache_dir: /tmp/melder-settled-7n5h39ux/candidate-sqlite/cache-b
+  model: all-MiniLM-L6-v2
+job:
+  description: "Live accuracy regression test \u2014 asymmetric field names, initial\
+    \ match + injection"
+  name: phase2_regression
+match_fields:
+- method: bm25
+  weight: 0.0
+- field_a: legal_name
+  field_b: counterparty_name
+  method: fuzzy
+  scorer: ratio
+  weight: 0.8
+- field_a: country_code
+  field_b: domicile
+  method: exact
+  weight: 0.2
+output:
+  csv_dir_path: /private/tmp/melder-scaling-yd95s_0n/full-100000-all-2-baseline/csv
+  db_path: /private/tmp/melder-scaling-yd95s_0n/full-100000-all-2-baseline/output.sqlite
+  parquet_dir_path: /private/tmp/melder-scaling-yd95s_0n/full-100000-all-2-baseline/parquet
+performance:
+  encoder_pool_size: 4
+  vector_index_mode: load
+scoring_log:
+  compression: none
+  enabled: true
+thresholds:
+  auto_match: 0.85
+  review_floor: 0.6
+top_n: 5
+vector_backend: usearch

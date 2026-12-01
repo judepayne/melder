@@ -1,0 +1,19 @@
+[2m2026-12-01T10:39:50.235850Z[0m [32m INFO[0m WAL opened for writing [3mpath[0m[2m=[0m./native_phase1_greedy.match_log_20261201T103950Z_000001.ndjson
+[2m2026-12-01T10:39:50.236005Z[0m [32m INFO[0m scoring log opened [3mpath[0m[2m=[0m./scores.native_phase1_greedy.match_log_20261201T103950Z_000001.scoring_log.ndjson [3mzstd[0m[2m=[0mfalse
+[2m2026-12-01T10:39:50.236087Z[0m [32m INFO[0m BM25 index build complete [3ma_records[0m[2m=[0m4 [3melapsed_ms[0m[2m=[0m"0.0"
+[2m2026-12-01T10:39:50.236408Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m3 [3mtotal[0m[2m=[0m3 [3mrate[0m[2m=[0m"9671" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T10:39:50.241381Z[0m [32m INFO[0m batch match log written [3mpath[0m[2m=[0m./native_phase1_greedy.match_log_20261201T103950Z_000001.ndjson
+
+Batch matching complete:
+  Total B records: 4
+  Skipped (crossmap): 1
+  Auto-matched: 1
+  Review:       1
+  No match:     1
+  Scoring time: 0.0s
+  Total elapsed:0.0s
+  Throughput:   6924 records/sec
+
+Output files:
+  relationships: /tmp/melder-phase2-w53ajqu_/greedy-memory-evidence-parquet-protected/parquet/relationships.parquet (3 rows)
+  unmatched:     /tmp/melder-phase2-w53ajqu_/greedy-memory-evidence-parquet-protected/parquet/unmatched.parquet (1 rows)

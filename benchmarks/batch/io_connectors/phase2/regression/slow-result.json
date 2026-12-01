@@ -1,0 +1,8 @@
+{
+  "work": "/tmp/melder-slow-sink-j0pzh2sm",
+  "source": "/tmp/melder-io-final-7qe988on/src/batch/io.rs",
+  "source_sha256": "c9166bc966001f75a7fb73d1eaf615f8ec76abc5b33dab1c694cb3cb64c578e1",
+  "exit": 0,
+  "stdout": "PASS rows=131072 calls=256 max_in_flight_rows=512 sleep_ms=2 wall_seconds=0.775370\n",
+  "stderr": "        1.03 real         0.01 user         0.00 sys\n             1753088  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                 271  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   0  voluntary context switches\n                 288  involuntary context switches\n           115991332  instructions retired\n            40181771  cycles elapsed\n             1163600  peak memory footprint\n"
+}

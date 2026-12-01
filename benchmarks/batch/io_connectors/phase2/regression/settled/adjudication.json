@@ -1,0 +1,512 @@
+{
+  "comparisons": [
+    {
+      "left": "baseline-memory",
+      "right": "baseline-repeat-memory",
+      "numeric_normalized_equal": {
+        "unmatched.csv": false,
+        "field_scores.csv": false,
+        "candidates.csv": false,
+        "candidate_edges.csv": false,
+        "relationships.csv": false
+      }
+    },
+    {
+      "left": "baseline-memory",
+      "right": "candidate-memory",
+      "numeric_normalized_equal": {
+        "unmatched.csv": false,
+        "field_scores.csv": false,
+        "candidates.csv": false,
+        "candidate_edges.csv": false,
+        "relationships.csv": false
+      }
+    },
+    {
+      "left": "baseline-sqlite",
+      "right": "candidate-sqlite",
+      "numeric_normalized_equal": {
+        "unmatched.csv": true,
+        "candidate_edges.csv": true,
+        "field_scores.csv": true,
+        "candidates.csv": false,
+        "relationships.csv": true
+      }
+    },
+    {
+      "left": "baseline-export",
+      "right": "candidate-export",
+      "numeric_normalized_equal": {
+        "unmatched.csv": true,
+        "field_scores.csv": true,
+        "candidates.csv": true,
+        "candidate_edges.csv": true,
+        "relationships.csv": true
+      }
+    },
+    {
+      "left": "baseline-embedding-cold",
+      "right": "candidate-embedding-cold",
+      "numeric_normalized_equal": {
+        "unmatched.csv": true,
+        "field_scores.csv": false,
+        "candidates.csv": true,
+        "candidate_edges.csv": true,
+        "relationships.csv": true
+      }
+    },
+    {
+      "left": "candidate-embedding-cold",
+      "right": "candidate-embedding-warm",
+      "numeric_normalized_equal": {
+        "unmatched.csv": true,
+        "field_scores.csv": true,
+        "candidates.csv": true,
+        "candidate_edges.csv": true,
+        "relationships.csv": true
+      }
+    }
+  ],
+  "endpoint_deltas": [
+    {
+      "left": "baseline-memory",
+      "right": "baseline-repeat-memory",
+      "candidate_edges.csv": {
+        "left_only": 9370,
+        "right_only": 9370,
+        "shared_score_changed": 0,
+        "shared_rank_changed": 4273
+      },
+      "field_scores.csv": {
+        "left_only": 28110,
+        "right_only": 28110,
+        "shared_score_changed": 0,
+        "shared_rank_changed": 0
+      }
+    },
+    {
+      "left": "baseline-memory",
+      "right": "candidate-memory",
+      "candidate_edges.csv": {
+        "left_only": 9472,
+        "right_only": 9472,
+        "shared_score_changed": 0,
+        "shared_rank_changed": 4236
+      },
+      "field_scores.csv": {
+        "left_only": 28416,
+        "right_only": 28416,
+        "shared_score_changed": 0,
+        "shared_rank_changed": 0
+      }
+    }
+  ],
+  "sinks": {
+    "baseline-export": {
+      "parquet_tables": [
+        "candidate_edges",
+        "candidates",
+        "field_scores",
+        "relationships",
+        "unmatched"
+      ],
+      "csv_tables": [
+        "candidate_edges.csv",
+        "candidates.csv",
+        "field_scores.csv",
+        "relationships.csv",
+        "unmatched.csv"
+      ],
+      "sqlite": {
+        "integrity": [
+          [
+            "ok"
+          ]
+        ],
+        "fk_errors": [],
+        "counts": {
+          "a_records": 10000,
+          "b_records": 10000,
+          "relationships": 42724,
+          "metadata": 11,
+          "candidate_edges": 42858,
+          "field_scores": 128574
+        }
+      }
+    },
+    "baseline-sqlite": {
+      "parquet_tables": [
+        "candidate_edges",
+        "field_scores",
+        "relationships",
+        "unmatched"
+      ],
+      "csv_tables": [
+        "candidate_edges.csv",
+        "field_scores.csv",
+        "relationships.csv",
+        "unmatched.csv"
+      ],
+      "sqlite": {
+        "integrity": [
+          [
+            "ok"
+          ]
+        ],
+        "fk_errors": [],
+        "counts": {
+          "a_records": 10000,
+          "b_records": 10000,
+          "relationships": 8660,
+          "metadata": 11,
+          "candidate_edges": 42858,
+          "field_scores": 128574
+        }
+      }
+    },
+    "baseline-embedding-warm": {
+      "parquet_tables": [
+        "candidate_edges",
+        "candidates",
+        "field_scores",
+        "relationships",
+        "unmatched"
+      ],
+      "csv_tables": [
+        "candidate_edges.csv",
+        "candidates.csv",
+        "field_scores.csv",
+        "relationships.csv",
+        "unmatched.csv"
+      ],
+      "sqlite": {
+        "integrity": [
+          [
+            "ok"
+          ]
+        ],
+        "fk_errors": [],
+        "counts": {
+          "a_records": 1000,
+          "b_records": 1000,
+          "relationships": 4362,
+          "metadata": 11,
+          "candidate_edges": 5000,
+          "field_scores": 25000
+        }
+      }
+    },
+    "baseline-embedding-cold": {
+      "parquet_tables": [
+        "candidate_edges",
+        "candidates",
+        "field_scores",
+        "relationships",
+        "unmatched"
+      ],
+      "csv_tables": [
+        "candidate_edges.csv",
+        "candidates.csv",
+        "field_scores.csv",
+        "relationships.csv",
+        "unmatched.csv"
+      ],
+      "sqlite": {
+        "integrity": [
+          [
+            "ok"
+          ]
+        ],
+        "fk_errors": [],
+        "counts": {
+          "a_records": 1000,
+          "b_records": 1000,
+          "relationships": 4362,
+          "metadata": 11,
+          "candidate_edges": 5000,
+          "field_scores": 25000
+        }
+      }
+    },
+    "baseline-sqlite-no-db": {
+      "parquet_tables": [
+        "candidate_edges",
+        "field_scores",
+        "relationships",
+        "unmatched"
+      ],
+      "csv_tables": [
+        "candidate_edges.csv",
+        "field_scores.csv",
+        "relationships.csv",
+        "unmatched.csv"
+      ],
+      "sqlite": {}
+    },
+    "baseline-memory": {
+      "parquet_tables": [
+        "candidate_edges",
+        "candidates",
+        "field_scores",
+        "relationships",
+        "unmatched"
+      ],
+      "csv_tables": [
+        "candidate_edges.csv",
+        "candidates.csv",
+        "field_scores.csv",
+        "relationships.csv",
+        "unmatched.csv"
+      ],
+      "sqlite": {
+        "integrity": [
+          [
+            "ok"
+          ]
+        ],
+        "fk_errors": [],
+        "counts": {
+          "a_records": 10000,
+          "b_records": 10000,
+          "relationships": 42724,
+          "metadata": 11,
+          "candidate_edges": 42858,
+          "field_scores": 128574
+        }
+      }
+    },
+    "candidate-memory": {
+      "parquet_tables": [
+        "candidate_edges",
+        "field_scores",
+        "relationships",
+        "unmatched"
+      ],
+      "csv_tables": [
+        "candidate_edges.csv",
+        "candidates.csv",
+        "field_scores.csv",
+        "relationships.csv",
+        "unmatched.csv"
+      ],
+      "sqlite": {
+        "integrity": [
+          [
+            "ok"
+          ]
+        ],
+        "fk_errors": [],
+        "counts": {
+          "a_records": 10000,
+          "b_records": 10000,
+          "relationships": 42858,
+          "field_scores": 128574,
+          "metadata": 11,
+          "candidate_edges": 42858
+        }
+      }
+    },
+    "candidate-embedding-warm": {
+      "parquet_tables": [
+        "candidate_edges",
+        "field_scores",
+        "relationships",
+        "unmatched"
+      ],
+      "csv_tables": [
+        "candidate_edges.csv",
+        "candidates.csv",
+        "field_scores.csv",
+        "relationships.csv",
+        "unmatched.csv"
+      ],
+      "sqlite": {
+        "integrity": [
+          [
+            "ok"
+          ]
+        ],
+        "fk_errors": [],
+        "counts": {
+          "a_records": 1000,
+          "b_records": 1000,
+          "relationships": 5000,
+          "field_scores": 25000,
+          "metadata": 11,
+          "candidate_edges": 5000
+        }
+      }
+    },
+    "candidate-embedding-cold": {
+      "parquet_tables": [
+        "candidate_edges",
+        "field_scores",
+        "relationships",
+        "unmatched"
+      ],
+      "csv_tables": [
+        "candidate_edges.csv",
+        "candidates.csv",
+        "field_scores.csv",
+        "relationships.csv",
+        "unmatched.csv"
+      ],
+      "sqlite": {
+        "integrity": [
+          [
+            "ok"
+          ]
+        ],
+        "fk_errors": [],
+        "counts": {
+          "a_records": 1000,
+          "b_records": 1000,
+          "relationships": 5000,
+          "field_scores": 25000,
+          "metadata": 11,
+          "candidate_edges": 5000
+        }
+      }
+    },
+    "baseline-repeat-sqlite": {
+      "parquet_tables": [
+        "candidate_edges",
+        "field_scores",
+        "relationships",
+        "unmatched"
+      ],
+      "csv_tables": [
+        "candidate_edges.csv",
+        "field_scores.csv",
+        "relationships.csv",
+        "unmatched.csv"
+      ],
+      "sqlite": {
+        "integrity": [
+          [
+            "ok"
+          ]
+        ],
+        "fk_errors": [],
+        "counts": {
+          "a_records": 10000,
+          "b_records": 10000,
+          "relationships": 8660,
+          "metadata": 11,
+          "candidate_edges": 42858,
+          "field_scores": 128574
+        }
+      }
+    },
+    "candidate-export": {
+      "parquet_tables": [
+        "candidate_edges",
+        "field_scores",
+        "relationships",
+        "unmatched"
+      ],
+      "csv_tables": [
+        "candidate_edges.csv",
+        "candidates.csv",
+        "field_scores.csv",
+        "relationships.csv",
+        "unmatched.csv"
+      ],
+      "sqlite": {
+        "integrity": [
+          [
+            "ok"
+          ]
+        ],
+        "fk_errors": [],
+        "counts": {
+          "a_records": 10000,
+          "b_records": 10000,
+          "relationships": 42858,
+          "field_scores": 128574,
+          "metadata": 11,
+          "candidate_edges": 42858
+        }
+      }
+    },
+    "baseline-repeat-memory": {
+      "parquet_tables": [
+        "candidate_edges",
+        "candidates",
+        "field_scores",
+        "relationships",
+        "unmatched"
+      ],
+      "csv_tables": [
+        "candidate_edges.csv",
+        "candidates.csv",
+        "field_scores.csv",
+        "relationships.csv",
+        "unmatched.csv"
+      ],
+      "sqlite": {
+        "integrity": [
+          [
+            "ok"
+          ]
+        ],
+        "fk_errors": [],
+        "counts": {
+          "a_records": 10000,
+          "b_records": 10000,
+          "relationships": 42719,
+          "metadata": 11,
+          "candidate_edges": 42858,
+          "field_scores": 128574
+        }
+      }
+    },
+    "candidate-sqlite": {
+      "parquet_tables": [
+        "candidate_edges",
+        "field_scores",
+        "relationships",
+        "unmatched"
+      ],
+      "csv_tables": [
+        "candidate_edges.csv",
+        "candidates.csv",
+        "field_scores.csv",
+        "relationships.csv",
+        "unmatched.csv"
+      ],
+      "sqlite": {
+        "integrity": [
+          [
+            "ok"
+          ]
+        ],
+        "fk_errors": [],
+        "counts": {
+          "a_records": 10000,
+          "b_records": 10000,
+          "relationships": 42858,
+          "field_scores": 128574,
+          "metadata": 11,
+          "candidate_edges": 42858
+        }
+      }
+    },
+    "candidate-sqlite-no-db": {
+      "parquet_tables": [
+        "candidate_edges",
+        "field_scores",
+        "relationships",
+        "unmatched"
+      ],
+      "csv_tables": [
+        "candidate_edges.csv",
+        "candidates.csv",
+        "field_scores.csv",
+        "relationships.csv",
+        "unmatched.csv"
+      ],
+      "sqlite": {}
+    }
+  }
+}

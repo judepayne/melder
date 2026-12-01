@@ -1,0 +1,2590 @@
+[
+  {
+    "argv": [
+      "cargo",
+      "build",
+      "--locked",
+      "--release",
+      "--features",
+      "parquet-format",
+      "--manifest-path",
+      "/private/tmp/melder-io-verified-ixgcd3o9/Cargo.toml",
+      "--target-dir",
+      "/tmp/melder-phase2-target-verified"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe",
+    "exit": 0,
+    "label": "build",
+    "seconds": 158.18134299998928
+  },
+  {
+    "argv": [
+      "rustc",
+      "-Vv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe",
+    "exit": 0,
+    "label": "rustc",
+    "seconds": 0.03941862500505522
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-csv-full/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-csv-full",
+    "exit": 0,
+    "label": "graph-memory-plain-csv-full-run",
+    "seconds": 11.209759959005169
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-csv-full/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-csv-full/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-csv-full",
+    "exit": 0,
+    "label": "graph-memory-plain-csv-full-current",
+    "seconds": 0.00741695798933506
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-csv-full/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-csv-full/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-csv-full",
+    "exit": 0,
+    "label": "graph-memory-plain-csv-full-historical",
+    "seconds": 0.006222416996024549
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-csv-limit/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-csv-limit",
+    "exit": 0,
+    "label": "graph-memory-plain-csv-limit-run",
+    "seconds": 10.242763874994125
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-csv-limit/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-csv-limit/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-csv-limit",
+    "exit": 0,
+    "label": "graph-memory-plain-csv-limit-current",
+    "seconds": 0.011045791994547471
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-csv-limit/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-csv-limit/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-csv-limit",
+    "exit": 0,
+    "label": "graph-memory-plain-csv-limit-historical",
+    "seconds": 0.009568708002916537
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-csv-protected/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-csv-protected",
+    "exit": 0,
+    "label": "graph-memory-plain-csv-protected-run",
+    "seconds": 12.063837042005616
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-csv-protected/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-csv-protected/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-csv-protected",
+    "exit": 0,
+    "label": "graph-memory-plain-csv-protected-current",
+    "seconds": 0.010732124996138737
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-csv-protected/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-csv-protected/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-csv-protected",
+    "exit": 0,
+    "label": "graph-memory-plain-csv-protected-historical",
+    "seconds": 0.008569375000661239
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-parquet-full/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-parquet-full",
+    "exit": 0,
+    "label": "graph-memory-plain-parquet-full-run",
+    "seconds": 11.232573083994794
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-parquet-full/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-parquet-full/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-parquet-full",
+    "exit": 0,
+    "label": "graph-memory-plain-parquet-full-current",
+    "seconds": 0.008562374991015531
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-parquet-full/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-parquet-full/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-parquet-full",
+    "exit": 0,
+    "label": "graph-memory-plain-parquet-full-historical",
+    "seconds": 0.008110249997116625
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-parquet-limit/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-parquet-limit",
+    "exit": 0,
+    "label": "graph-memory-plain-parquet-limit-run",
+    "seconds": 9.040305415997864
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-parquet-limit/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-parquet-limit/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-parquet-limit",
+    "exit": 0,
+    "label": "graph-memory-plain-parquet-limit-current",
+    "seconds": 0.008535041008144617
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-parquet-limit/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-parquet-limit/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-parquet-limit",
+    "exit": 0,
+    "label": "graph-memory-plain-parquet-limit-historical",
+    "seconds": 0.007779083010973409
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-parquet-protected/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-parquet-protected",
+    "exit": 0,
+    "label": "graph-memory-plain-parquet-protected-run",
+    "seconds": 8.9103674999933
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-parquet-protected/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-parquet-protected/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-parquet-protected",
+    "exit": 0,
+    "label": "graph-memory-plain-parquet-protected-current",
+    "seconds": 0.012071249992004596
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-parquet-protected/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-parquet-protected/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-parquet-protected",
+    "exit": 0,
+    "label": "graph-memory-plain-parquet-protected-historical",
+    "seconds": 0.01021333399694413
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-sqlite-full/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-sqlite-full",
+    "exit": 0,
+    "label": "graph-memory-plain-sqlite-full-run",
+    "seconds": 8.539452458993765
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-sqlite-full/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-sqlite-full/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-sqlite-full",
+    "exit": 0,
+    "label": "graph-memory-plain-sqlite-full-current",
+    "seconds": 0.013894208997953683
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-sqlite-full/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-sqlite-full/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-sqlite-full",
+    "exit": 0,
+    "label": "graph-memory-plain-sqlite-full-historical",
+    "seconds": 0.009816834004595876
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-sqlite-limit/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-sqlite-limit",
+    "exit": 0,
+    "label": "graph-memory-plain-sqlite-limit-run",
+    "seconds": 9.9357008329971
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-sqlite-limit/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-sqlite-limit/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-sqlite-limit",
+    "exit": 0,
+    "label": "graph-memory-plain-sqlite-limit-current",
+    "seconds": 0.013048041000729427
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-sqlite-limit/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-sqlite-limit/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-sqlite-limit",
+    "exit": 0,
+    "label": "graph-memory-plain-sqlite-limit-historical",
+    "seconds": 0.009303290993557312
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-sqlite-protected/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-sqlite-protected",
+    "exit": 0,
+    "label": "graph-memory-plain-sqlite-protected-run",
+    "seconds": 9.890634875002434
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-sqlite-protected/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-sqlite-protected/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-sqlite-protected",
+    "exit": 0,
+    "label": "graph-memory-plain-sqlite-protected-current",
+    "seconds": 0.01293412501399871
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-sqlite-protected/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-sqlite-protected/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-sqlite-protected",
+    "exit": 0,
+    "label": "graph-memory-plain-sqlite-protected-historical",
+    "seconds": 0.009392249994562007
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-combined-full/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-combined-full",
+    "exit": 0,
+    "label": "graph-memory-plain-combined-full-run",
+    "seconds": 10.506096124998294
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-combined-full/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-combined-full/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-combined-full",
+    "exit": 0,
+    "label": "graph-memory-plain-combined-full-current",
+    "seconds": 0.014175290998537093
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-combined-full/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-combined-full/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-combined-full",
+    "exit": 0,
+    "label": "graph-memory-plain-combined-full-historical",
+    "seconds": 0.009860833990387619
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-combined-limit/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-combined-limit",
+    "exit": 0,
+    "label": "graph-memory-plain-combined-limit-run",
+    "seconds": 10.059852042002603
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-combined-limit/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-combined-limit/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-combined-limit",
+    "exit": 0,
+    "label": "graph-memory-plain-combined-limit-current",
+    "seconds": 0.011317875003442168
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-combined-limit/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-combined-limit/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-combined-limit",
+    "exit": 0,
+    "label": "graph-memory-plain-combined-limit-historical",
+    "seconds": 0.010333166996133514
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-combined-protected/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-combined-protected",
+    "exit": 0,
+    "label": "graph-memory-plain-combined-protected-run",
+    "seconds": 10.313388209004188
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-combined-protected/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-combined-protected/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-combined-protected",
+    "exit": 0,
+    "label": "graph-memory-plain-combined-protected-current",
+    "seconds": 0.019528749995515682
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-combined-protected/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-plain-combined-protected/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-plain-combined-protected",
+    "exit": 0,
+    "label": "graph-memory-plain-combined-protected-historical",
+    "seconds": 0.010547000012593344
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-csv-full/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-csv-full",
+    "exit": 0,
+    "label": "graph-memory-evidence-csv-full-run",
+    "seconds": 10.386344708007528
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-csv-full/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-csv-full/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-csv-full",
+    "exit": 0,
+    "label": "graph-memory-evidence-csv-full-current",
+    "seconds": 0.015212083992082626
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-csv-full/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-csv-full/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-csv-full",
+    "exit": 0,
+    "label": "graph-memory-evidence-csv-full-historical",
+    "seconds": 0.008815791996312328
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-csv-limit/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-csv-limit",
+    "exit": 0,
+    "label": "graph-memory-evidence-csv-limit-run",
+    "seconds": 11.19829916699382
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-csv-limit/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-csv-limit/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-csv-limit",
+    "exit": 0,
+    "label": "graph-memory-evidence-csv-limit-current",
+    "seconds": 0.014454958989517763
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-csv-limit/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-csv-limit/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-csv-limit",
+    "exit": 0,
+    "label": "graph-memory-evidence-csv-limit-historical",
+    "seconds": 0.00996337499236688
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-csv-protected/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-csv-protected",
+    "exit": 0,
+    "label": "graph-memory-evidence-csv-protected-run",
+    "seconds": 9.473802958003944
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-csv-protected/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-csv-protected/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-csv-protected",
+    "exit": 0,
+    "label": "graph-memory-evidence-csv-protected-current",
+    "seconds": 0.012957166996784508
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-csv-protected/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-csv-protected/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-csv-protected",
+    "exit": 0,
+    "label": "graph-memory-evidence-csv-protected-historical",
+    "seconds": 0.008426915999734774
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-parquet-full/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-parquet-full",
+    "exit": 0,
+    "label": "graph-memory-evidence-parquet-full-run",
+    "seconds": 10.294260499998927
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-parquet-full/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-parquet-full/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-parquet-full",
+    "exit": 0,
+    "label": "graph-memory-evidence-parquet-full-current",
+    "seconds": 0.017271625009016134
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-parquet-full/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-parquet-full/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-parquet-full",
+    "exit": 0,
+    "label": "graph-memory-evidence-parquet-full-historical",
+    "seconds": 0.01077070800238289
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-parquet-limit/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-parquet-limit",
+    "exit": 0,
+    "label": "graph-memory-evidence-parquet-limit-run",
+    "seconds": 10.370348665994243
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-parquet-limit/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-parquet-limit/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-parquet-limit",
+    "exit": 0,
+    "label": "graph-memory-evidence-parquet-limit-current",
+    "seconds": 0.016623415998765267
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-parquet-limit/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-parquet-limit/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-parquet-limit",
+    "exit": 0,
+    "label": "graph-memory-evidence-parquet-limit-historical",
+    "seconds": 0.01123241700406652
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-parquet-protected/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-parquet-protected",
+    "exit": 0,
+    "label": "graph-memory-evidence-parquet-protected-run",
+    "seconds": 9.829208249997464
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-parquet-protected/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-parquet-protected/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-parquet-protected",
+    "exit": 0,
+    "label": "graph-memory-evidence-parquet-protected-current",
+    "seconds": 0.015709750005044043
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-parquet-protected/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-parquet-protected/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-parquet-protected",
+    "exit": 0,
+    "label": "graph-memory-evidence-parquet-protected-historical",
+    "seconds": 0.010736791999079287
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-sqlite-full/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-sqlite-full",
+    "exit": 0,
+    "label": "graph-memory-evidence-sqlite-full-run",
+    "seconds": 9.61235008299991
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-sqlite-full/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-sqlite-full/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-sqlite-full",
+    "exit": 0,
+    "label": "graph-memory-evidence-sqlite-full-current",
+    "seconds": 0.016239208009210415
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-sqlite-full/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-sqlite-full/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-sqlite-full",
+    "exit": 0,
+    "label": "graph-memory-evidence-sqlite-full-historical",
+    "seconds": 0.011573125011636876
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-sqlite-limit/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-sqlite-limit",
+    "exit": 0,
+    "label": "graph-memory-evidence-sqlite-limit-run",
+    "seconds": 8.977209083997877
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-sqlite-limit/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-sqlite-limit/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-sqlite-limit",
+    "exit": 0,
+    "label": "graph-memory-evidence-sqlite-limit-current",
+    "seconds": 0.01801908400375396
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-sqlite-limit/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-sqlite-limit/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-sqlite-limit",
+    "exit": 0,
+    "label": "graph-memory-evidence-sqlite-limit-historical",
+    "seconds": 0.012802583005395718
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-sqlite-protected/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-sqlite-protected",
+    "exit": 0,
+    "label": "graph-memory-evidence-sqlite-protected-run",
+    "seconds": 8.754101375001483
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-sqlite-protected/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-sqlite-protected/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-sqlite-protected",
+    "exit": 0,
+    "label": "graph-memory-evidence-sqlite-protected-current",
+    "seconds": 0.016413499994087033
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-sqlite-protected/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-sqlite-protected/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-sqlite-protected",
+    "exit": 0,
+    "label": "graph-memory-evidence-sqlite-protected-historical",
+    "seconds": 0.010767708998173475
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-combined-full/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-combined-full",
+    "exit": 0,
+    "label": "graph-memory-evidence-combined-full-run",
+    "seconds": 10.502813333005179
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-combined-full/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-combined-full/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-combined-full",
+    "exit": 0,
+    "label": "graph-memory-evidence-combined-full-current",
+    "seconds": 0.015958292002324015
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-combined-full/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-combined-full/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-combined-full",
+    "exit": 0,
+    "label": "graph-memory-evidence-combined-full-historical",
+    "seconds": 0.011361833996488713
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-combined-limit/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-combined-limit",
+    "exit": 0,
+    "label": "graph-memory-evidence-combined-limit-run",
+    "seconds": 10.278689457991277
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-combined-limit/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-combined-limit/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-combined-limit",
+    "exit": 0,
+    "label": "graph-memory-evidence-combined-limit-current",
+    "seconds": 0.0159106250066543
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-combined-limit/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-combined-limit/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-combined-limit",
+    "exit": 0,
+    "label": "graph-memory-evidence-combined-limit-historical",
+    "seconds": 0.011570041999220848
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-combined-protected/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-combined-protected",
+    "exit": 0,
+    "label": "graph-memory-evidence-combined-protected-run",
+    "seconds": 10.400711374997627
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-combined-protected/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-combined-protected/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-combined-protected",
+    "exit": 0,
+    "label": "graph-memory-evidence-combined-protected-current",
+    "seconds": 0.016243459001998417
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-combined-protected/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-combined-protected/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-memory-evidence-combined-protected",
+    "exit": 0,
+    "label": "graph-memory-evidence-combined-protected-historical",
+    "seconds": 0.011957124996115454
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-sqlite-plain-csv-full/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-sqlite-plain-csv-full",
+    "exit": 0,
+    "label": "graph-sqlite-plain-csv-full-run",
+    "seconds": 0.01932608400238678
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-sqlite-plain-csv-limit/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-sqlite-plain-csv-limit",
+    "exit": 0,
+    "label": "graph-sqlite-plain-csv-limit-run",
+    "seconds": 0.01582600000256207
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-sqlite-plain-csv-protected/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-sqlite-plain-csv-protected",
+    "exit": 0,
+    "label": "graph-sqlite-plain-csv-protected-run",
+    "seconds": 0.014491292007733136
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-sqlite-plain-parquet-full/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-sqlite-plain-parquet-full",
+    "exit": 0,
+    "label": "graph-sqlite-plain-parquet-full-run",
+    "seconds": 0.019856582992360927
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-sqlite-plain-parquet-limit/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-sqlite-plain-parquet-limit",
+    "exit": 0,
+    "label": "graph-sqlite-plain-parquet-limit-run",
+    "seconds": 0.015705208003055304
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-sqlite-plain-parquet-protected/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-sqlite-plain-parquet-protected",
+    "exit": 0,
+    "label": "graph-sqlite-plain-parquet-protected-run",
+    "seconds": 0.015286875001038425
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-sqlite-plain-sqlite-full/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-sqlite-plain-sqlite-full",
+    "exit": 0,
+    "label": "graph-sqlite-plain-sqlite-full-run",
+    "seconds": 0.014383290996192954
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-sqlite-plain-sqlite-limit/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-sqlite-plain-sqlite-limit",
+    "exit": 0,
+    "label": "graph-sqlite-plain-sqlite-limit-run",
+    "seconds": 0.013699749993975274
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-sqlite-plain-sqlite-protected/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-sqlite-plain-sqlite-protected",
+    "exit": 0,
+    "label": "graph-sqlite-plain-sqlite-protected-run",
+    "seconds": 0.013657000003149733
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-sqlite-plain-combined-full/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-sqlite-plain-combined-full",
+    "exit": 0,
+    "label": "graph-sqlite-plain-combined-full-run",
+    "seconds": 0.017772249993868172
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-sqlite-plain-combined-limit/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-sqlite-plain-combined-limit",
+    "exit": 0,
+    "label": "graph-sqlite-plain-combined-limit-run",
+    "seconds": 0.017397292001987807
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-sqlite-plain-combined-protected/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-sqlite-plain-combined-protected",
+    "exit": 0,
+    "label": "graph-sqlite-plain-combined-protected-run",
+    "seconds": 0.017590791001566686
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-sqlite-evidence-csv-full/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-sqlite-evidence-csv-full",
+    "exit": 0,
+    "label": "graph-sqlite-evidence-csv-full-run",
+    "seconds": 0.014647124990005977
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-sqlite-evidence-csv-limit/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-sqlite-evidence-csv-limit",
+    "exit": 0,
+    "label": "graph-sqlite-evidence-csv-limit-run",
+    "seconds": 0.014874499989673495
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-sqlite-evidence-csv-protected/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-sqlite-evidence-csv-protected",
+    "exit": 0,
+    "label": "graph-sqlite-evidence-csv-protected-run",
+    "seconds": 0.016204041996388696
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-sqlite-evidence-parquet-full/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-sqlite-evidence-parquet-full",
+    "exit": 0,
+    "label": "graph-sqlite-evidence-parquet-full-run",
+    "seconds": 0.015224709000904113
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-sqlite-evidence-parquet-limit/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-sqlite-evidence-parquet-limit",
+    "exit": 0,
+    "label": "graph-sqlite-evidence-parquet-limit-run",
+    "seconds": 0.014576250003301539
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-sqlite-evidence-parquet-protected/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-sqlite-evidence-parquet-protected",
+    "exit": 0,
+    "label": "graph-sqlite-evidence-parquet-protected-run",
+    "seconds": 0.014930166988051496
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-sqlite-evidence-sqlite-full/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-sqlite-evidence-sqlite-full",
+    "exit": 0,
+    "label": "graph-sqlite-evidence-sqlite-full-run",
+    "seconds": 0.01997554198896978
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-sqlite-evidence-sqlite-limit/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-sqlite-evidence-sqlite-limit",
+    "exit": 0,
+    "label": "graph-sqlite-evidence-sqlite-limit-run",
+    "seconds": 0.013839457998983562
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-sqlite-evidence-sqlite-protected/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-sqlite-evidence-sqlite-protected",
+    "exit": 0,
+    "label": "graph-sqlite-evidence-sqlite-protected-run",
+    "seconds": 0.02068170899292454
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-sqlite-evidence-combined-full/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-sqlite-evidence-combined-full",
+    "exit": 0,
+    "label": "graph-sqlite-evidence-combined-full-run",
+    "seconds": 0.021656791999703273
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-sqlite-evidence-combined-limit/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-sqlite-evidence-combined-limit",
+    "exit": 0,
+    "label": "graph-sqlite-evidence-combined-limit-run",
+    "seconds": 0.01768245799758006
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/graph-sqlite-evidence-combined-protected/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/graph-sqlite-evidence-combined-protected",
+    "exit": 0,
+    "label": "graph-sqlite-evidence-combined-protected-run",
+    "seconds": 0.022356375004164875
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-csv-full/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-csv-full",
+    "exit": 0,
+    "label": "greedy-memory-plain-csv-full-run",
+    "seconds": 9.877414709000732
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-csv-full/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-csv-full/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-csv-full",
+    "exit": 0,
+    "label": "greedy-memory-plain-csv-full-current",
+    "seconds": 0.01129495799250435
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-csv-full/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-csv-full/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-csv-full",
+    "exit": 0,
+    "label": "greedy-memory-plain-csv-full-historical",
+    "seconds": 0.009065707999980077
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-csv-limit/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-csv-limit",
+    "exit": 0,
+    "label": "greedy-memory-plain-csv-limit-run",
+    "seconds": 10.262892417013063
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-csv-limit/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-csv-limit/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-csv-limit",
+    "exit": 0,
+    "label": "greedy-memory-plain-csv-limit-current",
+    "seconds": 0.010728416993515566
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-csv-limit/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-csv-limit/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-csv-limit",
+    "exit": 0,
+    "label": "greedy-memory-plain-csv-limit-historical",
+    "seconds": 0.008625125003163703
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-csv-protected/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-csv-protected",
+    "exit": 0,
+    "label": "greedy-memory-plain-csv-protected-run",
+    "seconds": 8.635491167005966
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-csv-protected/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-csv-protected/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-csv-protected",
+    "exit": 0,
+    "label": "greedy-memory-plain-csv-protected-current",
+    "seconds": 0.01046191601199098
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-csv-protected/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-csv-protected/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-csv-protected",
+    "exit": 0,
+    "label": "greedy-memory-plain-csv-protected-historical",
+    "seconds": 0.009015250005177222
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-parquet-full/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-parquet-full",
+    "exit": 0,
+    "label": "greedy-memory-plain-parquet-full-run",
+    "seconds": 9.045253874995979
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-parquet-full/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-parquet-full/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-parquet-full",
+    "exit": 0,
+    "label": "greedy-memory-plain-parquet-full-current",
+    "seconds": 0.012768625005264767
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-parquet-full/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-parquet-full/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-parquet-full",
+    "exit": 0,
+    "label": "greedy-memory-plain-parquet-full-historical",
+    "seconds": 0.009953041997505352
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-parquet-limit/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-parquet-limit",
+    "exit": 0,
+    "label": "greedy-memory-plain-parquet-limit-run",
+    "seconds": 10.001904375007143
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-parquet-limit/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-parquet-limit/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-parquet-limit",
+    "exit": 0,
+    "label": "greedy-memory-plain-parquet-limit-current",
+    "seconds": 0.012367625007755123
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-parquet-limit/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-parquet-limit/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-parquet-limit",
+    "exit": 0,
+    "label": "greedy-memory-plain-parquet-limit-historical",
+    "seconds": 0.010218249997706152
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-parquet-protected/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-parquet-protected",
+    "exit": 0,
+    "label": "greedy-memory-plain-parquet-protected-run",
+    "seconds": 10.117242082997109
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-parquet-protected/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-parquet-protected/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-parquet-protected",
+    "exit": 0,
+    "label": "greedy-memory-plain-parquet-protected-current",
+    "seconds": 0.00937270899885334
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-parquet-protected/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-parquet-protected/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-parquet-protected",
+    "exit": 0,
+    "label": "greedy-memory-plain-parquet-protected-historical",
+    "seconds": 0.009094332999666221
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-sqlite-full/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-sqlite-full",
+    "exit": 0,
+    "label": "greedy-memory-plain-sqlite-full-run",
+    "seconds": 9.794466708000982
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-sqlite-full/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-sqlite-full/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-sqlite-full",
+    "exit": 0,
+    "label": "greedy-memory-plain-sqlite-full-current",
+    "seconds": 0.02449600001273211
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-sqlite-full/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-sqlite-full/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-sqlite-full",
+    "exit": 0,
+    "label": "greedy-memory-plain-sqlite-full-historical",
+    "seconds": 0.016456332989037037
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-sqlite-limit/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-sqlite-limit",
+    "exit": 0,
+    "label": "greedy-memory-plain-sqlite-limit-run",
+    "seconds": 9.1862344580004
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-sqlite-limit/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-sqlite-limit/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-sqlite-limit",
+    "exit": 0,
+    "label": "greedy-memory-plain-sqlite-limit-current",
+    "seconds": 0.021261792004224844
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-sqlite-limit/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-sqlite-limit/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-sqlite-limit",
+    "exit": 0,
+    "label": "greedy-memory-plain-sqlite-limit-historical",
+    "seconds": 0.015621332990122028
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-sqlite-protected/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-sqlite-protected",
+    "exit": 0,
+    "label": "greedy-memory-plain-sqlite-protected-run",
+    "seconds": 9.705042999994475
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-sqlite-protected/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-sqlite-protected/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-sqlite-protected",
+    "exit": 0,
+    "label": "greedy-memory-plain-sqlite-protected-current",
+    "seconds": 0.023139250013628043
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-sqlite-protected/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-sqlite-protected/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-sqlite-protected",
+    "exit": 0,
+    "label": "greedy-memory-plain-sqlite-protected-historical",
+    "seconds": 0.016690917007508688
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-combined-full/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-combined-full",
+    "exit": 0,
+    "label": "greedy-memory-plain-combined-full-run",
+    "seconds": 8.652767750012572
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-combined-full/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-combined-full/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-combined-full",
+    "exit": 0,
+    "label": "greedy-memory-plain-combined-full-current",
+    "seconds": 0.021460582996951416
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-combined-full/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-combined-full/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-combined-full",
+    "exit": 0,
+    "label": "greedy-memory-plain-combined-full-historical",
+    "seconds": 0.016052334001869895
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-combined-limit/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-combined-limit",
+    "exit": 0,
+    "label": "greedy-memory-plain-combined-limit-run",
+    "seconds": 9.078264291994856
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-combined-limit/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-combined-limit/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-combined-limit",
+    "exit": 0,
+    "label": "greedy-memory-plain-combined-limit-current",
+    "seconds": 0.02058379199297633
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-combined-limit/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-combined-limit/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-combined-limit",
+    "exit": 0,
+    "label": "greedy-memory-plain-combined-limit-historical",
+    "seconds": 0.018246833991724998
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-combined-protected/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-combined-protected",
+    "exit": 0,
+    "label": "greedy-memory-plain-combined-protected-run",
+    "seconds": 8.607973665988538
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-combined-protected/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-combined-protected/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-combined-protected",
+    "exit": 0,
+    "label": "greedy-memory-plain-combined-protected-current",
+    "seconds": 0.02171200000157114
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-combined-protected/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-combined-protected/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-plain-combined-protected",
+    "exit": 0,
+    "label": "greedy-memory-plain-combined-protected-historical",
+    "seconds": 0.0181846250052331
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-csv-full/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-csv-full",
+    "exit": 0,
+    "label": "greedy-memory-evidence-csv-full-run",
+    "seconds": 8.950972000006004
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-csv-full/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-csv-full/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-csv-full",
+    "exit": 0,
+    "label": "greedy-memory-evidence-csv-full-current",
+    "seconds": 0.015998959002899937
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-csv-full/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-csv-full/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-csv-full",
+    "exit": 0,
+    "label": "greedy-memory-evidence-csv-full-historical",
+    "seconds": 0.010390249997726642
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-csv-limit/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-csv-limit",
+    "exit": 0,
+    "label": "greedy-memory-evidence-csv-limit-run",
+    "seconds": 10.75555158300267
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-csv-limit/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-csv-limit/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-csv-limit",
+    "exit": 0,
+    "label": "greedy-memory-evidence-csv-limit-current",
+    "seconds": 0.014794375005294569
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-csv-limit/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-csv-limit/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-csv-limit",
+    "exit": 0,
+    "label": "greedy-memory-evidence-csv-limit-historical",
+    "seconds": 0.00911233299120795
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-csv-protected/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-csv-protected",
+    "exit": 0,
+    "label": "greedy-memory-evidence-csv-protected-run",
+    "seconds": 9.48272362499847
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-csv-protected/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-csv-protected/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-csv-protected",
+    "exit": 0,
+    "label": "greedy-memory-evidence-csv-protected-current",
+    "seconds": 0.013863583008060232
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-csv-protected/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-csv-protected/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-csv-protected",
+    "exit": 0,
+    "label": "greedy-memory-evidence-csv-protected-historical",
+    "seconds": 0.009012374997837469
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-parquet-full/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-parquet-full",
+    "exit": 0,
+    "label": "greedy-memory-evidence-parquet-full-run",
+    "seconds": 9.846698833993287
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-parquet-full/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-parquet-full/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-parquet-full",
+    "exit": 0,
+    "label": "greedy-memory-evidence-parquet-full-current",
+    "seconds": 0.016437666999991052
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-parquet-full/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-parquet-full/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-parquet-full",
+    "exit": 0,
+    "label": "greedy-memory-evidence-parquet-full-historical",
+    "seconds": 0.01001183400512673
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-parquet-limit/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-parquet-limit",
+    "exit": 0,
+    "label": "greedy-memory-evidence-parquet-limit-run",
+    "seconds": 9.901754833001178
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-parquet-limit/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-parquet-limit/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-parquet-limit",
+    "exit": 0,
+    "label": "greedy-memory-evidence-parquet-limit-current",
+    "seconds": 0.015000958999735303
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-parquet-limit/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-parquet-limit/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-parquet-limit",
+    "exit": 0,
+    "label": "greedy-memory-evidence-parquet-limit-historical",
+    "seconds": 0.009145499992882833
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-parquet-protected/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-parquet-protected",
+    "exit": 0,
+    "label": "greedy-memory-evidence-parquet-protected-run",
+    "seconds": 9.485613416996785
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-parquet-protected/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-parquet-protected/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-parquet-protected",
+    "exit": 0,
+    "label": "greedy-memory-evidence-parquet-protected-current",
+    "seconds": 0.016144041990628466
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-parquet-protected/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-parquet-protected/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-parquet-protected",
+    "exit": 0,
+    "label": "greedy-memory-evidence-parquet-protected-historical",
+    "seconds": 0.009911625005770475
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-sqlite-full/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-sqlite-full",
+    "exit": 0,
+    "label": "greedy-memory-evidence-sqlite-full-run",
+    "seconds": 9.662863624995225
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-sqlite-full/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-sqlite-full/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-sqlite-full",
+    "exit": 0,
+    "label": "greedy-memory-evidence-sqlite-full-current",
+    "seconds": 0.01684525000746362
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-sqlite-full/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-sqlite-full/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-sqlite-full",
+    "exit": 0,
+    "label": "greedy-memory-evidence-sqlite-full-historical",
+    "seconds": 0.011017083001206629
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-sqlite-limit/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-sqlite-limit",
+    "exit": 0,
+    "label": "greedy-memory-evidence-sqlite-limit-run",
+    "seconds": 8.97240379199502
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-sqlite-limit/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-sqlite-limit/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-sqlite-limit",
+    "exit": 0,
+    "label": "greedy-memory-evidence-sqlite-limit-current",
+    "seconds": 0.0134903750004014
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-sqlite-limit/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-sqlite-limit/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-sqlite-limit",
+    "exit": 0,
+    "label": "greedy-memory-evidence-sqlite-limit-historical",
+    "seconds": 0.010950207986752503
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-sqlite-protected/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-sqlite-protected",
+    "exit": 0,
+    "label": "greedy-memory-evidence-sqlite-protected-run",
+    "seconds": 9.769828083008179
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-sqlite-protected/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-sqlite-protected/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-sqlite-protected",
+    "exit": 0,
+    "label": "greedy-memory-evidence-sqlite-protected-current",
+    "seconds": 0.017372791000525467
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-sqlite-protected/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-sqlite-protected/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-sqlite-protected",
+    "exit": 0,
+    "label": "greedy-memory-evidence-sqlite-protected-historical",
+    "seconds": 0.010721833008574322
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-combined-full/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-combined-full",
+    "exit": 0,
+    "label": "greedy-memory-evidence-combined-full-run",
+    "seconds": 9.805121958008385
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-combined-full/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-combined-full/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-combined-full",
+    "exit": 0,
+    "label": "greedy-memory-evidence-combined-full-current",
+    "seconds": 0.017346209002425894
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-combined-full/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-combined-full/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-combined-full",
+    "exit": 0,
+    "label": "greedy-memory-evidence-combined-full-historical",
+    "seconds": 0.011183209004229866
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-combined-limit/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-combined-limit",
+    "exit": 0,
+    "label": "greedy-memory-evidence-combined-limit-run",
+    "seconds": 9.821809832996223
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-combined-limit/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-combined-limit/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-combined-limit",
+    "exit": 0,
+    "label": "greedy-memory-evidence-combined-limit-current",
+    "seconds": 0.014112042001215741
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-combined-limit/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-combined-limit/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-combined-limit",
+    "exit": 0,
+    "label": "greedy-memory-evidence-combined-limit-historical",
+    "seconds": 0.010420916994917206
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-combined-protected/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-combined-protected",
+    "exit": 0,
+    "label": "greedy-memory-evidence-combined-protected-run",
+    "seconds": 10.728653375001159
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-combined-protected/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-combined-protected/current/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-combined-protected",
+    "exit": 0,
+    "label": "greedy-memory-evidence-combined-protected-current",
+    "seconds": 0.015268791001290083
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-combined-protected/config.yaml",
+      "-o",
+      "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-combined-protected/historical/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-memory-evidence-combined-protected",
+    "exit": 0,
+    "label": "greedy-memory-evidence-combined-protected-historical",
+    "seconds": 0.010734458002843894
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-sqlite-plain-csv-full/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-sqlite-plain-csv-full",
+    "exit": 0,
+    "label": "greedy-sqlite-plain-csv-full-run",
+    "seconds": 0.014421040992601775
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-sqlite-plain-csv-limit/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-sqlite-plain-csv-limit",
+    "exit": 0,
+    "label": "greedy-sqlite-plain-csv-limit-run",
+    "seconds": 0.014901582995662466
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-sqlite-plain-csv-protected/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-sqlite-plain-csv-protected",
+    "exit": 0,
+    "label": "greedy-sqlite-plain-csv-protected-run",
+    "seconds": 0.018581625001388602
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-sqlite-plain-parquet-full/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-sqlite-plain-parquet-full",
+    "exit": 0,
+    "label": "greedy-sqlite-plain-parquet-full-run",
+    "seconds": 0.014536500006215647
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-sqlite-plain-parquet-limit/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-sqlite-plain-parquet-limit",
+    "exit": 0,
+    "label": "greedy-sqlite-plain-parquet-limit-run",
+    "seconds": 0.021763083001133054
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-sqlite-plain-parquet-protected/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-sqlite-plain-parquet-protected",
+    "exit": 0,
+    "label": "greedy-sqlite-plain-parquet-protected-run",
+    "seconds": 0.015149500002735294
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-sqlite-plain-sqlite-full/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-sqlite-plain-sqlite-full",
+    "exit": 0,
+    "label": "greedy-sqlite-plain-sqlite-full-run",
+    "seconds": 0.015362999998615123
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-sqlite-plain-sqlite-limit/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-sqlite-plain-sqlite-limit",
+    "exit": 0,
+    "label": "greedy-sqlite-plain-sqlite-limit-run",
+    "seconds": 0.013025666994508356
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-sqlite-plain-sqlite-protected/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-sqlite-plain-sqlite-protected",
+    "exit": 0,
+    "label": "greedy-sqlite-plain-sqlite-protected-run",
+    "seconds": 0.0154464579973137
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-sqlite-plain-combined-full/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-sqlite-plain-combined-full",
+    "exit": 0,
+    "label": "greedy-sqlite-plain-combined-full-run",
+    "seconds": 0.0190347909956472
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-sqlite-plain-combined-limit/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-sqlite-plain-combined-limit",
+    "exit": 0,
+    "label": "greedy-sqlite-plain-combined-limit-run",
+    "seconds": 0.01576029100397136
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-sqlite-plain-combined-protected/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-sqlite-plain-combined-protected",
+    "exit": 0,
+    "label": "greedy-sqlite-plain-combined-protected-run",
+    "seconds": 0.01587337499950081
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-sqlite-evidence-csv-full/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-sqlite-evidence-csv-full",
+    "exit": 0,
+    "label": "greedy-sqlite-evidence-csv-full-run",
+    "seconds": 0.013758959001279436
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-sqlite-evidence-csv-limit/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-sqlite-evidence-csv-limit",
+    "exit": 0,
+    "label": "greedy-sqlite-evidence-csv-limit-run",
+    "seconds": 0.016092208010377362
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-sqlite-evidence-csv-protected/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-sqlite-evidence-csv-protected",
+    "exit": 0,
+    "label": "greedy-sqlite-evidence-csv-protected-run",
+    "seconds": 0.013676458998816088
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-sqlite-evidence-parquet-full/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-sqlite-evidence-parquet-full",
+    "exit": 0,
+    "label": "greedy-sqlite-evidence-parquet-full-run",
+    "seconds": 0.015375707997009158
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-sqlite-evidence-parquet-limit/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-sqlite-evidence-parquet-limit",
+    "exit": 0,
+    "label": "greedy-sqlite-evidence-parquet-limit-run",
+    "seconds": 0.01548870799888391
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-sqlite-evidence-parquet-protected/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-sqlite-evidence-parquet-protected",
+    "exit": 0,
+    "label": "greedy-sqlite-evidence-parquet-protected-run",
+    "seconds": 0.0149023750127526
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-sqlite-evidence-sqlite-full/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-sqlite-evidence-sqlite-full",
+    "exit": 0,
+    "label": "greedy-sqlite-evidence-sqlite-full-run",
+    "seconds": 0.013773083002888598
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-sqlite-evidence-sqlite-limit/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-sqlite-evidence-sqlite-limit",
+    "exit": 0,
+    "label": "greedy-sqlite-evidence-sqlite-limit-run",
+    "seconds": 0.02443866600515321
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-sqlite-evidence-sqlite-protected/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-sqlite-evidence-sqlite-protected",
+    "exit": 0,
+    "label": "greedy-sqlite-evidence-sqlite-protected-run",
+    "seconds": 0.013111332998960279
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-sqlite-evidence-combined-full/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-sqlite-evidence-combined-full",
+    "exit": 0,
+    "label": "greedy-sqlite-evidence-combined-full-run",
+    "seconds": 0.02569775001029484
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-sqlite-evidence-combined-limit/config.yaml",
+      "--limit",
+      "1"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-sqlite-evidence-combined-limit",
+    "exit": 0,
+    "label": "greedy-sqlite-evidence-combined-limit-run",
+    "seconds": 0.030119417002424598
+  },
+  {
+    "argv": [
+      "/tmp/melder-phase2-target-verified/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-ob30orwe/greedy-sqlite-evidence-combined-protected/config.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-ob30orwe/greedy-sqlite-evidence-combined-protected",
+    "exit": 0,
+    "label": "greedy-sqlite-evidence-combined-protected-run",
+    "seconds": 0.02757312500034459
+  }
+]

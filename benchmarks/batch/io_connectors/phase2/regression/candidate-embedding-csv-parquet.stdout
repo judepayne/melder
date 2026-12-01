@@ -1,0 +1,26 @@
+[2m2026-12-01T10:48:10.087167Z[0m [32m INFO[0m loaded combined index from cache, source unchanged [3mside[0m[2m=[0m"A" [3mvecs[0m[2m=[0m1000 [3melapsed_ms[0m[2m=[0m"16.5"
+[2m2026-12-01T10:48:10.101953Z[0m [32m INFO[0m loaded combined index from cache, source unchanged [3mside[0m[2m=[0m"B" [3mvecs[0m[2m=[0m1000 [3melapsed_ms[0m[2m=[0m"11.5"
+[2m2026-12-01T10:48:10.102151Z[0m [32m INFO[0m WAL opened for writing [3mpath[0m[2m=[0m/tmp/melder-phase2-regression-ynz8imzu/candidate-file-True-memory/embedding-csv-parquet/csv/phase2_regression.graph.match_log_20261201T104810Z_000001.ndjson
+[2m2026-12-01T10:48:10.102407Z[0m [32m INFO[0m scoring log opened [3mpath[0m[2m=[0m/tmp/melder-phase2-regression-ynz8imzu/candidate-file-True-memory/embedding-csv-parquet/csv/scores.phase2_regression.graph.match_log_20261201T104810Z_000001.scoring_log.ndjson [3mzstd[0m[2m=[0mfalse
+[2m2026-12-01T10:48:10.155105Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m1000 [3mtotal[0m[2m=[0m1000 [3mrate[0m[2m=[0m"22911" [3meta_s[0m[2m=[0m"0"
+
+Batch matching complete:
+  Total B records: 1000
+  Skipped (crossmap): 0
+  Auto-matched: 58
+  Review:       304
+  No match:     638
+  Batch assignment: graph (approximate)
+  Groups: 58 exact · 0 approximate · largest: 2 records
+  Retained edges: 58 · fixed pairs: 0
+  Graph solver time: 0.000505s
+  Result: optimal over all retained eligible pairs.
+  Scoring time: 0.0s
+  Total elapsed:0.1s
+  Throughput:   22665 records/sec
+
+Output files:
+  relationships: /tmp/melder-phase2-regression-ynz8imzu/candidate-file-True-memory/embedding-csv-parquet/csv/relationships.csv (362 rows)
+  unmatched:     /tmp/melder-phase2-regression-ynz8imzu/candidate-file-True-memory/embedding-csv-parquet/csv/unmatched.csv (638 rows)
+  relationships: /tmp/melder-phase2-regression-ynz8imzu/candidate-file-True-memory/embedding-csv-parquet/parquet/relationships.parquet (362 rows)
+  unmatched:     /tmp/melder-phase2-regression-ynz8imzu/candidate-file-True-memory/embedding-csv-parquet/parquet/unmatched.parquet (638 rows)

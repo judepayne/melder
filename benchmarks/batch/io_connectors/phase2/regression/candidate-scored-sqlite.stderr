@@ -1,0 +1,20 @@
+SQLite batch mode: /tmp/melder-phase2-regression-ynz8imzu/candidate-file-False-sqlite/scratch.sqlite (readers: 8, cache: 128MB/reader)
+Batch job failed: Failed to export shortlist evidence: foreign key mismatch - "field_scores" referencing "candidate_edges"
+        3.59 real         4.16 user         0.58 sys
+            89325568  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                5947  page reclaims
+                  26  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  59  voluntary context switches
+               75257  involuntary context switches
+         60584887349  instructions retired
+         15400306962  cycles elapsed
+            73040376  peak memory footprint

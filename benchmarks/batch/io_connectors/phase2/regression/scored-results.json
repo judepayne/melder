@@ -1,0 +1,59 @@
+[
+  {
+    "key": "baseline-scored-memory",
+    "argv": [
+      "/tmp/melder-phase2-target-baseline/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-regression-ynz8imzu/baseline-file-False-memory/scored.yaml"
+    ],
+    "exit": 0,
+    "seconds": 1.633555583000998
+  },
+  {
+    "key": "baseline-scored-memory-export",
+    "argv": [
+      "/tmp/melder-phase2-target-baseline/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-regression-ynz8imzu/baseline-file-False-memory/scored-export.yaml",
+      "-o",
+      "/tmp/melder-phase2-regression-ynz8imzu/baseline-file-False-memory/scored-export/csv"
+    ],
+    "exit": 0,
+    "seconds": 0.41783200000645593
+  },
+  {
+    "key": "baseline-scored-sqlite",
+    "argv": [
+      "/tmp/melder-phase2-target-baseline/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-regression-ynz8imzu/baseline-file-False-sqlite/scored.yaml"
+    ],
+    "exit": 0,
+    "seconds": 1.466083624996827
+  },
+  {
+    "key": "candidate-scored-memory",
+    "argv": [
+      "/tmp/melder-phase2-target-final/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-regression-ynz8imzu/candidate-file-False-memory/scored.yaml"
+    ],
+    "exit": 1,
+    "seconds": 0.9598922090081032
+  },
+  {
+    "key": "candidate-scored-sqlite",
+    "argv": [
+      "/tmp/melder-phase2-target-final/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-regression-ynz8imzu/candidate-file-False-sqlite/scored.yaml"
+    ],
+    "exit": 1,
+    "seconds": 3.59604729199782
+  }
+]

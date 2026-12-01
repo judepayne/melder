@@ -1,0 +1,10 @@
+[2m2026-12-01T10:12:44.252906Z[0m [32m INFO[0m WAL replayed legacy file [3mevents[0m[2m=[0m12 [3mpath[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/greedy-memory-evidence-sqlite-protected/history/native_phase1_greedy.match_log_20261201T101244Z_000001.ndjson
+[2m2026-12-01T10:12:44.252994Z[0m [32m INFO[0m WAL replayed legacy file [3mevents[0m[2m=[0m12 [3mpath[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/greedy-memory-evidence-sqlite-protected/history/native_phase1_greedy.match_log_20261201T101244Z_000001.ndjson
+[2m2026-12-01T10:12:44.253062Z[0m [32m INFO[0m scoring log read [3mpath[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/greedy-memory-evidence-sqlite-protected/history/scores.native_phase1_greedy.match_log_20261201T101244Z_000001.scoring_log.ndjson [3mfield_scores[0m[2m=[0m0 [3mcandidates[0m[2m=[0m0
+[2m2026-12-01T10:12:44.253360Z[0m [32m INFO[0m CSV output written [3mrelationships[0m[2m=[0m3 [3munmatched[0m[2m=[0m1 [3mfield_scores[0m[2m=[0m0 [3mdir[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/greedy-memory-evidence-sqlite-protected/historical/csv
+[2m2026-12-01T10:12:44.259934Z[0m [32m INFO[0m SQLite DB written [3mpath[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/greedy-memory-evidence-sqlite-protected/historical/output.sqlite [3ma_records[0m[2m=[0m4 [3mb_records[0m[2m=[0m4 [3mrelationships[0m[2m=[0m3
+Export complete (build pipeline):
+  relationships.csv: 2 matches + 1 review
+  unmatched.csv:     1 records
+  database:          /tmp/melder-phase2-ykrt4f3z/greedy-memory-evidence-sqlite-protected/historical/output.sqlite
+  elapsed:           0.0s

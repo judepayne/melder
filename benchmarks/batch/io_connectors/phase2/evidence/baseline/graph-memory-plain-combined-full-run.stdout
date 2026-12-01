@@ -1,0 +1,28 @@
+[2m2026-12-01T10:06:12.658068Z[0m [32m INFO[0m WAL opened for writing [3mpath[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/graph-memory-plain-combined-full/csv/native_phase1_graph.graph.match_log_20261201T100612Z_000001.ndjson
+[2m2026-12-01T10:06:12.663119Z[0m [32m INFO[0m BM25 index build complete [3ma_records[0m[2m=[0m4 [3melapsed_ms[0m[2m=[0m"0.0"
+[2m2026-12-01T10:06:12.663276Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m4 [3mtotal[0m[2m=[0m4 [3mrate[0m[2m=[0m"27413" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T10:06:12.673015Z[0m [32m INFO[0m CSV output written [3mrelationships[0m[2m=[0m3 [3munmatched[0m[2m=[0m1 [3mfield_scores[0m[2m=[0m0 [3mdir[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/graph-memory-plain-combined-full/csv
+[2m2026-12-01T10:06:12.674154Z[0m [32m INFO[0m Parquet output written [3mrelationships[0m[2m=[0m3 [3munmatched[0m[2m=[0m1 [3mfield_scores[0m[2m=[0m0 [3mdir[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/graph-memory-plain-combined-full/parquet
+[2m2026-12-01T10:06:12.687305Z[0m [32m INFO[0m SQLite DB written [3mpath[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/graph-memory-plain-combined-full/output.sqlite [3ma_records[0m[2m=[0m4 [3mb_records[0m[2m=[0m4 [3mrelationships[0m[2m=[0m3
+
+Batch matching complete:
+  Total B records: 4
+  Skipped (crossmap): 0
+  Auto-matched: 2
+  Review:       1
+  No match:     1
+  Batch assignment: graph (approximate)
+  Groups: 2 exact · 0 approximate · largest: 2 records
+  Retained edges: 2 · fixed pairs: 0
+  Graph solver time: 0.000100s
+  Result: optimal over all retained eligible pairs.
+  Scoring time: 0.0s
+  Total elapsed:0.0s
+  Throughput:   14951 records/sec
+
+Output files:
+  relationships: /tmp/melder-phase2-ykrt4f3z/graph-memory-plain-combined-full/csv/relationships.csv (3 rows)
+  unmatched:     /tmp/melder-phase2-ykrt4f3z/graph-memory-plain-combined-full/csv/unmatched.csv (1 rows)
+  relationships: /tmp/melder-phase2-ykrt4f3z/graph-memory-plain-combined-full/parquet/relationships.parquet (3 rows)
+  unmatched:     /tmp/melder-phase2-ykrt4f3z/graph-memory-plain-combined-full/parquet/unmatched.parquet (1 rows)
+  database:      /tmp/melder-phase2-ykrt4f3z/graph-memory-plain-combined-full/output.sqlite

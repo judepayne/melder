@@ -1,0 +1,38 @@
+    Blocking waiting for file lock on artifact directory
+   Compiling melder v0.1.5 (/tmp/melder-io-verified-ixgcd3o9)
+    Finished `release` profile [optimized] target(s) in 1m 54s
+     Running tests/batch_graph_cli.rs (/tmp/melder-phase2-target-verified/release/deps/batch_graph_cli-be974ca1970667af)
+
+running 29 tests
+test batch_configured_db_sink_without_implicit_csv_for_both_strategies_and_backends ... ok
+test baseline_protected_pair_reason_run_and_replay ... ok
+test batch_parquet_only_for_both_strategies_and_backends ... ok
+test batch_source_id_named_id_for_both_strategies_and_backends ... ok
+test baseline_plain_sqlite_tables_and_views ... ok
+test baseline_log_off_selected_field_scores_and_metadata ... ok
+test completed_batch_exports_agree_and_incomplete_logs_fail_closed ... ok
+test export_reports_the_match_config_error_if_enroll_parsing_also_fails ... ok
+test excluded_protected_input_fails_without_replacing_the_snapshot ... ok
+test default_graph_agrees_with_explicit_approximate_on_both_backends ... ok
+test candidate_evidence_matches_full_raw_log_for_every_strategy_and_backend ... ok
+test graph_export_rejects_absent_empty_torn_and_ambiguous_inputs_without_writes ... ok
+test explicit_greedy_preserves_claims_and_graph_objective_dominates_greedy ... ok
+test default_approximate_dispatch_counts_distinct_endpoints_at_512_and_513 ... ok
+test invalid_assignment_yaml_is_rejected_by_real_cli ... ok
+test live_wal_export_is_independent_of_the_batch_graph_default ... ok
+test empty_and_isolated_queries_publish_empty_evidence ... ok
+test candidate_evidence_replaces_stale_rows_on_rerun ... ok
+test historical_export_uses_its_own_scoring_evidence ... ok
+test field_score_companions_follow_batch_opt_in ... ok
+test sqlite_rejects_embedding_fields_but_accepts_unused_model_and_fresh_scratch ... ok
+test sqlite_cli_dispatch_at_512_and_513_without_encoder ... ok
+test protected_links_and_whole_list_gap_survive_graph_assignment ... ok
+test sqlite_scratch_guard_rejects_symlinks_and_hardlinks ... ok
+test graph_coordinates_optimum_and_is_repeatable_across_input_order_and_workers ... ok
+test sqlite_graph_scoring_protection_gap_and_exclusions_without_encoder ... ok
+test sqlite_scratch_guard_rejects_reuse_without_changing_original_files ... ok
+test sqlite_scratch_guard_rejects_missing_output_aliases_and_sidecar_collisions ... ok
+test graph_refuses_malformed_constraints_before_overwriting_any_snapshot ... ok
+
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.51s
+

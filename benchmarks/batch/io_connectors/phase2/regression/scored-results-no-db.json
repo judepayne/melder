@@ -1,0 +1,72 @@
+[
+  {
+    "key": "baseline-scored-memory-no-db",
+    "argv": [
+      "/tmp/melder-phase2-target-baseline/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-regression-ynz8imzu/baseline-file-False-memory/scored-no-db.yaml"
+    ],
+    "exit": 0,
+    "seconds": 1.5946029170008842
+  },
+  {
+    "key": "baseline-scored-memory-no-db-export",
+    "argv": [
+      "/tmp/melder-phase2-target-baseline/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-regression-ynz8imzu/baseline-file-False-memory/scored-export-no-db.yaml",
+      "-o",
+      "/tmp/melder-phase2-regression-ynz8imzu/baseline-file-False-memory/scored-export-no-db/csv"
+    ],
+    "exit": 0,
+    "seconds": 0.37168437500076834
+  },
+  {
+    "key": "baseline-scored-sqlite-no-db",
+    "argv": [
+      "/tmp/melder-phase2-target-baseline/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-regression-ynz8imzu/baseline-file-False-sqlite/scored-no-db.yaml"
+    ],
+    "exit": 0,
+    "seconds": 0.7438152910035569
+  },
+  {
+    "key": "candidate-scored-memory-no-db",
+    "argv": [
+      "/tmp/melder-phase2-target-final/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-regression-ynz8imzu/candidate-file-False-memory/scored-no-db.yaml"
+    ],
+    "exit": 0,
+    "seconds": 0.86977033400035
+  },
+  {
+    "key": "candidate-scored-memory-no-db-export",
+    "argv": [
+      "/tmp/melder-phase2-target-final/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-regression-ynz8imzu/candidate-file-False-memory/scored-export-no-db.yaml",
+      "-o",
+      "/tmp/melder-phase2-regression-ynz8imzu/candidate-file-False-memory/scored-export-no-db/csv"
+    ],
+    "exit": 0,
+    "seconds": 0.2963558329938678
+  },
+  {
+    "key": "candidate-scored-sqlite-no-db",
+    "argv": [
+      "/tmp/melder-phase2-target-final/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-regression-ynz8imzu/candidate-file-False-sqlite/scored-no-db.yaml"
+    ],
+    "exit": 0,
+    "seconds": 3.0246394999994664
+  }
+]

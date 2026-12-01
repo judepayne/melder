@@ -1,0 +1,5 @@
+[2m2026-12-01T10:40:00.122064Z[0m [32m INFO[0m WAL opened for writing [3mpath[0m[2m=[0m./native_phase1_greedy.match_log_20261201T104000Z_000001.ndjson
+[2m2026-12-01T10:40:00.122271Z[0m [32m INFO[0m scoring log opened [3mpath[0m[2m=[0m./scores.native_phase1_greedy.match_log_20261201T104000Z_000001.scoring_log.ndjson [3mzstd[0m[2m=[0mfalse
+[2m2026-12-01T10:40:00.122361Z[0m [32m INFO[0m BM25 index build complete [3ma_records[0m[2m=[0m4 [3melapsed_ms[0m[2m=[0m"0.1"
+[2m2026-12-01T10:40:00.122509Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m4 [3mtotal[0m[2m=[0m4 [3mrate[0m[2m=[0m"28717" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T10:40:00.126698Z[0m [32m INFO[0m batch match log written [3mpath[0m[2m=[0m./native_phase1_greedy.match_log_20261201T104000Z_000001.ndjson

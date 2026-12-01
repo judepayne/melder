@@ -124,9 +124,8 @@ pub fn build_outputs(
 
 /// Build graph batch outputs directly from the store and final CrossMap membership.
 ///
-/// No persistent match/scoring log is required. This materializes all A records,
-/// processed B records, and output rows in memory to reuse the same serializers
-/// and schema as log-based builds; it is not a streaming SQLite export.
+/// No persistent match/scoring log is required. Records are fetched in bounded
+/// batches or by ID for streaming sinks; no full export record maps are cloned.
 /// Protected CrossMap pairs are retained even when absent from `result.matched`.
 pub fn build_batch_graph_outputs(
     store: &dyn RecordStore,
@@ -191,136 +190,432 @@ pub fn build_batch_outputs_with_scoring_evidence(
     manifest: &OutputManifest,
     scoring_evidence: bool,
 ) -> Result<BuildReport, Box<dyn std::error::Error>> {
+    // Scored callers retain the historical selected-field companion; full
+    // shortlist evidence is streamed separately from its run-associated log.
+    if scoring_evidence {
+        let report = stream_batch_outputs(
+            store,
+            crossmap,
+            result,
+            if result.processed_graph_b.is_some() {
+                csv_dir
+            } else {
+                None
+            },
+            parquet_dir,
+            db_path,
+            manifest,
+            None,
+            None,
+        )?;
+        {
+            let scope: Option<std::collections::HashSet<_>> = result
+                .processed_graph_b
+                .as_ref()
+                .map(|ids| ids.iter().map(String::as_str).collect());
+            let fields = || {
+                result
+                    .matched
+                    .iter()
+                    .map(|r| (r, false))
+                    .chain(result.review.iter().map(|r| (r, true)))
+                    .filter(|(r, review)| {
+                        let accepted = crossmap.get_a(&r.query_id);
+                        scope
+                            .as_ref()
+                            .is_none_or(|ids| ids.contains(r.query_id.as_str()))
+                            && (accepted.as_deref() == Some(r.matched_id.as_str())
+                                || (*review && accepted.is_none()))
+                    })
+                    .flat_map(|(r, _)| {
+                        r.field_scores.iter().map(move |f| FieldScoreRow {
+                            a_id: r.matched_id.clone(),
+                            b_id: r.query_id.clone(),
+                            field_a: f.field_a.clone(),
+                            field_b: f.field_b.clone(),
+                            method: f.method.clone(),
+                            score: f.score,
+                            weight: f.weight,
+                        })
+                    })
+            };
+            if let Some(dir) = csv_dir {
+                std::fs::create_dir_all(dir)?;
+                super::csv::write_field_scores_csv(&dir.join("field_scores.csv"), fields())?;
+            }
+            #[cfg(feature = "parquet-format")]
+            if let Some(dir) = parquet_dir {
+                super::parquet::write_field_scores_parquet(
+                    &dir.join("field_scores.parquet"),
+                    fields(),
+                )?;
+            }
+        }
+        return Ok(report);
+    }
+    stream_batch_outputs(
+        store,
+        crossmap,
+        result,
+        csv_dir,
+        parquet_dir,
+        db_path,
+        manifest,
+        None,
+        None,
+    )
+}
+
+struct StoreProjection<'a>(&'a dyn RecordStore);
+impl super::native_csv::Projection for StoreProjection<'_> {
+    fn record(&mut self, side: Side, id: &str) -> Result<Option<Record>, String> {
+        self.0.get(side, id).map_err(|e| e.to_string())
+    }
+}
+
+struct GreedyProjection<'a> {
+    store: &'a dyn RecordStore,
+    rows: HashMap<(String, String), &'a crate::models::MatchResult>,
+}
+impl super::native_csv::Projection for GreedyProjection<'_> {
+    fn record(&mut self, side: Side, id: &str) -> Result<Option<Record>, String> {
+        self.store.get(side, id).map_err(|e| e.to_string())
+    }
+    fn field_score(&mut self, a: &str, b: &str, fa: &str, fb: &str) -> Result<Option<f64>, String> {
+        Ok(self.rows.get(&(a.to_owned(), b.to_owned())).and_then(|r| {
+            r.field_scores
+                .iter()
+                .find(|f| {
+                    (f.field_a == fa && f.field_b == fb)
+                        || (fa == "bm25" && fb == "bm25" && f.method == "bm25")
+                })
+                .map(|f| f.score)
+        }))
+    }
+}
+
+/// Historical output detail policy, independent of the record-store backend.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum LegacyOutputPolicy {
+    /// Memory jobs and log replay only expose persisted scoring evidence.
+    Replay,
+    /// Disposable scratch jobs retain selected-pair details without a scoring log.
+    Scratch,
+}
+
+struct StoreDbSink<'a> {
+    policy: LegacyOutputPolicy,
+    sink: super::db::SqliteBatchSink,
+    store: &'a dyn RecordStore,
+    b_scope: &'a std::collections::HashSet<&'a str>,
+    result: &'a BatchResult,
+    evidence: bool,
+    crossmap: &'a dyn CrossMapOps,
+}
+impl crate::batch::io::BatchSink for StoreDbSink<'_> {
+    fn name(&self) -> &str {
+        "sqlite-output"
+    }
+    fn subscriptions(&self) -> Vec<crate::batch::io::Dataset> {
+        self.sink.subscriptions()
+    }
+    fn begin(&mut self, _datasets: &[crate::batch::io::Dataset]) -> Result<(), String> {
+        self.sink.begin(&self.sink.subscriptions())?;
+        for (r, review) in self
+            .result
+            .matched
+            .iter()
+            .map(|r| (r, false))
+            .chain(self.result.review.iter().map(|r| (r, true)))
+        {
+            if self.policy != LegacyOutputPolicy::Scratch
+                || self.evidence
+                || !self.b_scope.contains(r.query_id.as_str())
+            {
+                continue;
+            }
+            let accepted = self.crossmap.get_a(&r.query_id);
+            if accepted.as_deref() != Some(r.matched_id.as_str()) && !(review && accepted.is_none())
+            {
+                continue;
+            }
+            let fields: Vec<_> = r
+                .field_scores
+                .iter()
+                .map(|f| crate::batch::io::FieldScoreRow {
+                    a_id: r.matched_id.clone(),
+                    b_id: r.query_id.clone(),
+                    field_a: f.field_a.clone(),
+                    field_b: f.field_b.clone(),
+                    method: f.method.clone(),
+                    score: f.score,
+                    weight: f.weight,
+                })
+                .collect();
+            self.sink.write_selected_fields(&fields)?;
+        }
+        for side in [Side::A, Side::B] {
+            let ids: Vec<_> = self
+                .store
+                .ids(side)
+                .map_err(|e| e.to_string())?
+                .into_iter()
+                .filter(|id| {
+                    side == Side::A
+                        || self.b_scope.contains(id.as_str())
+                        || (self.result.processed_graph_b.is_none() && self.crossmap.has_b(id))
+                })
+                .collect();
+            for chunk in ids.chunks(512) {
+                let records = self
+                    .store
+                    .get_many(side, chunk)
+                    .map_err(|e| e.to_string())?;
+                self.sink
+                    .write_records(side, records.iter().map(|(id, r)| (id.as_str(), r)))?;
+            }
+        }
+        Ok(())
+    }
+    fn write_batch(&mut self, rows: crate::batch::io::BatchRows<'_>) -> Result<(), String> {
+        self.sink.write_batch(rows)
+    }
+    fn finish(&mut self) -> Result<(), String> {
+        self.sink.finish()
+    }
+    fn abort(&mut self) -> Result<(), String> {
+        self.sink.abort()
+    }
+}
+
+/// Stream completed batch decisions and run-associated evidence to all configured sinks.
+#[allow(clippy::too_many_arguments)]
+pub fn build_batch_run_outputs(
+    store: &dyn RecordStore,
+    crossmap: &dyn CrossMapOps,
+    result: &BatchResult,
+    csv_dir: Option<&Path>,
+    parquet_dir: Option<&Path>,
+    db_path: Option<&Path>,
+    manifest: &OutputManifest,
+    evidence: Option<&Path>,
+    greedy: Option<&crate::config::Config>,
+    policy: LegacyOutputPolicy,
+) -> Result<BuildReport, Box<dyn std::error::Error>> {
+    stream_batch_outputs_with_best(
+        store,
+        crossmap,
+        result,
+        csv_dir,
+        parquet_dir,
+        db_path,
+        manifest,
+        evidence,
+        greedy,
+        &HashMap::new(),
+        policy,
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+fn stream_batch_outputs(
+    store: &dyn RecordStore,
+    crossmap: &dyn CrossMapOps,
+    result: &BatchResult,
+    csv_dir: Option<&Path>,
+    parquet_dir: Option<&Path>,
+    db_path: Option<&Path>,
+    manifest: &OutputManifest,
+    evidence: Option<&Path>,
+    greedy: Option<&crate::config::Config>,
+) -> Result<BuildReport, Box<dyn std::error::Error>> {
+    stream_batch_outputs_with_best(
+        store,
+        crossmap,
+        result,
+        csv_dir,
+        parquet_dir,
+        db_path,
+        manifest,
+        evidence,
+        greedy,
+        &HashMap::new(),
+        LegacyOutputPolicy::Scratch,
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+fn stream_batch_outputs_with_best(
+    store: &dyn RecordStore,
+    crossmap: &dyn CrossMapOps,
+    result: &BatchResult,
+    csv_dir: Option<&Path>,
+    parquet_dir: Option<&Path>,
+    db_path: Option<&Path>,
+    manifest: &OutputManifest,
+    evidence: Option<&Path>,
+    greedy: Option<&crate::config::Config>,
+    best_ids: &HashMap<String, String>,
+    policy: LegacyOutputPolicy,
+) -> Result<BuildReport, Box<dyn std::error::Error>> {
+    use crate::batch::io::{BatchSink, Dispatcher};
     let start = Instant::now();
-    let greedy_processed;
-    let processed = if let Some(processed) = &result.processed_graph_b {
-        processed
-    } else {
-        greedy_processed = result
+    // Only decision identifiers are indexed; membership is queried directly,
+    // never collected into a second full CrossMap snapshot.
+    let b_scope: std::collections::HashSet<&str> = match &result.processed_graph_b {
+        Some(ids) => ids.iter().map(String::as_str).collect(),
+        None => result
             .matched
             .iter()
             .chain(&result.review)
-            .map(|candidate| candidate.query_id.clone())
-            .chain(result.unmatched.iter().map(|(id, _, _)| id.clone()))
-            .chain(crossmap.pairs().into_iter().map(|(_, b_id)| b_id))
-            .collect::<Vec<_>>();
-        &greedy_processed
+            .map(|r| r.query_id.as_str())
+            .chain(result.unmatched.iter().map(|(id, _, _)| id.as_str()))
+            .collect(),
     };
-    let processed: std::collections::HashSet<_> = processed.iter().map(String::as_str).collect();
-    let mut builder = OutputBuilder {
-        export_field_scores: scoring_evidence,
-        ..OutputBuilder::default()
+    let layout = |directory: &Path| super::native_csv::LegacyLayout {
+        directory: directory.to_owned(),
+        a_fields: manifest.a_fields.clone(),
+        b_fields: manifest.b_fields.clone(),
+        a_id: manifest.a_id_field.clone(),
+        b_id: manifest.b_id_field.clone(),
+        // Only WAL-based output had a separate rank-2+ candidates file.
+        evidence: evidence.is_some() && policy == LegacyOutputPolicy::Replay,
     };
-    store.for_each_record(Side::A, &mut |id, record| {
-        builder.a_records.insert(id.to_owned(), record.clone());
-    })?;
-    store.for_each_record(Side::B, &mut |id, record| {
-        if processed.contains(id) {
-            builder.b_records.insert(id.to_owned(), record.clone());
-        }
-    })?;
-
-    // CrossMap, not the result vectors, is authoritative for accepted pairs.
-    let mut relationships: HashMap<_, _> = crossmap
-        .pairs()
-        .into_iter()
-        .map(|(a_id, b_id)| {
-            (
-                (a_id.clone(), b_id.clone()),
-                Relationship {
-                    a_id,
-                    b_id,
-                    score: None,
-                    rank: None,
-                    relationship_type: "match".into(),
-                    reason: None,
+    let mut sinks: Vec<Box<dyn BatchSink + '_>> = Vec::new();
+    if let Some(dir) = csv_dir {
+        let mut layout = layout(dir);
+        if let Some(cfg) = greedy {
+            layout.b_fields = result
+                .unmatched
+                .iter()
+                .flat_map(|(_, record, _)| record.keys().cloned())
+                .collect();
+            layout.b_fields.sort();
+            layout.b_fields.dedup();
+            sinks.push(Box::new(super::native_csv::LegacyCsvSink::sqlite_greedy(
+                layout,
+                GreedyProjection {
+                    store,
+                    rows: result
+                        .matched
+                        .iter()
+                        .chain(&result.review)
+                        .map(|r| ((r.matched_id.clone(), r.query_id.clone()), r))
+                        .collect(),
                 },
-            )
-        })
-        .collect();
-    let matched_b: std::collections::HashSet<_> =
-        relationships.values().map(|rel| rel.b_id.clone()).collect();
-    let mut review_b = std::collections::HashSet::new();
-    for (matches, is_review) in [(&result.matched, false), (&result.review, true)] {
-        for candidate in matches {
-            if !processed.contains(candidate.query_id.as_str()) {
-                continue;
-            }
-            let key = (candidate.matched_id.clone(), candidate.query_id.clone());
-            if is_review {
-                if matched_b.contains(&candidate.query_id) {
-                    continue;
-                }
-                review_b.insert(candidate.query_id.clone());
-                relationships.insert(
-                    key.clone(),
-                    Relationship {
-                        a_id: key.0.clone(),
-                        b_id: key.1.clone(),
-                        score: None,
-                        rank: None,
-                        relationship_type: "review".into(),
-                        reason: None,
-                    },
-                );
-            }
-            let Some(rel) = relationships.get_mut(&key) else {
-                continue;
-            };
-            rel.score = Some(candidate.score);
-            rel.rank = candidate.rank;
-            rel.reason = candidate.reason.clone();
-            builder
-                .field_scores
-                .extend(candidate.field_scores.iter().map(|field| FieldScoreRow {
-                    a_id: key.0.clone(),
-                    b_id: key.1.clone(),
-                    field_a: field.field_a.clone(),
-                    field_b: field.field_b.clone(),
-                    method: field.method.clone(),
-                    score: field.score,
-                    weight: field.weight,
-                }));
+                cfg,
+            )));
+        } else {
+            sinks.push(Box::new(super::native_csv::LegacyCsvSink::new(
+                layout,
+                StoreProjection(store),
+            )));
         }
     }
-    let no_match_scores: HashMap<_, _> = result
-        .unmatched
-        .iter()
-        .map(|(id, _, score)| (id.as_str(), *score))
-        .collect();
-    builder.unmatched = builder
-        .b_records
-        .iter()
-        .filter(|(id, _)| !matched_b.contains(*id) && !review_b.contains(*id))
-        .map(|(id, record)| {
-            (
-                id.clone(),
-                record.clone(),
-                no_match_scores.get(id.as_str()).copied().flatten(),
-                // BatchResult preserves the best score, but not the best candidate ID.
-                None,
+    if evidence.is_some()
+        && let Some(dir) = csv_dir
+    {
+        sinks.push(Box::new(
+            super::native_csv::NativeCsvSink::new(
+                dir.to_owned(),
+                if policy == LegacyOutputPolicy::Scratch {
+                    vec![
+                        crate::batch::io::Dataset::CandidateEdges,
+                        crate::batch::io::Dataset::FieldScores,
+                    ]
+                } else {
+                    vec![crate::batch::io::Dataset::CandidateEdges]
+                },
             )
-        })
-        .collect();
-    builder.unmatched.sort_by(|a, b| a.0.cmp(&b.0));
-    builder.rel_vec = relationships.into_values().collect();
-    builder
-        .rel_vec
-        .sort_by(|a, b| a.b_id.cmp(&b.b_id).then(a.a_id.cmp(&b.a_id)));
-    // Greedy callers already wrote their legacy relationship CSVs.
-    let csv_dir = if scoring_evidence && result.processed_graph_b.is_none() {
-        if let Some(dir) = csv_dir {
-            std::fs::create_dir_all(dir)?;
-            super::csv::write_field_scores_csv(
-                &dir.join("field_scores.csv"),
-                &builder.field_scores,
-            )?;
+            .replacing(),
+        ));
+    }
+    #[cfg(feature = "parquet-format")]
+    if let Some(dir) = parquet_dir {
+        let mapped = layout(dir);
+        sinks.push(Box::new(super::parquet::LegacyParquetSink::new(
+            mapped,
+            StoreProjection(store),
+        )));
+        if evidence.is_some() {
+            sinks.push(Box::new(super::shortlist::EvidenceParquetSink::new(dir)));
         }
-        None
-    } else {
-        csv_dir
-    };
-    builder.write(csv_dir, parquet_dir, db_path, manifest, start)
+    }
+    #[cfg(not(feature = "parquet-format"))]
+    if parquet_dir.is_some() {
+        return Err("Parquet output requires parquet-format".into());
+    }
+    if let Some(path) = db_path {
+        if let Some(parent) = path.parent().filter(|p| !p.as_os_str().is_empty()) {
+            std::fs::create_dir_all(parent)?;
+        }
+        let copy = OutputManifest {
+            mode: manifest.mode,
+            job_name: manifest.job_name.clone(),
+            a_id_field: manifest.a_id_field.clone(),
+            b_id_field: manifest.b_id_field.clone(),
+            a_fields: manifest.a_fields.clone(),
+            b_fields: manifest.b_fields.clone(),
+            auto_match: manifest.auto_match,
+            review_floor: manifest.review_floor,
+            min_score_gap: manifest.min_score_gap,
+            top_n: manifest.top_n,
+            model: manifest.model.clone(),
+        };
+        sinks.push(Box::new(StoreDbSink {
+            policy,
+            sink: super::db::SqliteBatchSink::new(path.to_owned(), copy, evidence.is_some())
+                .with_replay_projection(policy == LegacyOutputPolicy::Replay),
+            store,
+            b_scope: &b_scope,
+            result,
+            evidence: evidence.is_some(),
+            crossmap,
+        }));
+    }
+    let mut refs: Vec<&mut dyn BatchSink> = sinks
+        .iter_mut()
+        .map(|s| s.as_mut() as &mut dyn BatchSink)
+        .collect();
+    super::producer::deliver_batch_with_best(
+        store,
+        crossmap,
+        result,
+        evidence,
+        best_ids,
+        if policy == LegacyOutputPolicy::Scratch {
+            None
+        } else {
+            Some("crossmap")
+        },
+        &mut Dispatcher::new(&mut refs, evidence.is_some())?,
+    )?;
+    let review_ids: std::collections::HashSet<_> =
+        result.review.iter().map(|r| r.query_id.as_str()).collect();
+    Ok(BuildReport {
+        a_record_count: store.ids(Side::A)?.len(),
+        b_record_count: if result.processed_graph_b.is_some() {
+            b_scope.len()
+        } else {
+            crossmap.len() + b_scope.iter().filter(|id| !crossmap.has_b(id)).count()
+        },
+        match_count: crossmap.len(),
+        review_count: result
+            .review
+            .iter()
+            .filter(|r| {
+                b_scope.contains(r.query_id.as_str()) && crossmap.get_a(&r.query_id).is_none()
+            })
+            .count(),
+        no_match_count: b_scope
+            .iter()
+            .filter(|id| crossmap.get_a(id).is_none() && !review_ids.contains(**id))
+            .count(),
+        enroll_edge_count: 0,
+        broken_count: 0,
+        warnings: Vec::new(),
+        elapsed_secs: start.elapsed().as_secs_f64(),
+    })
 }
 
 // A simple batch log writes records first, then outcomes for separate B IDs.
@@ -938,6 +1233,90 @@ fn build_events_with_scoring_evidence(
         relationships.keys().cloned().collect();
     let mut rel_vec: Vec<Relationship> = relationships.into_values().collect();
     rel_vec.sort_by(|a, b| a.b_id.cmp(&b.b_id).then(a.a_id.cmp(&b.a_id)));
+
+    // Completed batch history is self-contained. Move replay records into the
+    // store rather than cloning a second export map and unmatched payloads.
+    if batch_scoring_evidence || graph_snapshot {
+        let best_ids: HashMap<_, _> = no_match_map
+            .iter()
+            .filter_map(|(id, info)| {
+                info.best_a_id
+                    .as_ref()
+                    .map(|best| (id.clone(), best.clone()))
+            })
+            .collect();
+        let store = crate::store::memory::MemoryStore::from_records(
+            a_records,
+            b_records,
+            &Default::default(),
+        );
+        let crossmap = crate::crossmap::MemoryCrossMap::new();
+        let mut result = BatchResult {
+            processed_graph_b: Some(store.ids(Side::B)?),
+            matched: Vec::new(),
+            review: Vec::new(),
+            unmatched: no_match_map
+                .into_iter()
+                .map(|(id, info)| (id, Record::new(), info.best_score))
+                .collect(),
+            stats: crate::batch::BatchStats {
+                assignment: None,
+                total_b: 0,
+                auto_matched: 0,
+                review_count: 0,
+                no_match: 0,
+                skipped: 0,
+                elapsed_secs: 0.0,
+                scoring_elapsed_secs: 0.0,
+            },
+        };
+        for rel in rel_vec {
+            if rel.relationship_type == "match" {
+                crossmap.add(&rel.a_id, &rel.b_id)?;
+            }
+            if !matches!(rel.relationship_type.as_str(), "match" | "review") {
+                continue;
+            }
+            let review = rel.relationship_type == "review";
+            if !review && rel.score.is_none() {
+                continue;
+            }
+            let row = crate::models::MatchResult {
+                query_id: rel.b_id,
+                matched_id: rel.a_id,
+                query_side: Side::B,
+                score: rel.score.unwrap_or_default(),
+                field_scores: Vec::new(),
+                classification: if review {
+                    crate::models::Classification::Review
+                } else {
+                    crate::models::Classification::Auto
+                },
+                matched_record: None,
+                from_crossmap: false,
+                rank: rel.rank,
+                reason: rel.reason,
+            };
+            if review {
+                result.review.push(row);
+            } else {
+                result.matched.push(row);
+            }
+        }
+        return stream_batch_outputs_with_best(
+            &store,
+            &crossmap,
+            &result,
+            csv_dir,
+            parquet_dir,
+            db_path,
+            manifest,
+            scoring_log_path,
+            None,
+            &best_ids,
+            LegacyOutputPolicy::Replay,
+        );
+    }
 
     // Derive unmatched B records: those not in any match/review relationship.
     let matched_b_ids: std::collections::HashSet<&str> = rel_vec

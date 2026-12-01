@@ -1,0 +1,23 @@
+[2m2026-12-01T11:18:12.516047Z[0m [32m INFO[0m bulk_load complete [3mside[0m[2m=[0m"a" [3mrecords[0m[2m=[0m4 [3melapsed_secs[0m[2m=[0m"0.0"
+[2m2026-12-01T11:18:12.516222Z[0m [32m INFO[0m bulk_load complete [3mside[0m[2m=[0m"b" [3mrecords[0m[2m=[0m4 [3melapsed_secs[0m[2m=[0m"0.0"
+[2m2026-12-01T11:18:12.516618Z[0m [32m INFO[0m BM25 index build complete [3ma_records[0m[2m=[0m4 [3melapsed_ms[0m[2m=[0m"0.2"
+[2m2026-12-01T11:18:12.517015Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m3 [3mtotal[0m[2m=[0m3 [3mrate[0m[2m=[0m"7687" [3meta_s[0m[2m=[0m"0"
+
+Batch matching complete:
+  Total B records: 4
+  Skipped (crossmap): 1
+  Auto-matched: 1
+  Review:       1
+  No match:     1
+  Batch assignment: graph (approximate)
+  Groups: 1 exact · 0 approximate · largest: 2 records
+  Retained edges: 1 · fixed pairs: 1
+  Graph solver time: 0.000017s
+  Result: optimal over all retained eligible pairs.
+  Scoring time: 0.0s
+  Total elapsed:0.0s
+  Throughput:   6696 records/sec
+
+Output files:
+  relationships: /tmp/melder-phase2-4huhokcz/graph-sqlite-plain-parquet-protected/parquet/relationships.parquet (3 rows)
+  unmatched:     /tmp/melder-phase2-4huhokcz/graph-sqlite-plain-parquet-protected/parquet/unmatched.parquet (1 rows)

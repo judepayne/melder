@@ -121,12 +121,24 @@ impl IoError {
     }
 }
 
+/// Validation contract for a source. File parsers retain their historical
+/// format-specific schema, ID and unbounded-record semantics.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SourcePolicy {
+    Strict,
+    File,
+}
+
 /// One-pass input. Open returns named UTF-8 columns even for empty sources.
 /// Null non-ID values must be converted to empty strings by the adapter.
 /// Batches must contain at most 4096 rows and 16 MiB of field names/values.
 /// Close must release resources even after a failed open/read; Drop should also
 /// release adapter-owned resources if its caller unwinds.
 pub trait BatchSource {
+    /// Validation policy; custom connectors default to the bounded strict contract.
+    fn policy(&self) -> SourcePolicy {
+        SourcePolicy::Strict
+    }
     /// Safe diagnostic name (not a connection string).
     fn name(&self) -> &str;
     /// Lazily open and return column names.
@@ -146,6 +158,7 @@ pub fn ingest_source(
     mut insert: impl FnMut(String, Record) -> Result<(), String>,
 ) -> Result<(), IoError> {
     let name = source.name().to_owned();
+    let strict = source.policy() == SourcePolicy::Strict;
     let error = |stage, message| {
         let mut error = IoError::new(&name, stage, message);
         error.side = Some(side);
@@ -154,7 +167,7 @@ pub fn ingest_source(
     let result = (|| {
         let schema = source.open().map_err(|e| error(IoStage::Open, e))?;
         let fields: HashSet<_> = schema.iter().collect();
-        if fields.len() != schema.len() || !schema.iter().any(|f| f == id_field) {
+        if strict && (fields.len() != schema.len() || !schema.iter().any(|f| f == id_field)) {
             return Err(error(IoStage::Validate, "invalid source schema".into()));
         }
         while let Some(batch) = source.next_batch().map_err(|e| error(IoStage::Read, e))? {
@@ -164,20 +177,28 @@ pub fn ingest_source(
                 .try_fold(0usize, |n, (k, v)| {
                     n.checked_add(k.len())?.checked_add(v.len())
                 });
-            if batch.len() > 4096 || bytes.is_none_or(|n| n > 16 * 1024 * 1024) {
+            if strict && (batch.len() > 4096 || bytes.is_none_or(|n| n > 16 * 1024 * 1024)) {
                 return Err(error(
                     IoStage::Validate,
                     "source batch exceeds limits".into(),
                 ));
             }
             for record in batch {
-                if record.len() != fields.len() || record.keys().any(|k| !fields.contains(k)) {
+                if strict
+                    && (record.len() != fields.len() || record.keys().any(|k| !fields.contains(k)))
+                {
                     return Err(error(IoStage::Validate, "source schema drift".into()));
                 }
                 let id = record
                     .get(id_field)
-                    .filter(|s| !s.is_empty())
-                    .cloned()
+                    .filter(|s| !strict || !s.is_empty())
+                    .map(|s| {
+                        if strict {
+                            s.clone()
+                        } else {
+                            s.trim().to_owned()
+                        }
+                    })
                     .ok_or_else(|| error(IoStage::Validate, "missing or empty ID".into()))?;
                 insert(id, record).map_err(|e| error(IoStage::Insert, e))?;
             }

@@ -1,0 +1,176 @@
+[
+  {
+    "key": "baseline-live_10kx10k_inject3k",
+    "exit": 0,
+    "wall_seconds": 87.33286237501306,
+    "rss_bytes": 826982400,
+    "exposed_stage_lines": [
+      "  [meld] 2026-12-01T10:41:09.887274Z  INFO loaded dataset side=\"A\" records=10000 elapsed_s=\"0.0\"",
+      "  [meld] 2026-12-01T10:41:09.902842Z  INFO loaded dataset side=\"B\" records=10000 elapsed_s=\"0.0\""
+    ]
+  },
+  {
+    "key": "baseline-enroll_5k_inject1k",
+    "exit": 0,
+    "wall_seconds": 27.452283666003495,
+    "rss_bytes": 786137088,
+    "exposed_stage_lines": []
+  },
+  {
+    "key": "baseline-file-False-memory-cold",
+    "exit": 0,
+    "wall_seconds": 12.802847791012027,
+    "rss_bytes": 667353088,
+    "exposed_stage_lines": [
+      "  Total elapsed:0.1s",
+      "Encoder ready (dim=384), took 12.5s",
+      "Loaded dataset A: 10000 records in 0.0s",
+      "Loaded 10000 B records in 0.0s"
+    ]
+  },
+  {
+    "key": "baseline-file-False-memory-warm",
+    "exit": 0,
+    "wall_seconds": 0.5002367080014665,
+    "rss_bytes": 650264576,
+    "exposed_stage_lines": [
+      "  Total elapsed:0.1s",
+      "Encoder ready (dim=384), took 0.2s",
+      "Loaded dataset A: 10000 records in 0.0s",
+      "Loaded 10000 B records in 0.0s"
+    ]
+  },
+  {
+    "key": "baseline-file-False-sqlite-cold",
+    "exit": 0,
+    "wall_seconds": 4.341411582994624,
+    "rss_bytes": 73072640,
+    "exposed_stage_lines": [
+      "  Total elapsed:4.1s"
+    ]
+  },
+  {
+    "key": "baseline-file-False-sqlite-warm",
+    "exit": 0,
+    "wall_seconds": 4.244026125001255,
+    "rss_bytes": 72597504,
+    "exposed_stage_lines": [
+      "  Total elapsed:4.0s"
+    ]
+  },
+  {
+    "key": "baseline-file-True-memory-cold",
+    "exit": 0,
+    "wall_seconds": 17.216123790989514,
+    "rss_bytes": 776912896,
+    "exposed_stage_lines": [
+      "  Total elapsed:0.1s",
+      "Encoder ready (dim=384), took 12.7s",
+      "Loaded dataset A: 1000 records in 0.0s",
+      "Loaded 1000 B records in 0.0s"
+    ]
+  },
+  {
+    "key": "baseline-file-True-memory-warm",
+    "exit": 0,
+    "wall_seconds": 0.42447341700608376,
+    "rss_bytes": 541425664,
+    "exposed_stage_lines": [
+      "  Total elapsed:0.1s",
+      "Encoder ready (dim=384), took 0.2s",
+      "Loaded dataset A: 1000 records in 0.0s",
+      "Loaded 1000 B records in 0.0s"
+    ]
+  },
+  {
+    "key": "baseline-file-True-sqlite-cold",
+    "exit": 1,
+    "wall_seconds": 0.012008458012132905,
+    "rss_bytes": 10420224,
+    "exposed_stage_lines": []
+  },
+  {
+    "key": "candidate-live_10kx10k_inject3k",
+    "exit": 0,
+    "wall_seconds": 116.91309883299982,
+    "rss_bytes": 841564160,
+    "exposed_stage_lines": [
+      "  [meld] 2026-12-01T10:43:48.551853Z  INFO loaded dataset side=\"A\" records=10000 elapsed_s=\"0.0\"",
+      "  [meld] 2026-12-01T10:43:48.563347Z  INFO loaded dataset side=\"B\" records=10000 elapsed_s=\"0.0\""
+    ]
+  },
+  {
+    "key": "candidate-enroll_5k_inject1k",
+    "exit": 0,
+    "wall_seconds": 29.674327165994328,
+    "rss_bytes": 787349504,
+    "exposed_stage_lines": []
+  },
+  {
+    "key": "candidate-file-False-memory-cold",
+    "exit": 0,
+    "wall_seconds": 10.940390999996453,
+    "rss_bytes": 585777152,
+    "exposed_stage_lines": [
+      "  Total elapsed:0.1s",
+      "Encoder ready (dim=384), took 10.7s",
+      "Loaded 10000 B records in 0.0s"
+    ]
+  },
+  {
+    "key": "candidate-file-False-memory-warm",
+    "exit": 0,
+    "wall_seconds": 0.5111985000112327,
+    "rss_bytes": 580861952,
+    "exposed_stage_lines": [
+      "  Total elapsed:0.1s",
+      "Encoder ready (dim=384), took 0.2s",
+      "Loaded 10000 B records in 0.0s"
+    ]
+  },
+  {
+    "key": "candidate-file-False-sqlite-cold",
+    "exit": 0,
+    "wall_seconds": 6.43034262501169,
+    "rss_bytes": 62324736,
+    "exposed_stage_lines": [
+      "  Total elapsed:3.9s"
+    ]
+  },
+  {
+    "key": "candidate-file-False-sqlite-warm",
+    "exit": 0,
+    "wall_seconds": 6.952002249992802,
+    "rss_bytes": 63078400,
+    "exposed_stage_lines": [
+      "  Total elapsed:4.3s"
+    ]
+  },
+  {
+    "key": "candidate-file-True-memory-cold",
+    "exit": 1,
+    "wall_seconds": 14.330677833000664,
+    "rss_bytes": 762232832,
+    "exposed_stage_lines": [
+      "Encoder ready (dim=384), took 10.7s",
+      "Loaded 1000 B records in 0.0s"
+    ]
+  },
+  {
+    "key": "candidate-file-True-memory-warm",
+    "exit": 1,
+    "wall_seconds": 0.3176697500020964,
+    "rss_bytes": 532545536,
+    "exposed_stage_lines": [
+      "Encoder ready (dim=384), took 0.2s",
+      "Loaded 1000 B records in 0.0s"
+    ]
+  },
+  {
+    "key": "candidate-file-True-sqlite-cold",
+    "exit": 1,
+    "wall_seconds": 0.011855415999889374,
+    "rss_bytes": 10436608,
+    "exposed_stage_lines": []
+  }
+]

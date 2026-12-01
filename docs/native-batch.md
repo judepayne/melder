@@ -1,4 +1,4 @@
-# Native batch API (Phase 1)
+# Native batch API (Phase 2)
 
 `melder::batch::{BatchJob, run_batch_with_io}` runs the existing shared batch
 engine with caller-owned synchronous `batch::io::{BatchSource, BatchSink}`
@@ -23,11 +23,32 @@ Supported scope:
 - A then B, once; duplicate IDs are rejected. Input resource closure and output
   lifecycle/error details follow `batch::io` contracts.
 
-Embedding fields/index preparation, SQLite storage, file exclusions, dictionary
-files, hooks and scoring evidence are rejected by `BatchJob::new`, not silently
-approximated. Existing dataset paths, output bindings and CrossMap bindings in
-`Config` are ignored, not loaded or persisted. This runner does not change CLI
-routing or implement file/command adapters.
+Embedding fields use the shared store-backed index builder and matching pipeline.
+Set exactly one of `embeddings.model` (local) or `embeddings.remote_encoder_cmd`
+(remote); remote encoding also requires explicit `performance.encoder_pool_size`.
+For example:
+
+```yaml
+embeddings:
+  remote_encoder_cmd: "python3 tests/fixtures/stub_encoder.py --vector-dim 16"
+performance:
+  encoder_pool_size: 1
+```
+
+Local vector caching is opt-in via nonempty `embeddings.a_cache_dir` and optional
+`b_cache_dir`. Native runs always compare the ingested records' text hashes;
+dataset paths, connector commands, scripts and configuration files are **never**
+source fingerprints. Changed contents invalidate vectors even at the same record
+count. Remote native runs deliberately build cold (without reading or writing
+vector caches), because a command does not provide trustworthy model identity.
+No-embedding jobs remain pathless and do not initialize an encoder or cache.
+
+SQLite storage, file exclusions, dictionary files, hooks and scoring evidence
+are rejected by `BatchJob::new`, not silently approximated. Existing dataset paths, output bindings and CrossMap bindings in
+`Config` are ignored, not loaded or persisted by the native runner. To bind a file
+explicitly, supply `melder::data::FileBatchSource` on either side. Existing file-based
+`meld run` jobs continue to use their configured storage and persistence. External
+source and sink commands are not part of this phase.
 
 Assignment completes before any sink begins. There is no durable match/scoring
 log in this initial slice. Delivery errors are returned with dispatcher partial

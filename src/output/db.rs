@@ -11,6 +11,10 @@ use crate::store::sqlite::record_column;
 use super::build::Relationship;
 use super::manifest::OutputManifest;
 
+#[path = "db/stream.rs"]
+mod stream;
+pub use stream::SqliteBatchSink;
+
 /// Build the output SQLite database.
 ///
 /// Creates tables (a_records, b_records, relationships, field_scores, metadata),
@@ -271,6 +275,168 @@ mod tests {
 
     use crate::config::Mode;
     use crate::store::sqlite::record_column_name;
+
+    #[test]
+    fn streaming_matches_legacy_and_protects_publication() -> Result<(), Box<dyn std::error::Error>>
+    {
+        use crate::batch::io::{BatchRows, BatchSink, RelationshipRow};
+        use crate::models::Side;
+
+        let dir = tempfile::tempdir()?;
+        let manifest = || OutputManifest {
+            mode: Mode::Match,
+            job_name: "stream".into(),
+            a_id_field: "id".into(),
+            b_id_field: "id".into(),
+            a_fields: vec!["id".into(), "name".into()],
+            b_fields: vec!["id".into(), "name".into()],
+            auto_match: 0.9,
+            review_floor: 0.7,
+            min_score_gap: None,
+            top_n: 5,
+            model: String::new(),
+        };
+        let records = HashMap::from([(
+            "one".to_owned(),
+            Record::from([("id".into(), "one".into()), ("name".into(), "Alice".into())]),
+        )]);
+        let relationships = vec![Relationship {
+            a_id: "one".into(),
+            b_id: "one".into(),
+            score: Some(0.95),
+            rank: Some(1),
+            relationship_type: "match".into(),
+            reason: Some("selected".into()),
+        }];
+        let legacy = dir.path().join("legacy.db");
+        build_db(
+            &legacy,
+            &records,
+            &records,
+            &relationships,
+            &[],
+            &manifest(),
+        )?;
+        let path = dir.path().join("stream.db");
+        let mut sink = SqliteBatchSink::new(path.clone(), manifest(), false);
+        sink.begin(&sink.subscriptions())?;
+        for side in [Side::A, Side::B] {
+            sink.write_records(side, records.iter().map(|(id, r)| (id.as_str(), r)))?;
+        }
+        let rows = relationships
+            .iter()
+            .map(|r| RelationshipRow {
+                a_id: r.a_id.clone(),
+                b_id: r.b_id.clone(),
+                score: r.score,
+                rank: r.rank,
+                relationship_type: r.relationship_type.clone(),
+                reason: r.reason.clone(),
+            })
+            .collect::<Vec<_>>();
+        sink.write_batch(BatchRows::Relationships(&rows))?;
+        assert!(!path.exists(), "uncommitted output must remain invisible");
+        sink.finish()?;
+        let conn = Connection::open(&path)?;
+        conn.execute(
+            "ATTACH DATABASE ?1 AS legacy",
+            [legacy.to_string_lossy().as_ref()],
+        )?;
+        for table in [
+            "a_records",
+            "b_records",
+            "relationships",
+            "field_scores",
+            "metadata",
+        ] {
+            for (a, b) in [("main", "legacy"), ("legacy", "main")] {
+                let count: i64 = conn.query_row(&format!("SELECT count(*) FROM (SELECT * FROM {a}.{table} EXCEPT SELECT * FROM {b}.{table})"), [], |r| r.get(0))?;
+                assert_eq!(count, 0, "streaming must preserve {table}");
+            }
+        }
+        let original = std::fs::read(&path)?;
+        let mut duplicate = SqliteBatchSink::new(path.clone(), manifest(), false);
+        duplicate.begin(&duplicate.subscriptions())?;
+        duplicate.abort()?;
+        assert_eq!(
+            std::fs::read(&path)?,
+            original,
+            "abort preserves existing output"
+        );
+        let mut replacement = SqliteBatchSink::new(path.clone(), manifest(), false);
+        replacement.begin(&replacement.subscriptions())?;
+        replacement.finish()?;
+        let replaced = Connection::open(&path)?;
+        let count: i64 =
+            replaced.query_row("SELECT count(*) FROM relationships", [], |r| r.get(0))?;
+        assert_eq!(count, 0, "successful rerun replaces stale output");
+        let abort_path = dir.path().join("abort.db");
+        let mut abort = SqliteBatchSink::new(abort_path.clone(), manifest(), false);
+        abort.begin(&abort.subscriptions())?;
+        abort.abort()?;
+        assert!(!abort_path.exists(), "abort must not publish");
+
+        let evidence_path = dir.path().join("evidence.db");
+        let mut evidence = SqliteBatchSink::new(evidence_path.clone(), manifest(), true);
+        evidence.begin(&evidence.subscriptions())?;
+        evidence.write_batch(BatchRows::Relationships(&rows))?;
+        evidence.write_batch(BatchRows::CandidateEdges(&[
+            crate::batch::io::CandidateEdgeRow {
+                a_id: "one".into(),
+                b_id: "one".into(),
+                rank: 1,
+                score: 0.95,
+            },
+            crate::batch::io::CandidateEdgeRow {
+                a_id: "loser".into(),
+                b_id: "one".into(),
+                rank: 300,
+                score: 0.8,
+            },
+        ]))?;
+        evidence.write_batch(BatchRows::FieldScores(&[crate::batch::io::FieldScoreRow {
+            a_id: "loser".into(),
+            b_id: "one".into(),
+            field_a: "name".into(),
+            field_b: "name".into(),
+            method: "exact".into(),
+            score: 0.8,
+            weight: 1.0,
+        }]))?;
+        evidence.finish()?;
+        let conn = Connection::open(evidence_path)?;
+        let selected: String = conn.query_row(
+            "SELECT relationship_type FROM relationships WHERE a_id='one'",
+            [],
+            |r| r.get(0),
+        )?;
+        assert_eq!(
+            selected, "match",
+            "evidence must not replace selected links"
+        );
+        let rank: i64 = conn.query_row(
+            "SELECT rank FROM candidate_edges WHERE a_id='loser'",
+            [],
+            |r| r.get(0),
+        )?;
+        assert_eq!(rank, 300, "evidence rank must remain unsaturated");
+        let copies: i64 = conn.query_row(
+            "SELECT count(*) FROM relationships WHERE a_id='loser'",
+            [],
+            |r| r.get(0),
+        )?;
+        assert_eq!(
+            copies, 0,
+            "direct SQLite output keeps losing edges only in evidence"
+        );
+        assert!(
+            !conn.prepare("PRAGMA foreign_key_check")?.exists([])?,
+            "losing field scores reference their candidate edge"
+        );
+        let count: i64 = conn.query_row("SELECT count(*) FROM field_scores", [], |r| r.get(0))?;
+        assert_eq!(count, 1, "losing candidate field evidence must survive");
+        Ok(())
+    }
 
     #[test]
     fn output_db_preserves_distinct_payload_id_and_reserved_source_names()

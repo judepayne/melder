@@ -149,6 +149,15 @@ pub trait CrossMapOps: Send + Sync {
     /// Whether the map is empty.
     fn is_empty(&self) -> bool;
 
+    /// Read at most `limit` pairs in ascending A-ID order, after an exclusive
+    /// cursor. Returned rows are owned and no backend lock remains held.
+    /// Callers requiring a consistent traversal must prevent concurrent mutations.
+    fn pairs_page(
+        &self,
+        after_a: Option<&str>,
+        limit: usize,
+    ) -> Result<Vec<(String, String)>, crate::error::CrossMapError>;
+
     /// Collect all pairs as owned `(a_id, b_id)` tuples.
     fn pairs(&self) -> Vec<(String, String)>;
 }
@@ -161,6 +170,26 @@ pub(super) mod tests {
     type PairDelta<'a> = (&'a [(&'a str, &'a str)], &'a [(&'a str, &'a str)]);
 
     use super::CrossMapOps;
+
+    pub(crate) fn check_paging(cm: &dyn CrossMapOps) {
+        for (a, b) in [("z", "b3"), ("", "b0"), ("a", "b1"), ("m", "b2")] {
+            cm.claim(a, b);
+        }
+        assert!(cm.pairs_page(None, 0).expect("zero page").is_empty());
+        let first = cm.pairs_page(None, 2).expect("first page");
+        assert_eq!(
+            first,
+            vec![("".into(), "b0".into()), ("a".into(), "b1".into())]
+        );
+        // These lookups also verify the page released its backend locks.
+        assert_eq!(cm.get_a("b0").as_deref(), Some(""));
+        let second = cm.pairs_page(Some("a"), 2).expect("second page");
+        assert_eq!(
+            second,
+            vec![("m".into(), "b2".into()), ("z".into(), "b3".into())]
+        );
+        assert!(cm.pairs_page(Some("z"), 2).expect("end page").is_empty());
+    }
 
     pub(crate) fn check_assignment_delta(cm: &dyn CrossMapOps) {
         assert_eq!(

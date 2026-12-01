@@ -1,0 +1,41 @@
+--- original
++++ timing-only
+@@ -265,6 +265,8 @@
+     verbose: bool,
+     limit: Option<usize>,
+ ) -> anyhow::Result<()> {
++    let scaling_start = std::time::Instant::now();
++
+     let Some(db_path_str) = cfg.batch.db_path.as_ref().cloned() else {
+         anyhow::bail!("SQLite batch mode requires batch.db_path in config");
+     };
+@@ -426,6 +428,8 @@
+     } else {
+         (None, None)
+     };
++    eprintln!("SCALING input {:.9}", scaling_start.elapsed().as_secs_f64());
++    let scaling_match = std::time::Instant::now();
+     let result = match crate::batch::run_batch(
+         &cfg,
+         store.as_ref(),
+@@ -445,7 +449,10 @@
+             anyhow::bail!("Batch matching failed: {}", e);
+         }
+     };
++    eprintln!("SCALING matching {:.9}", scaling_match.elapsed().as_secs_f64());
++    let _scaling_output = ScalingTimer(std::time::Instant::now());
+ 
++
+     let sl_path = sl_writer.as_ref().map(|w| w.path().to_path_buf());
+     drop(sl_sender);
+     if let Some(writer) = sl_writer
+@@ -502,6 +509,9 @@
+ }
+ 
+ // ── Shared helpers ──────────────────────────────────────────────────────────
++
++struct ScalingTimer(std::time::Instant);
++impl Drop for ScalingTimer { fn drop(&mut self) { eprintln!("SCALING output {:.9}", self.0.elapsed().as_secs_f64()); } }
+ 
+ fn load_crossmap(
+     path: &str,

@@ -1,0 +1,19 @@
+[2m2026-12-01T10:13:22.501768Z[0m [32m INFO[0m bulk_load complete [3mside[0m[2m=[0m"a" [3mrecords[0m[2m=[0m4 [3melapsed_secs[0m[2m=[0m"0.0"
+[2m2026-12-01T10:13:22.501897Z[0m [32m INFO[0m bulk_load complete [3mside[0m[2m=[0m"b" [3mrecords[0m[2m=[0m4 [3melapsed_secs[0m[2m=[0m"0.0"
+[2m2026-12-01T10:13:22.502094Z[0m [32m INFO[0m BM25 index build complete [3ma_records[0m[2m=[0m4 [3melapsed_ms[0m[2m=[0m"0.1"
+[2m2026-12-01T10:13:22.502366Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m3 [3mtotal[0m[2m=[0m3 [3mrate[0m[2m=[0m"11180" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T10:13:22.502991Z[0m [32m INFO[0m Parquet output written [3mrelationships[0m[2m=[0m3 [3munmatched[0m[2m=[0m1 [3mfield_scores[0m[2m=[0m6 [3mdir[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/greedy-sqlite-plain-parquet-protected/parquet
+
+Batch matching complete:
+  Total B records: 4
+  Skipped (crossmap): 1
+  Auto-matched: 1
+  Review:       1
+  No match:     1
+  Scoring time: 0.0s
+  Total elapsed:0.0s
+  Throughput:   8362 records/sec
+
+Output files:
+  relationships: /tmp/melder-phase2-ykrt4f3z/greedy-sqlite-plain-parquet-protected/parquet/relationships.parquet (3 rows)
+  unmatched:     /tmp/melder-phase2-ykrt4f3z/greedy-sqlite-plain-parquet-protected/parquet/unmatched.parquet (1 rows)

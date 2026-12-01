@@ -1,0 +1,24 @@
+[2m2026-12-01T10:08:46.476739Z[0m [32m INFO[0m bulk_load complete [3mside[0m[2m=[0m"a" [3mrecords[0m[2m=[0m4 [3melapsed_secs[0m[2m=[0m"0.0"
+[2m2026-12-01T10:08:46.476896Z[0m [32m INFO[0m bulk_load complete [3mside[0m[2m=[0m"b" [3mrecords[0m[2m=[0m4 [3melapsed_secs[0m[2m=[0m"0.0"
+[2m2026-12-01T10:08:46.477019Z[0m [32m INFO[0m scoring log opened [3mpath[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/graph-sqlite-evidence-sqlite-limit/scores.native_phase1_graph.sqlite.70509.1796119726476913000.scoring_log.ndjson [3mzstd[0m[2m=[0mfalse
+[2m2026-12-01T10:08:46.477133Z[0m [32m INFO[0m BM25 index build complete [3ma_records[0m[2m=[0m4 [3melapsed_ms[0m[2m=[0m"0.0"
+[2m2026-12-01T10:08:46.477208Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m1 [3mtotal[0m[2m=[0m1 [3mrate[0m[2m=[0m"13873" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T10:08:46.486070Z[0m [32m INFO[0m SQLite DB written [3mpath[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/graph-sqlite-evidence-sqlite-limit/output.sqlite [3ma_records[0m[2m=[0m4 [3mb_records[0m[2m=[0m1 [3mrelationships[0m[2m=[0m1
+
+Batch matching complete:
+  Total B records: 1
+  Skipped (crossmap): 0
+  Auto-matched: 1
+  Review:       0
+  No match:     0
+  Batch assignment: graph (approximate)
+  Groups: 1 exact · 0 approximate · largest: 2 records
+  Retained edges: 1 · fixed pairs: 0
+  Graph solver time: 0.000008s
+  Result: optimal over all retained eligible pairs.
+  Scoring time: 0.0s
+  Total elapsed:0.0s
+  Throughput:   6704 records/sec
+
+Output files:
+  database:      /tmp/melder-phase2-ykrt4f3z/graph-sqlite-evidence-sqlite-limit/output.sqlite

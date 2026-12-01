@@ -1,0 +1,38 @@
+[2m2026-12-01T13:07:54.379259Z[0m [32m INFO[0m bulk_load progress [3mside[0m[2m=[0m"a" [3mrecords[0m[2m=[0m10000 [3mrate[0m[2m=[0m"167813"
+[2m2026-12-01T13:07:54.386513Z[0m [32m INFO[0m bulk_load complete [3mside[0m[2m=[0m"a" [3mrecords[0m[2m=[0m10000 [3melapsed_secs[0m[2m=[0m"0.1"
+[2m2026-12-01T13:07:54.450133Z[0m [32m INFO[0m bulk_load progress [3mside[0m[2m=[0m"b" [3mrecords[0m[2m=[0m10000 [3mrate[0m[2m=[0m"157273"
+[2m2026-12-01T13:07:54.457168Z[0m [32m INFO[0m bulk_load complete [3mside[0m[2m=[0m"b" [3mrecords[0m[2m=[0m10000 [3melapsed_secs[0m[2m=[0m"0.1"
+[2m2026-12-01T13:07:54.457345Z[0m [32m INFO[0m scoring log opened [3mpath[0m[2m=[0m/private/tmp/melder-scaling-j1h3hqcu/full-10000-all-2-candidate/csv/scores.phase2_regression.sqlite.20522.1796130474457245000.scoring_log.ndjson [3mzstd[0m[2m=[0mfalse
+[2m2026-12-01T13:07:54.486946Z[0m [32m INFO[0m BM25 index build complete [3ma_records[0m[2m=[0m10000 [3melapsed_ms[0m[2m=[0m"14.2"
+[2m2026-12-01T13:07:54.536668Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m1000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"20118" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T13:07:54.561949Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m2000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"26671" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T13:07:54.587834Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m3000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"29740" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T13:07:54.613578Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m4000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"31591" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T13:07:54.639172Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m5000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"32849" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T13:07:54.664506Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m6000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"33794" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T13:07:54.690120Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m7000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"34455" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T13:07:54.715872Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m8000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"34952" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T13:07:54.740442Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m9000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"35505" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T13:07:54.766507Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m10000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"35772" [3meta_s[0m[2m=[0m"0"
+
+Batch matching complete:
+  Total B records: 10000
+  Skipped (crossmap): 0
+  Auto-matched: 1020
+  Review:       6817
+  No match:     2163
+  Batch assignment: graph (approximate)
+  Groups: 944 exact · 0 approximate · largest: 17 records
+  Retained edges: 1314 · fixed pairs: 0
+  Graph solver time: 0.000795s
+  Result: optimal over all retained eligible pairs.
+  Scoring time: 0.3s
+  Total elapsed:0.3s
+  Throughput:   35706 records/sec
+
+Output files:
+  relationships: /private/tmp/melder-scaling-j1h3hqcu/full-10000-all-2-candidate/csv/relationships.csv (7837 rows)
+  unmatched:     /private/tmp/melder-scaling-j1h3hqcu/full-10000-all-2-candidate/csv/unmatched.csv (2163 rows)
+  relationships: /private/tmp/melder-scaling-j1h3hqcu/full-10000-all-2-candidate/parquet/relationships.parquet (7837 rows)
+  unmatched:     /private/tmp/melder-scaling-j1h3hqcu/full-10000-all-2-candidate/parquet/unmatched.parquet (2163 rows)
+  database:      /private/tmp/melder-scaling-j1h3hqcu/full-10000-all-2-candidate/output.sqlite

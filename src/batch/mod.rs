@@ -2,6 +2,7 @@
 
 pub mod assignment;
 pub mod engine;
+pub mod files;
 pub mod io;
 pub mod native;
 pub mod writer;

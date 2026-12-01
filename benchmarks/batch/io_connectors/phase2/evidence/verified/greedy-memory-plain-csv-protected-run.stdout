@@ -1,0 +1,18 @@
+[2m2026-12-01T10:59:56.846290Z[0m [32m INFO[0m WAL opened for writing [3mpath[0m[2m=[0m/tmp/melder-phase2-ob30orwe/greedy-memory-plain-csv-protected/csv/native_phase1_greedy.match_log_20261201T105956Z_000001.ndjson
+[2m2026-12-01T10:59:56.846348Z[0m [32m INFO[0m BM25 index build complete [3ma_records[0m[2m=[0m4 [3melapsed_ms[0m[2m=[0m"0.0"
+[2m2026-12-01T10:59:56.846434Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m3 [3mtotal[0m[2m=[0m3 [3mrate[0m[2m=[0m"37171" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T10:59:56.851155Z[0m [32m INFO[0m batch match log written [3mpath[0m[2m=[0m/tmp/melder-phase2-ob30orwe/greedy-memory-plain-csv-protected/csv/native_phase1_greedy.match_log_20261201T105956Z_000001.ndjson
+
+Batch matching complete:
+  Total B records: 4
+  Skipped (crossmap): 1
+  Auto-matched: 1
+  Review:       1
+  No match:     1
+  Scoring time: 0.0s
+  Total elapsed:0.0s
+  Throughput:   22291 records/sec
+
+Output files:
+  relationships: /tmp/melder-phase2-ob30orwe/greedy-memory-plain-csv-protected/csv/relationships.csv (3 rows)
+  unmatched:     /tmp/melder-phase2-ob30orwe/greedy-memory-plain-csv-protected/csv/unmatched.csv (1 rows)

@@ -97,6 +97,7 @@ CREATE TABLE IF NOT EXISTS a_blocking_keys (
     value       TEXT    NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_a_blocking ON a_blocking_keys(field_index, value);
+CREATE INDEX IF NOT EXISTS idx_a_blocking_record ON a_blocking_keys(record_id);
 
 CREATE TABLE IF NOT EXISTS b_blocking_keys (
     record_id   TEXT    NOT NULL,
@@ -104,6 +105,7 @@ CREATE TABLE IF NOT EXISTS b_blocking_keys (
     value       TEXT    NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_b_blocking ON b_blocking_keys(field_index, value);
+CREATE INDEX IF NOT EXISTS idx_b_blocking_record ON b_blocking_keys(record_id);
 
 CREATE TABLE IF NOT EXISTS a_unmatched (id TEXT PRIMARY KEY);
 CREATE TABLE IF NOT EXISTS b_unmatched (id TEXT PRIMARY KEY);
@@ -969,18 +971,40 @@ impl SqliteStore {
     where
         F: FnOnce(&mut dyn FnMut(Vec<(String, Record)>)) -> Result<usize, crate::error::DataError>,
     {
+        self.try_bulk_load(side, |insert| {
+            let mut failure = None;
+            let count = stream_fn(&mut |rows| {
+                if failure.is_none() {
+                    failure = insert(rows).err();
+                }
+            })?;
+            match failure {
+                Some(error) => Err(error),
+                None => Ok(count),
+            }
+        })
+    }
+
+    /// Load fallible chunks atomically; read or insertion errors roll back.
+    pub fn try_bulk_load<F>(
+        &self,
+        side: Side,
+        stream_fn: F,
+    ) -> Result<usize, crate::error::DataError>
+    where
+        F: FnOnce(
+            &mut dyn FnMut(Vec<(String, Record)>) -> Result<(), crate::error::DataError>,
+        ) -> Result<usize, crate::error::DataError>,
+    {
         let conn = self.writer.lock().unwrap_or_else(|e| e.into_inner());
         let prefix = side_prefix(side);
 
-        // Drop blocking index for faster inserts (recreated after)
-        let _ = conn.execute_batch(&format!("DROP INDEX IF EXISTS idx_{prefix}_blocking"));
-
-        // Begin single transaction for entire load
-        if let Err(e) = conn.execute_batch("BEGIN") {
-            tracing::warn!(error = %e, "bulk_load: failed to begin transaction");
-            return Ok(0);
-        }
-
+        let tx = conn
+            .unchecked_transaction()
+            .map_err(|e| crate::error::DataError::Parse(e.to_string()))?;
+        let conn = &tx;
+        conn.execute_batch(&format!("DROP INDEX IF EXISTS idx_{prefix}_blocking"))
+            .map_err(|e| crate::error::DataError::Parse(e.to_string()))?;
         // Build columnar INSERT SQL: INSERT INTO {prefix}_records (id, "col1", "col2", ...) VALUES (?1, ?2, ...)
         let columns = self.columns(side).to_vec();
         let col_names: Vec<String> = std::iter::once("id".to_string())
@@ -1003,62 +1027,54 @@ impl SqliteStore {
         let load_start = std::time::Instant::now();
 
         // Stream chunks via callback — only one chunk in memory at a time
-        let mut insert_chunk = |chunk: Vec<(String, Record)>| {
-            for (id, record) in &chunk {
-                // Build column values: id, then each field in order
-                let mut param_values: Vec<String> = vec![id.clone()];
-                for col in &columns {
-                    param_values.push(record.get(col).cloned().unwrap_or_default());
+        let mut insert_chunk =
+            |chunk: Vec<(String, Record)>| -> Result<(), crate::error::DataError> {
+                for (id, record) in &chunk {
+                    // Build column values: id, then each field in order
+                    let mut param_values: Vec<String> = vec![id.clone()];
+                    for col in &columns {
+                        param_values.push(record.get(col).cloned().unwrap_or_default());
+                    }
+                    let param_refs: Vec<&dyn rusqlite::types::ToSql> = param_values
+                        .iter()
+                        .map(|v| v as &dyn rusqlite::types::ToSql)
+                        .collect();
+                    conn.execute(&rec_sql, param_refs.as_slice())
+                        .map_err(|e| crate::error::DataError::Parse(e.to_string()))?;
+                    conn.execute(
+                        &format!("DELETE FROM {prefix}_blocking_keys WHERE record_id = ?1"),
+                        params![id],
+                    )
+                    .map_err(|e| crate::error::DataError::Parse(e.to_string()))?;
+                    for (field_index, value) in blocking_values(record, &blocking_fields, side) {
+                        conn.execute(&blk_sql, params![id, field_index as i64, value])
+                            .map_err(|e| crate::error::DataError::Parse(e.to_string()))?;
+                    }
+                    conn.execute(&unm_sql, params![id])
+                        .map_err(|e| crate::error::DataError::Parse(e.to_string()))?;
                 }
-                let param_refs: Vec<&dyn rusqlite::types::ToSql> = param_values
-                    .iter()
-                    .map(|v| v as &dyn rusqlite::types::ToSql)
-                    .collect();
-                conn.execute(&rec_sql, param_refs.as_slice())
-                    .unwrap_or_else(|e| {
-                        tracing::warn!(error = %e, id, "bulk insert record failed");
-                        0
-                    });
 
-                let values = blocking_values(record, &blocking_fields, side);
-                for (field_index, value) in values {
-                    conn.execute(&blk_sql, params![id, field_index as i64, value])
-                        .unwrap_or_else(|e| {
-                            tracing::warn!(error = %e, id, "bulk insert blocking key failed");
-                            0
-                        });
+                total += chunk.len();
+                if total.is_multiple_of(100_000)
+                    || (total < 100_000 && total.is_multiple_of(10_000))
+                {
+                    let elapsed = load_start.elapsed().as_secs_f64();
+                    let rate = total as f64 / elapsed;
+                    tracing::info!(
+                        side = prefix,
+                        records = total,
+                        rate = format!("{:.0}", rate),
+                        "bulk_load progress"
+                    );
                 }
-
-                conn.execute(&unm_sql, params![id]).unwrap_or_else(|e| {
-                    tracing::warn!(error = %e, id, "bulk mark unmatched failed");
-                    0
-                });
-            }
-
-            total += chunk.len();
-            if total.is_multiple_of(100_000) || (total < 100_000 && total.is_multiple_of(10_000)) {
-                let elapsed = load_start.elapsed().as_secs_f64();
-                let rate = total as f64 / elapsed;
-                tracing::info!(
-                    side = prefix,
-                    records = total,
-                    rate = format!("{:.0}", rate),
-                    "bulk_load progress"
-                );
-            }
-        };
+                Ok(())
+            };
 
         stream_fn(&mut insert_chunk)?;
 
-        if let Err(e) = conn.execute_batch("COMMIT") {
-            tracing::warn!(error = %e, "bulk_load commit failed");
-        }
-
-        // Recreate blocking index
-        let _ = conn.execute_batch(&format!(
-            "CREATE INDEX IF NOT EXISTS idx_{prefix}_blocking ON {prefix}_blocking_keys(field_index, value)"
-        ));
-
+        conn.execute_batch(&format!("CREATE INDEX IF NOT EXISTS idx_{prefix}_blocking ON {prefix}_blocking_keys(field_index, value)")).map_err(|e| crate::error::DataError::Parse(e.to_string()))?;
+        tx.commit()
+            .map_err(|e| crate::error::DataError::Parse(e.to_string()))?;
         tracing::info!(
             side = prefix,
             records = total,
@@ -1120,6 +1136,53 @@ mod tests {
             .iter()
             .map(|(k, v)| (k.to_string(), v.to_string()))
             .collect::<HashMap<String, String>>()
+    }
+
+    #[test]
+    fn blocking_record_deletion_uses_index_on_both_sides() {
+        let store = make_store();
+        let conn = store.writer.lock().unwrap_or_else(|e| e.into_inner());
+        for side in ["a", "b"] {
+            let plan: String = conn
+                .query_row(
+                    &format!(
+                        "EXPLAIN QUERY PLAN DELETE FROM {side}_blocking_keys WHERE record_id = ?1"
+                    ),
+                    params!["001"],
+                    |row| row.get(3),
+                )
+                .expect("deletion query plan");
+            assert!(
+                plan.contains(&format!("idx_{side}_blocking_record")),
+                "record deletion must avoid a growing full scan: {plan}"
+            );
+        }
+    }
+
+    #[test]
+    fn fallible_bulk_load_rolls_back_and_can_retry() {
+        let store = make_store();
+        let result = store.try_bulk_load(Side::A, |insert| {
+            insert(vec![("001".into(), make_record(&[("country_a", "old")]))])?;
+            Err(crate::error::DataError::Parse("late read failure".into()))
+        });
+        assert!(result.is_err(), "read failure must propagate");
+        let conn = store.writer.lock().unwrap_or_else(|e| e.into_inner());
+        let count: i64 = conn
+            .query_row("SELECT count(*) FROM a_records", [], |r| r.get(0))
+            .expect("count");
+        assert_eq!(count, 0, "partial load must roll back");
+        drop(conn);
+        assert_eq!(
+            store
+                .try_bulk_load(Side::A, |insert| {
+                    insert(vec![("001".into(), make_record(&[("country_a", "new")]))])?;
+                    Ok(1)
+                })
+                .expect("retry"),
+            1,
+            "transaction must be reusable"
+        );
     }
 
     #[test]

@@ -1,0 +1,18 @@
+        0.94 real         1.73 user         0.66 sys
+            96108544  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                6347  page reclaims
+                   2  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 233  voluntary context switches
+               68200  involuntary context switches
+         18805933792  instructions retired
+          8076607224  cycles elapsed
+            84050424  peak memory footprint

@@ -1,0 +1,22 @@
+[2m2026-12-01T10:11:30.738458Z[0m [32m INFO[0m WAL opened for writing [3mpath[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/greedy-memory-evidence-csv-limit/csv/native_phase1_greedy.match_log_20261201T101130Z_000001.ndjson
+[2m2026-12-01T10:11:30.738588Z[0m [32m INFO[0m scoring log opened [3mpath[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/greedy-memory-evidence-csv-limit/csv/scores.native_phase1_greedy.match_log_20261201T101130Z_000001.scoring_log.ndjson [3mzstd[0m[2m=[0mfalse
+[2m2026-12-01T10:11:30.738641Z[0m [32m INFO[0m BM25 index build complete [3ma_records[0m[2m=[0m4 [3melapsed_ms[0m[2m=[0m"0.0"
+[2m2026-12-01T10:11:30.738725Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m1 [3mtotal[0m[2m=[0m1 [3mrate[0m[2m=[0m"12435" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T10:11:30.742801Z[0m [32m INFO[0m batch match log written [3mpath[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/greedy-memory-evidence-csv-limit/csv/native_phase1_greedy.match_log_20261201T101130Z_000001.ndjson
+[2m2026-12-01T10:11:30.743385Z[0m [32m INFO[0m WAL replayed legacy file [3mevents[0m[2m=[0m6 [3mpath[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/greedy-memory-evidence-csv-limit/csv/native_phase1_greedy.match_log_20261201T101130Z_000001.ndjson
+[2m2026-12-01T10:11:30.743469Z[0m [32m INFO[0m scoring log read [3mpath[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/greedy-memory-evidence-csv-limit/csv/scores.native_phase1_greedy.match_log_20261201T101130Z_000001.scoring_log.ndjson [3mfield_scores[0m[2m=[0m0 [3mcandidates[0m[2m=[0m0
+[2m2026-12-01T10:11:30.743748Z[0m [32m INFO[0m CSV output written [3mrelationships[0m[2m=[0m0 [3munmatched[0m[2m=[0m1 [3mfield_scores[0m[2m=[0m0 [3mdir[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/greedy-memory-evidence-csv-limit/csv
+
+Batch matching complete:
+  Total B records: 1
+  Skipped (crossmap): 0
+  Auto-matched: 0
+  Review:       0
+  No match:     1
+  Scoring time: 0.0s
+  Total elapsed:0.0s
+  Throughput:   10092 records/sec
+
+Output files:
+  relationships: /tmp/melder-phase2-ykrt4f3z/greedy-memory-evidence-csv-limit/csv/relationships.csv (0 rows)
+  unmatched:     /tmp/melder-phase2-ykrt4f3z/greedy-memory-evidence-csv-limit/csv/unmatched.csv (1 rows)

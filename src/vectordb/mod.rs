@@ -433,6 +433,58 @@ pub fn build_or_load_combined_index(
     )
 }
 
+pub(crate) trait IndexRecords: Sync {
+    fn record(&self, id: &str) -> Result<std::borrow::Cow<'_, Record>, MelderError>;
+}
+impl IndexRecords for HashMap<String, Record> {
+    fn record(&self, id: &str) -> Result<std::borrow::Cow<'_, Record>, MelderError> {
+        self.get(id)
+            .map(std::borrow::Cow::Borrowed)
+            .ok_or_else(|| MelderError::Other(anyhow::anyhow!("missing index record: {id}")))
+    }
+}
+struct StoreRecords<'a>(&'a dyn crate::store::RecordStore, Side);
+impl IndexRecords for StoreRecords<'_> {
+    fn record(&self, id: &str) -> Result<std::borrow::Cow<'_, Record>, MelderError> {
+        self.0
+            .get(self.1, id)
+            .map_err(|e| MelderError::Other(anyhow::anyhow!(e)))?
+            .map(std::borrow::Cow::Owned)
+            .ok_or_else(|| MelderError::Other(anyhow::anyhow!("missing index record: {id}")))
+    }
+}
+/// Prepare an embedding index using bounded reads from the authoritative store.
+/// `source_path` must identify the actual ingested data file, never a connector
+/// configuration or executable. Pass `None` for native sources so cache reuse
+/// checks record text hashes even when record counts have not changed.
+#[allow(clippy::too_many_arguments)]
+pub fn build_or_load_store_index(
+    backend: &str,
+    cache_dir: Option<&str>,
+    store: &dyn crate::store::RecordStore,
+    ids: &[String],
+    config: &Config,
+    is_a_side: bool,
+    encoder: &dyn Encoder,
+    source_path: Option<&Path>,
+) -> Result<Option<Box<dyn VectorDB>>, MelderError> {
+    build_or_load_combined_index_resources(
+        backend,
+        cache_dir,
+        &StoreRecords(store, if is_a_side { Side::A } else { Side::B }),
+        ids,
+        &embedding_field_specs(config),
+        blocking_hash(&config.blocking),
+        config.blocking.enabled.then_some(&config.blocking),
+        &config.performance,
+        &config.embeddings.model,
+        is_a_side,
+        encoder,
+        false,
+        source_path,
+    )
+}
+
 /// Build an index from resource settings without requiring a paired job.
 /// Specs use the shared backend's paired field API; the caller supplies the
 /// blocking hash for its native configuration shape. `blocking_config` is only
@@ -441,7 +493,7 @@ pub fn build_or_load_combined_index(
 pub(crate) fn build_or_load_combined_index_resources(
     backend: &str,
     cache_dir: Option<&str>,
-    records: &HashMap<String, Record>,
+    records: &dyn IndexRecords,
     ids: &[String],
     emb_specs: &[(String, String, f64)],
     current_blocking_hash: String,
@@ -531,14 +583,14 @@ pub(crate) fn build_or_load_combined_index_resources(
                     let stored = index.stored_text_hashes();
                     let current_ids_set: HashSet<&str> = ids.iter().map(|s| s.as_str()).collect();
 
-                    let to_encode: Vec<&String> = ids
-                        .iter()
-                        .filter(|id| {
-                            let record = records.get(id.as_str()).unwrap();
-                            let current_hash = compute_text_hash(record, emb_specs, side_enum);
-                            stored.get(id.as_str()) != Some(&current_hash)
-                        })
-                        .collect();
+                    let mut to_encode = Vec::new();
+                    for id in ids {
+                        let record = records.record(id.as_str())?;
+                        let current_hash = compute_text_hash(&record, emb_specs, side_enum);
+                        if stored.get(id.as_str()) != Some(&current_hash) {
+                            to_encode.push(id);
+                        }
+                    }
 
                     let to_delete: Vec<String> = if skip_deletes {
                         // Live mode: extra records in cache are WAL additions
@@ -729,7 +781,7 @@ pub(crate) fn build_or_load_combined_index_resources(
 fn encode_and_upsert(
     index: &dyn VectorDB,
     ids: &[&String],
-    records: &HashMap<String, Record>,
+    records: &dyn IndexRecords,
     emb_specs: &[(String, String, f64)],
     encoder: &dyn Encoder,
     combined_dim: usize,
@@ -757,14 +809,13 @@ fn encode_and_upsert(
             let texts: Vec<String> = chunk
                 .iter()
                 .map(|id| {
-                    records
-                        .get(id.as_str())
-                        .expect("id must exist in records")
+                    Ok(records
+                        .record(id.as_str())?
                         .get(field_name)
                         .map(|v| v.trim().to_string())
-                        .unwrap_or_default()
+                        .unwrap_or_default())
                 })
-                .collect();
+                .collect::<Result<_, MelderError>>()?;
 
             let text_refs: Vec<&str> = texts.iter().map(|s| s.as_str()).collect();
             let vecs = encoder.encode(&text_refs).map_err(MelderError::Encoder)?;
@@ -779,9 +830,9 @@ fn encode_and_upsert(
         }
 
         for (i, id) in chunk.iter().enumerate() {
-            let record = records.get(id.as_str()).unwrap();
+            let record = records.record(id.as_str())?;
             index
-                .upsert(id, &combined_vecs[i], record, side_enum)
+                .upsert(id, &combined_vecs[i], &record, side_enum)
                 .map_err(|e| MelderError::Other(anyhow::anyhow!("{}", e)))?;
         }
 
@@ -881,6 +932,71 @@ fn ensure_parent(path: &Path) {
 #[cfg(test)]
 mod combined_tests {
     use super::*;
+
+    #[test]
+    fn native_store_cache_diffs_same_count_contents() -> Result<(), Box<dyn std::error::Error>> {
+        use crate::store::{RecordStore, memory::MemoryStore};
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        #[derive(Debug)]
+        struct CountingEncoder(AtomicUsize);
+        impl Encoder for CountingEncoder {
+            fn encode(&self, texts: &[&str]) -> Result<Vec<Vec<f32>>, crate::error::EncoderError> {
+                self.0.fetch_add(texts.len(), Ordering::SeqCst);
+                Ok(texts.iter().map(|_| vec![1.0, 0.0]).collect())
+            }
+            fn dim(&self) -> usize {
+                2
+            }
+            fn pool_size(&self) -> usize {
+                1
+            }
+            fn encode_batch_size(&self) -> usize {
+                32
+            }
+        }
+        let config: Config = serde_yaml::from_str(
+            r#"
+job: { name: cache }
+datasets:
+  a: { id_field: id }
+  b: { id_field: id }
+vector_backend: flat
+blocking: { enabled: false }
+embeddings: { model: test }
+match_fields: [{ field_a: name, field_b: name, method: embedding, weight: 1.0 }]
+thresholds: { auto_match: 0.9, review_floor: 0.5 }
+"#,
+        )?;
+        let dir = tempfile::tempdir()?;
+        let cache = dir.path().to_str().ok_or("cache path")?;
+        let encoder = CountingEncoder(AtomicUsize::new(0));
+        let store = MemoryStore::new(&config.blocking);
+        let ids = vec!["1".to_string()];
+        for (text, expected) in [("old", 1), ("old", 1), ("changed", 2)] {
+            store.insert(Side::A, "1", &Record::from([("name".into(), text.into())]))?;
+            let index = build_or_load_store_index(
+                "flat",
+                Some(cache),
+                &store,
+                &ids,
+                &config,
+                true,
+                &encoder,
+                None,
+            )?;
+            assert_eq!(
+                index.as_ref().map(|i| i.len()),
+                Some(1),
+                "index retains count"
+            );
+            assert_eq!(
+                encoder.0.load(Ordering::SeqCst),
+                expected,
+                "cold/warm/changed encoding count"
+            );
+        }
+        Ok(())
+    }
 
     #[test]
     fn spec_hash_deterministic() {

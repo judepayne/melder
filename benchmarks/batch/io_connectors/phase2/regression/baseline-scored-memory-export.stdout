@@ -1,0 +1,6 @@
+[2m2026-12-01T10:49:07.279201Z[0m [32m INFO[0m scoring log read [3mpath[0m[2m=[0m/tmp/melder-phase2-regression-ynz8imzu/baseline-file-False-memory/scored/csv/scores.phase2_regression.graph.match_log_20261201T104904Z_000001.scoring_log.ndjson [3mfield_scores[0m[2m=[0m0 [3mcandidates[0m[2m=[0m34124
+[2m2026-12-01T10:49:07.308337Z[0m [32m INFO[0m CSV output written [3mrelationships[0m[2m=[0m8656 [3munmatched[0m[2m=[0m1344 [3mfield_scores[0m[2m=[0m0 [3mdir[0m[2m=[0m/tmp/melder-phase2-regression-ynz8imzu/baseline-file-False-memory/scored-export/csv
+Export complete (build pipeline):
+  relationships.csv: 5298 matches + 3358 review
+  unmatched.csv:     1344 records
+  elapsed:           0.1s

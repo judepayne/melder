@@ -1,0 +1,9 @@
+{
+  "relationships": true,
+  "unmatched": true,
+  "candidate_edges": true,
+  "candidates": true,
+  "field_scores": true,
+  "legacy_parquet": true,
+  "legacy_candidates_count": 34124
+}

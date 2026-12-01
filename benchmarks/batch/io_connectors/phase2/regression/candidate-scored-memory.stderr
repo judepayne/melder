@@ -1,0 +1,23 @@
+Initializing encoder pool (model=all-MiniLM-L6-v2, pool_size=4, device=cpu)...
+Encoder ready (dim=384), took 0.3s
+Loaded 10000 B records in 0.0s
+Batch graph log: /tmp/melder-phase2-regression-ynz8imzu/candidate-file-False-memory/scored/csv/phase2_regression.graph.match_log_20261201T104910Z_000001.ndjson
+Batch job failed: foreign key mismatch - "field_scores" referencing "candidate_edges"
+        0.95 real         1.63 user         0.14 sys
+           588513280  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               35993  page reclaims
+                1097  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  54  voluntary context switches
+                3843  involuntary context switches
+         13539541960  instructions retired
+          5526455755  cycles elapsed
+           570524608  peak memory footprint

@@ -1,0 +1,21 @@
+[2m2026-12-01T11:03:19.391344Z[0m [32m INFO[0m bulk_load complete [3mside[0m[2m=[0m"a" [3mrecords[0m[2m=[0m4 [3melapsed_secs[0m[2m=[0m"0.0"
+[2m2026-12-01T11:03:19.391507Z[0m [32m INFO[0m bulk_load complete [3mside[0m[2m=[0m"b" [3mrecords[0m[2m=[0m4 [3melapsed_secs[0m[2m=[0m"0.0"
+[2m2026-12-01T11:03:19.391648Z[0m [32m INFO[0m BM25 index build complete [3ma_records[0m[2m=[0m4 [3melapsed_ms[0m[2m=[0m"0.1"
+[2m2026-12-01T11:03:19.392024Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m4 [3mtotal[0m[2m=[0m4 [3mrate[0m[2m=[0m"10749" [3meta_s[0m[2m=[0m"0"
+
+Batch matching complete:
+  Total B records: 4
+  Skipped (crossmap): 0
+  Auto-matched: 2
+  Review:       1
+  No match:     1
+  Scoring time: 0.0s
+  Total elapsed:0.0s
+  Throughput:   9229 records/sec
+
+Output files:
+  relationships: /tmp/melder-phase2-ob30orwe/greedy-sqlite-plain-combined-full/csv/relationships.csv (3 rows)
+  unmatched:     /tmp/melder-phase2-ob30orwe/greedy-sqlite-plain-combined-full/csv/unmatched.csv (1 rows)
+  relationships: /tmp/melder-phase2-ob30orwe/greedy-sqlite-plain-combined-full/parquet/relationships.parquet (3 rows)
+  unmatched:     /tmp/melder-phase2-ob30orwe/greedy-sqlite-plain-combined-full/parquet/unmatched.parquet (1 rows)
+  database:      /tmp/melder-phase2-ob30orwe/greedy-sqlite-plain-combined-full/output.sqlite

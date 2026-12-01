@@ -1,0 +1,4 @@
+SQLite batch mode: /private/tmp/melder-scaling-yd95s_0n/full-100000-all-1-baseline/scratch.sqlite (readers: 8, cache: 128MB/reader)
+SCALING input 1.175275959
+SCALING matching 11.435137875
+SCALING output 5.173495375

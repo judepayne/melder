@@ -1,0 +1,22 @@
+[2m2026-12-01T11:03:19.725122Z[0m [32m INFO[0m bulk_load complete [3mside[0m[2m=[0m"a" [3mrecords[0m[2m=[0m4 [3melapsed_secs[0m[2m=[0m"0.0"
+[2m2026-12-01T11:03:19.725312Z[0m [32m INFO[0m bulk_load complete [3mside[0m[2m=[0m"b" [3mrecords[0m[2m=[0m4 [3melapsed_secs[0m[2m=[0m"0.0"
+[2m2026-12-01T11:03:19.725452Z[0m [32m INFO[0m scoring log opened [3mpath[0m[2m=[0m/tmp/melder-phase2-ob30orwe/greedy-sqlite-evidence-combined-limit/csv/scores.native_phase1_greedy.sqlite.50599.1796122999725360000.scoring_log.ndjson [3mzstd[0m[2m=[0mfalse
+[2m2026-12-01T11:03:19.725584Z[0m [32m INFO[0m BM25 index build complete [3ma_records[0m[2m=[0m4 [3melapsed_ms[0m[2m=[0m"0.0"
+[2m2026-12-01T11:03:19.725652Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m1 [3mtotal[0m[2m=[0m1 [3mrate[0m[2m=[0m"15248" [3meta_s[0m[2m=[0m"0"
+
+Batch matching complete:
+  Total B records: 1
+  Skipped (crossmap): 0
+  Auto-matched: 1
+  Review:       0
+  No match:     0
+  Scoring time: 0.0s
+  Total elapsed:0.0s
+  Throughput:   5867 records/sec
+
+Output files:
+  relationships: /tmp/melder-phase2-ob30orwe/greedy-sqlite-evidence-combined-limit/csv/relationships.csv (1 rows)
+  unmatched:     /tmp/melder-phase2-ob30orwe/greedy-sqlite-evidence-combined-limit/csv/unmatched.csv (0 rows)
+  relationships: /tmp/melder-phase2-ob30orwe/greedy-sqlite-evidence-combined-limit/parquet/relationships.parquet (1 rows)
+  unmatched:     /tmp/melder-phase2-ob30orwe/greedy-sqlite-evidence-combined-limit/parquet/unmatched.parquet (0 rows)
+  database:      /tmp/melder-phase2-ob30orwe/greedy-sqlite-evidence-combined-limit/output.sqlite

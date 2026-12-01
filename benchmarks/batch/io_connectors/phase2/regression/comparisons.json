@@ -1,0 +1,32 @@
+[
+  {
+    "baseline": "baseline-file-False-sqlite-cold.rows.json",
+    "candidate": "candidate-file-False-sqlite-cold.rows.json",
+    "equal": true
+  },
+  {
+    "baseline": "baseline-file-False-sqlite-warm.rows.json",
+    "candidate": "candidate-file-False-sqlite-warm.rows.json",
+    "equal": true
+  },
+  {
+    "baseline": "baseline-file-True-memory-cold.rows.json",
+    "candidate": "candidate-file-True-memory-cold.rows.json",
+    "equal": false
+  },
+  {
+    "baseline": "baseline-file-False-memory-warm.rows.json",
+    "candidate": "candidate-file-False-memory-warm.rows.json",
+    "equal": true
+  },
+  {
+    "baseline": "baseline-file-True-memory-warm.rows.json",
+    "candidate": "candidate-file-True-memory-warm.rows.json",
+    "equal": false
+  },
+  {
+    "baseline": "baseline-file-False-memory-cold.rows.json",
+    "candidate": "candidate-file-False-memory-cold.rows.json",
+    "equal": true
+  }
+]

@@ -1,0 +1,11 @@
+[2m2026-12-01T10:46:38.234535Z[0m [32m INFO[0m building combined embedding index [3mside[0m[2m=[0m"A" [3mrecords[0m[2m=[0m1000 [3mdim[0m[2m=[0m768 [3mfields[0m[2m=[0m2
+[2m2026-12-01T10:46:39.932372Z[0m [32m INFO[0m embedding encoding progress [3mside[0m[2m=[0m"A" [3mencoded[0m[2m=[0m1000 [3mtotal[0m[2m=[0m1000 [3mpct[0m[2m=[0m"100"
+[2m2026-12-01T10:46:39.932462Z[0m [32m INFO[0m combined embedding index built [3mside[0m[2m=[0m"A" [3mvecs[0m[2m=[0m1000 [3melapsed_s[0m[2m=[0m"1.7" [3mrecords_per_sec[0m[2m=[0m"589"
+[2m2026-12-01T10:46:39.950671Z[0m [32m INFO[0m saved combined index cache [3mside[0m[2m=[0m"A" [3mpath[0m[2m=[0m/tmp/melder-phase2-regression-ynz8imzu/candidate-file-True-memory/cache-a/a.combined_embedding_77903dd7.index
+[2m2026-12-01T10:46:39.952897Z[0m [32m INFO[0m building combined embedding index [3mside[0m[2m=[0m"B" [3mrecords[0m[2m=[0m1000 [3mdim[0m[2m=[0m768 [3mfields[0m[2m=[0m2
+[2m2026-12-01T10:46:41.785121Z[0m [32m INFO[0m embedding encoding progress [3mside[0m[2m=[0m"B" [3mencoded[0m[2m=[0m1000 [3mtotal[0m[2m=[0m1000 [3mpct[0m[2m=[0m"100"
+[2m2026-12-01T10:46:41.785213Z[0m [32m INFO[0m combined embedding index built [3mside[0m[2m=[0m"B" [3mvecs[0m[2m=[0m1000 [3melapsed_s[0m[2m=[0m"1.8" [3mrecords_per_sec[0m[2m=[0m"546"
+[2m2026-12-01T10:46:41.794600Z[0m [32m INFO[0m saved combined index cache [3mside[0m[2m=[0m"B" [3mpath[0m[2m=[0m/tmp/melder-phase2-regression-ynz8imzu/candidate-file-True-memory/cache-b/b.combined_embedding_77903dd7.index
+[2m2026-12-01T10:46:41.794777Z[0m [32m INFO[0m WAL opened for writing [3mpath[0m[2m=[0m/tmp/melder-phase2-regression-ynz8imzu/candidate-file-True-memory/cold/csv/phase2_regression.graph.match_log_20261201T104641Z_000001.ndjson
+[2m2026-12-01T10:46:41.794887Z[0m [32m INFO[0m scoring log opened [3mpath[0m[2m=[0m/tmp/melder-phase2-regression-ynz8imzu/candidate-file-True-memory/cold/csv/scores.phase2_regression.graph.match_log_20261201T104641Z_000001.scoring_log.ndjson [3mzstd[0m[2m=[0mfalse
+[2m2026-12-01T10:46:41.840004Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m1000 [3mtotal[0m[2m=[0m1000 [3mrate[0m[2m=[0m"27411" [3meta_s[0m[2m=[0m"0"

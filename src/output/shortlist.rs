@@ -3,6 +3,105 @@
 use std::io::{BufRead, BufReader};
 use std::path::Path;
 
+/// Deliver run-associated shortlist evidence once through native fan-out.
+/// Decode one event at a time and deliver bounded batches, edges before their fields.
+pub fn deliver(
+    log: &Path,
+    dispatch: &mut crate::batch::io::Dispatcher<'_, '_>,
+) -> Result<(), crate::batch::io::IoError> {
+    use crate::batch::io::{BatchRows, CandidateEdgeRow, Dataset, FieldScoreRow, IoError, IoStage};
+    let error = |e: String| IoError::new("shortlist", IoStage::Read, e);
+    let file = std::fs::File::open(log).map_err(|e| error(e.to_string()))?;
+    let input: Box<dyn std::io::Read> = if log.extension().is_some_and(|e| e == "zst") {
+        Box::new(zstd::stream::read::Decoder::new(file).map_err(|e| error(e.to_string()))?)
+    } else {
+        Box::new(file)
+    };
+    let want_edges = dispatch.wants(Dataset::CandidateEdges);
+    let want_scores = dispatch.wants(Dataset::FieldScores);
+    let mut edges = Vec::new();
+    let mut scores = Vec::new();
+    let mut flush = |edges: &mut Vec<CandidateEdgeRow>,
+                     scores: &mut Vec<FieldScoreRow>|
+     -> Result<(), IoError> {
+        if !edges.is_empty() {
+            dispatch.write(BatchRows::CandidateEdges(edges))?;
+            edges.clear();
+        }
+        if !scores.is_empty() {
+            dispatch.write(BatchRows::FieldScores(scores))?;
+            scores.clear();
+        }
+        Ok(())
+    };
+    for line in BufReader::new(input).lines() {
+        let entry: serde_json::Value =
+            serde_json::from_str(&line.map_err(|e| error(e.to_string()))?)
+                .map_err(|e| error(e.to_string()))?;
+        if entry["type"] != "scored" {
+            continue;
+        }
+        let string = |value: &serde_json::Value, key: &str| {
+            value[key]
+                .as_str()
+                .map(str::to_owned)
+                .ok_or_else(|| error(format!("missing {key}")))
+        };
+        let number = |value: &serde_json::Value, key: &str| {
+            value[key]
+                .as_f64()
+                .ok_or_else(|| error(format!("missing {key}")))
+        };
+        let query = string(&entry, "query_id")?;
+        let side_a = entry["query_side"]
+            .as_str()
+            .is_some_and(|s| s.eq_ignore_ascii_case("a"));
+        for (ordinal, candidate) in entry["candidates"]
+            .as_array()
+            .ok_or_else(|| error("missing candidates".into()))?
+            .iter()
+            .enumerate()
+        {
+            let matched = string(candidate, "matched_id")?;
+            let (a, b) = if side_a {
+                (&query, &matched)
+            } else {
+                (&matched, &query)
+            };
+            if want_edges {
+                let row = CandidateEdgeRow {
+                    a_id: a.clone(),
+                    b_id: b.clone(),
+                    rank: i64::try_from(ordinal + 1).map_err(|e| error(e.to_string()))?,
+                    score: number(candidate, "score")?,
+                };
+                edges.push(row);
+                if edges.len() == 512 {
+                    flush(&mut edges, &mut scores)?;
+                }
+            }
+            if want_scores && let Some(fields) = candidate["field_scores"].as_array() {
+                for field in fields {
+                    let row = FieldScoreRow {
+                        a_id: a.clone(),
+                        b_id: b.clone(),
+                        field_a: string(field, "field_a")?,
+                        field_b: string(field, "field_b")?,
+                        method: string(field, "method")?,
+                        score: number(field, "score")?,
+                        weight: number(field, "weight")?,
+                    };
+                    scores.push(row);
+                    if scores.len() == 512 {
+                        flush(&mut edges, &mut scores)?;
+                    }
+                }
+            }
+        }
+    }
+    flush(&mut edges, &mut scores)
+}
+
 /// Stream every listed pair and its field evidence into configured output sinks.
 /// Rank is the array ordinal, including for legacy logs with saturated ranks.
 pub fn export(
@@ -35,8 +134,8 @@ pub fn export(
         // A losing candidate need not occur in relationships. Its field evidence
         // references the shortlisted edge, not an accepted relationship.
         tx.execute_batch("DROP TABLE field_scores;
-            CREATE TABLE IF NOT EXISTS candidate_edges (a_id TEXT NOT NULL,b_id TEXT NOT NULL,rank INTEGER NOT NULL,score REAL NOT NULL,PRIMARY KEY(a_id,b_id));
-            DELETE FROM candidate_edges;
+            DROP TABLE IF EXISTS candidate_edges;
+            CREATE TABLE candidate_edges (a_id TEXT NOT NULL,b_id TEXT NOT NULL,rank INTEGER NOT NULL,score REAL NOT NULL,PRIMARY KEY(a_id,b_id));
             CREATE INDEX IF NOT EXISTS idx_candidate_edges_query ON candidate_edges(b_id,rank);
             CREATE TABLE field_scores (a_id TEXT NOT NULL,b_id TEXT NOT NULL,field_a TEXT NOT NULL,field_b TEXT NOT NULL,method TEXT NOT NULL,score REAL NOT NULL,weight REAL NOT NULL,FOREIGN KEY(a_id,b_id) REFERENCES candidate_edges(a_id,b_id));
             CREATE INDEX idx_fscores_relationship ON field_scores(a_id,b_id);
@@ -134,6 +233,36 @@ pub fn export(
         tx.commit()?;
     }
     if let Some(dir) = csv_dir {
+        // Keep the historical rank-2+ mapped companion alongside full evidence.
+        let relationships = dir.join("relationships.csv");
+        if relationships.exists() {
+            let mut reader = csv::Reader::from_path(&relationships)?;
+            let header = reader.headers()?.clone();
+            if header.get(3) == Some("relationship_type") {
+                let mut writer = csv::Writer::from_path(dir.join("candidates.csv.tmp"))?;
+                writer.write_record([
+                    header.get(0).ok_or("missing source ID column")?,
+                    "rank",
+                    header.get(1).ok_or("missing target ID column")?,
+                    "score",
+                ])?;
+                let mut edges = csv::Reader::from_path(dir.join("candidate_edges.csv.tmp"))?;
+                for row in edges.records() {
+                    let row = row?;
+                    let rank: u64 = row[2].parse()?;
+                    if rank >= 2 {
+                        writer.write_record([
+                            &row[1],
+                            &rank.min(255).to_string(),
+                            &row[0],
+                            &format!("{:.4}", row[3].parse::<f64>()?),
+                        ])?;
+                    }
+                }
+                writer.flush()?;
+                std::fs::rename(dir.join("candidates.csv.tmp"), dir.join("candidates.csv"))?;
+            }
+        }
         for name in ["candidate_edges.csv", "field_scores.csv"] {
             std::fs::rename(dir.join(format!("{name}.tmp")), dir.join(name))?;
         }
@@ -246,6 +375,88 @@ impl ParquetSinks {
                 .collect();
             writer.write(&arrow::record_batch::RecordBatch::try_new(schema, arrays)?)?;
             rows.clear();
+        }
+        Ok(())
+    }
+}
+
+#[cfg(feature = "parquet-format")]
+pub(crate) struct EvidenceParquetSink {
+    dir: std::path::PathBuf,
+    inner: Option<ParquetSinks>,
+}
+#[cfg(feature = "parquet-format")]
+impl EvidenceParquetSink {
+    pub(crate) fn new(dir: &Path) -> Self {
+        Self {
+            dir: dir.to_owned(),
+            inner: None,
+        }
+    }
+}
+#[cfg(feature = "parquet-format")]
+impl crate::batch::io::BatchSink for EvidenceParquetSink {
+    fn name(&self) -> &str {
+        "evidence-parquet"
+    }
+    fn subscriptions(&self) -> Vec<crate::batch::io::Dataset> {
+        vec![
+            crate::batch::io::Dataset::CandidateEdges,
+            crate::batch::io::Dataset::FieldScores,
+        ]
+    }
+    fn begin(&mut self, _: &[crate::batch::io::Dataset]) -> Result<(), String> {
+        self.inner = Some(ParquetSinks::new(&self.dir).map_err(|e| e.to_string())?);
+        Ok(())
+    }
+    fn write_batch(&mut self, rows: crate::batch::io::BatchRows<'_>) -> Result<(), String> {
+        let inner = self.inner.as_mut().ok_or("sink not begun")?;
+        match rows {
+            crate::batch::io::BatchRows::CandidateEdges(rows) => {
+                for r in rows {
+                    inner.edges.push(vec![
+                        r.a_id.clone().into(),
+                        r.b_id.clone().into(),
+                        r.rank.into(),
+                        r.score.into(),
+                    ]);
+                }
+            }
+            crate::batch::io::BatchRows::FieldScores(rows) => {
+                for r in rows {
+                    inner.fields.push(vec![
+                        r.a_id.clone().into(),
+                        r.b_id.clone().into(),
+                        r.field_a.clone().into(),
+                        r.field_b.clone().into(),
+                        r.method.clone().into(),
+                        r.score.into(),
+                        r.weight.into(),
+                    ]);
+                }
+            }
+            _ => {}
+        }
+        inner.flush(false).map_err(|e| e.to_string())
+    }
+    fn finish(&mut self) -> Result<(), String> {
+        let mut inner = self.inner.take().ok_or("sink not begun")?;
+        inner.flush(true).map_err(|e| e.to_string())?;
+        inner.edge_writer.close().map_err(|e| e.to_string())?;
+        inner.field_writer.close().map_err(|e| e.to_string())?;
+        for name in ["candidate_edges", "field_scores"] {
+            std::fs::rename(
+                self.dir.join(format!("{name}.parquet.tmp")),
+                self.dir.join(format!("{name}.parquet")),
+            )
+            .map_err(|e| e.to_string())?;
+        }
+        Ok(())
+    }
+    fn abort(&mut self) -> Result<(), String> {
+        self.inner = None;
+        for name in ["candidate_edges", "field_scores"] {
+            let _ = std::fs::remove_file(self.dir.join(format!("{name}.parquet.tmp")));
         }
         Ok(())
     }

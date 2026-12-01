@@ -1,0 +1,25 @@
+[2m2026-12-01T10:10:54.599130Z[0m [32m INFO[0m WAL opened for writing [3mpath[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/greedy-memory-plain-combined-limit/csv/native_phase1_greedy.match_log_20261201T101054Z_000001.ndjson
+[2m2026-12-01T10:10:54.599226Z[0m [32m INFO[0m BM25 index build complete [3ma_records[0m[2m=[0m4 [3melapsed_ms[0m[2m=[0m"0.0"
+[2m2026-12-01T10:10:54.599410Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m1 [3mtotal[0m[2m=[0m1 [3mrate[0m[2m=[0m"5659" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T10:10:54.604710Z[0m [32m INFO[0m batch match log written [3mpath[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/greedy-memory-plain-combined-limit/csv/native_phase1_greedy.match_log_20261201T101054Z_000001.ndjson
+[2m2026-12-01T10:10:54.604874Z[0m [32m INFO[0m WAL replayed [3mevents[0m[2m=[0m6 [3mpath[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/greedy-memory-plain-combined-limit/csv/native_phase1_greedy.match_log_20261201T101054Z_000001.ndjson
+[2m2026-12-01T10:10:54.605519Z[0m [32m INFO[0m CSV output written [3mrelationships[0m[2m=[0m1 [3munmatched[0m[2m=[0m0 [3mfield_scores[0m[2m=[0m0 [3mdir[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/greedy-memory-plain-combined-limit/csv
+[2m2026-12-01T10:10:54.606280Z[0m [32m INFO[0m Parquet output written [3mrelationships[0m[2m=[0m1 [3munmatched[0m[2m=[0m0 [3mfield_scores[0m[2m=[0m0 [3mdir[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/greedy-memory-plain-combined-limit/parquet
+[2m2026-12-01T10:10:54.617504Z[0m [32m INFO[0m SQLite DB written [3mpath[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/greedy-memory-plain-combined-limit/output.sqlite [3ma_records[0m[2m=[0m4 [3mb_records[0m[2m=[0m1 [3mrelationships[0m[2m=[0m1
+
+Batch matching complete:
+  Total B records: 1
+  Skipped (crossmap): 0
+  Auto-matched: 0
+  Review:       1
+  No match:     0
+  Scoring time: 0.0s
+  Total elapsed:0.0s
+  Throughput:   3803 records/sec
+
+Output files:
+  relationships: /tmp/melder-phase2-ykrt4f3z/greedy-memory-plain-combined-limit/csv/relationships.csv (1 rows)
+  unmatched:     /tmp/melder-phase2-ykrt4f3z/greedy-memory-plain-combined-limit/csv/unmatched.csv (0 rows)
+  relationships: /tmp/melder-phase2-ykrt4f3z/greedy-memory-plain-combined-limit/parquet/relationships.parquet (1 rows)
+  unmatched:     /tmp/melder-phase2-ykrt4f3z/greedy-memory-plain-combined-limit/parquet/unmatched.parquet (0 rows)
+  database:      /tmp/melder-phase2-ykrt4f3z/greedy-memory-plain-combined-limit/output.sqlite

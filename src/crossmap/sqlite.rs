@@ -315,6 +315,25 @@ impl CrossMapOps for SqliteCrossMap {
         self.len() == 0
     }
 
+    fn pairs_page(
+        &self,
+        after_a: Option<&str>,
+        limit: usize,
+    ) -> Result<Vec<(String, String)>, CrossMapError> {
+        let conn = self.reader_pool.acquire();
+        let sql = if after_a.is_some() {
+            "SELECT a_id, b_id FROM crossmap WHERE a_id > ?1 ORDER BY a_id LIMIT ?2"
+        } else {
+            "SELECT a_id, b_id FROM crossmap WHERE ?1 IS NULL ORDER BY a_id LIMIT ?2"
+        };
+        let mut stmt = conn.prepare(sql)?;
+        let rows = stmt.query_map(
+            rusqlite::params![after_a, i64::try_from(limit).unwrap_or(i64::MAX)],
+            |row| Ok((row.get(0)?, row.get(1)?)),
+        )?;
+        Ok(rows.collect::<Result<Vec<_>, _>>()?)
+    }
+
     fn pairs(&self) -> Vec<(String, String)> {
         let conn = self.reader_pool.acquire();
         let mut stmt = match conn.prepare("SELECT a_id, b_id FROM crossmap") {
@@ -429,6 +448,11 @@ mod tests {
     use crate::config::BlockingConfig;
     use crate::crossmap::CrossMapOps;
     use tempfile::tempdir;
+
+    #[test]
+    fn bounded_pair_pages() {
+        super::super::traits::tests::check_paging(&make_crossmap());
+    }
 
     fn make_crossmap() -> SqliteCrossMap {
         let dir = tempdir().unwrap();

@@ -1,0 +1,5 @@
+Initializing encoder pool (model=all-MiniLM-L6-v2, pool_size=1, device=cpu)...
+Encoder ready (dim=384), took 8.9s
+Loaded 4 B records in 0.0s
+Batch graph log: ./native_phase1_greedy.match_log_20261201T104009Z_000001.ndjson
+Batch job failed: foreign key mismatch - "field_scores" referencing "candidate_edges"

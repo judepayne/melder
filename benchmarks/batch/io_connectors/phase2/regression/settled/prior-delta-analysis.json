@@ -1,0 +1,18 @@
+{
+  "candidate_edges.csv": {
+    "baseline_only": 9375,
+    "candidate_only": 9375,
+    "shared_rows_changed": 4423,
+    "shared_score_changed": 0,
+    "changed_methods": {
+      "aggregate": 4423
+    }
+  },
+  "field_scores.csv": {
+    "baseline_only": 28125,
+    "candidate_only": 28125,
+    "shared_rows_changed": 0,
+    "shared_score_changed": 0,
+    "changed_methods": {}
+  }
+}

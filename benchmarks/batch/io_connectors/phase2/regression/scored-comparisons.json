@@ -1,0 +1,48 @@
+[
+  {
+    "backend": "memory",
+    "baseline_row_counts": {
+      "candidate_edges.csv": 42858,
+      "candidates.csv": 34124,
+      "field_scores.csv": 128574,
+      "relationships.csv": 8656,
+      "unmatched.csv": 1344
+    },
+    "candidate_row_counts": {
+      "relationships.csv": 8650,
+      "unmatched.csv": 1350
+    },
+    "common_table_equal": {
+      "relationships.csv": false,
+      "unmatched.csv": false
+    },
+    "baseline_only_tables": [
+      "candidate_edges.csv",
+      "candidates.csv",
+      "field_scores.csv"
+    ],
+    "candidate_only_tables": []
+  },
+  {
+    "backend": "sqlite",
+    "baseline_row_counts": {
+      "candidate_edges.csv": 42858,
+      "field_scores.csv": 128574,
+      "relationships.csv": 8660,
+      "unmatched.csv": 1340
+    },
+    "candidate_row_counts": {
+      "relationships.csv": 8660,
+      "unmatched.csv": 1340
+    },
+    "common_table_equal": {
+      "relationships.csv": true,
+      "unmatched.csv": true
+    },
+    "baseline_only_tables": [
+      "candidate_edges.csv",
+      "field_scores.csv"
+    ],
+    "candidate_only_tables": []
+  }
+]

@@ -1,0 +1,19 @@
+SQLite batch mode: /tmp/melder-phase2-regression-ynz8imzu/candidate-file-False-sqlite/scratch.sqlite (readers: 8, cache: 128MB/reader)
+        3.02 real         3.99 user         0.60 sys
+            87326720  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                5789  page reclaims
+                  76  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  13  voluntary context switches
+               75192  involuntary context switches
+         61884396788  instructions retired
+         15449992804  cycles elapsed
+            72565240  peak memory footprint

@@ -1,0 +1,18 @@
+[2m2026-12-01T11:22:09.156197Z[0m [32m INFO[0m WAL opened for writing [3mpath[0m[2m=[0m./native_phase1_greedy.match_log_20261201T112209Z_000001.ndjson
+[2m2026-12-01T11:22:09.156454Z[0m [32m INFO[0m scoring log opened [3mpath[0m[2m=[0m./scores.native_phase1_greedy.match_log_20261201T112209Z_000001.scoring_log.ndjson [3mzstd[0m[2m=[0mfalse
+[2m2026-12-01T11:22:09.156545Z[0m [32m INFO[0m BM25 index build complete [3ma_records[0m[2m=[0m4 [3melapsed_ms[0m[2m=[0m"0.1"
+[2m2026-12-01T11:22:09.156698Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m1 [3mtotal[0m[2m=[0m1 [3mrate[0m[2m=[0m"6910" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T11:22:09.163870Z[0m [32m INFO[0m batch match log written [3mpath[0m[2m=[0m./native_phase1_greedy.match_log_20261201T112209Z_000001.ndjson
+
+Batch matching complete:
+  Total B records: 1
+  Skipped (crossmap): 0
+  Auto-matched: 0
+  Review:       1
+  No match:     0
+  Scoring time: 0.0s
+  Total elapsed:0.0s
+  Throughput:   4366 records/sec
+
+Output files:
+  database:      /tmp/melder-phase2-4huhokcz/greedy-memory-evidence-sqlite-limit/output.sqlite

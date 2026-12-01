@@ -127,7 +127,10 @@ pub fn write_candidates_csv(
 
 /// Write field_scores.csv with the same columns as the SQLite field_scores table.
 /// Numeric values use round-trip precision; rows are streamed without collecting them.
-pub fn write_field_scores_csv(path: &Path, rows: &[FieldScoreRow]) -> Result<(), csv::Error> {
+pub fn write_field_scores_csv<R: std::borrow::Borrow<FieldScoreRow>>(
+    path: &Path,
+    rows: impl IntoIterator<Item = R>,
+) -> Result<(), csv::Error> {
     let tmp = path.with_extension("csv.tmp");
     {
         let mut wtr = csv::Writer::from_path(&tmp)?;
@@ -135,6 +138,7 @@ pub fn write_field_scores_csv(path: &Path, rows: &[FieldScoreRow]) -> Result<(),
             "a_id", "b_id", "field_a", "field_b", "method", "score", "weight",
         ])?;
         for row in rows {
+            let row = row.borrow();
             wtr.write_record([
                 row.a_id.as_str(),
                 row.b_id.as_str(),

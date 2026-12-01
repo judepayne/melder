@@ -164,6 +164,46 @@ pub fn load_state(config: Config, opts: &LoadOptions) -> Result<MatchState, Meld
         start.elapsed().as_secs_f64()
     );
 
+    if opts.batch_mode {
+        let store = Arc::new(MemoryStore::new(&config.blocking));
+        let ids_a = ingest_batch_file(store.as_ref(), &config, Side::A)?;
+        let combined_index_a = vectordb::build_or_load_store_index(
+            &config.vector_backend,
+            Some(&config.embeddings.a_cache_dir),
+            store.as_ref(),
+            &ids_a,
+            &config,
+            true,
+            encoder_pool.as_ref(),
+            Some(Path::new(&config.datasets.a.path)),
+        )?;
+        let (ids_b, combined_index_b) = if opts.load_b {
+            let ids = ingest_batch_file(store.as_ref(), &config, Side::B)?;
+            let index = vectordb::build_or_load_store_index(
+                &config.vector_backend,
+                config.embeddings.b_cache_dir.as_deref(),
+                store.as_ref(),
+                &ids,
+                &config,
+                false,
+                encoder_pool.as_ref(),
+                Some(Path::new(&config.datasets.b.path)),
+            )?;
+            (Some(ids), index)
+        } else {
+            (None, None)
+        };
+        return Ok(MatchState {
+            config,
+            store,
+            ids_a,
+            combined_index_a,
+            ids_b,
+            combined_index_b,
+            encoder_pool,
+        });
+    }
+
     // 2. Load dataset A
     let a_start = Instant::now();
     let (records_a, ids_a) = data::load_dataset(
@@ -254,4 +294,95 @@ pub fn load_state(config: Config, opts: &LoadOptions) -> Result<MatchState, Meld
         combined_index_b,
         encoder_pool,
     })
+}
+
+/// Stream a file into the existing store, retaining only its sorted ID index.
+pub(crate) fn ingest_batch_file(
+    store: &dyn crate::store::RecordStore,
+    config: &Config,
+    side: Side,
+) -> Result<Vec<String>, MelderError> {
+    let (dataset, fields) = if side == Side::A {
+        (&config.datasets.a, &config.required_fields_a)
+    } else {
+        (&config.datasets.b, &config.required_fields_b)
+    };
+    data::try_stream_dataset(
+        Path::new(&dataset.path),
+        &dataset.id_field,
+        fields,
+        dataset.format.as_deref(),
+        10_000,
+        &mut |rows| {
+            for (id, record) in rows {
+                if store
+                    .insert(side, &id, &record)
+                    .map_err(|e| crate::error::DataError::Parse(e.to_string()))?
+                    .is_some()
+                {
+                    return Err(crate::error::DataError::DuplicateId {
+                        id,
+                        path: dataset.path.clone(),
+                    });
+                }
+                store
+                    .blocking_insert(side, &id, &record)
+                    .map_err(|e| crate::error::DataError::Parse(e.to_string()))?;
+            }
+            Ok(())
+        },
+    )
+    .map_err(MelderError::Data)?;
+    let mut ids = store
+        .ids(side)
+        .map_err(|e| MelderError::Other(anyhow::anyhow!(e)))?;
+    ids.sort();
+    Ok(ids)
+}
+
+#[cfg(test)]
+mod batch_ingestion_tests {
+    use super::*;
+
+    #[test]
+    fn streamed_batch_ids_and_records_match_loader() -> Result<(), Box<dyn std::error::Error>> {
+        let dir = tempfile::tempdir()?;
+        let path = dir.path().join("a.csv");
+        std::fs::write(&path, "id,name\nz,Zed\na,Acme\n")?;
+        let mut config: Config = serde_yaml::from_str(
+            r#"
+job: { name: streamed }
+thresholds: { auto_match: 0.9, review_floor: 0.5 }
+datasets:
+  a: { path: unused, id_field: id }
+  b: { path: unused, id_field: id }
+blocking: { enabled: false }
+match_fields:
+  - { field_a: name, field_b: name, method: fuzzy, weight: 1.0 }
+"#,
+        )?;
+        config.datasets.a.path = path.to_string_lossy().into_owned();
+        let store = MemoryStore::new(&config.blocking);
+        let ids = ingest_batch_file(&store, &config, Side::A)?;
+        assert_eq!(ids, vec!["a", "z"], "batch query ordering stays sorted");
+        assert_eq!(
+            store
+                .get(Side::A, "a")?
+                .and_then(|r| r.get("name").cloned()),
+            Some("Acme".into()),
+            "records are retained in the authoritative store"
+        );
+        std::fs::write(&path, "id,name\na,First\na,Second\n")?;
+        let fresh = MemoryStore::new(&config.blocking);
+        assert!(
+            matches!(
+                ingest_batch_file(&fresh, &config, Side::A),
+                Err(MelderError::Data(
+                    crate::error::DataError::DuplicateId { .. }
+                ))
+            ),
+            "memory file ingestion must reject duplicate IDs"
+        );
+        Ok(())
+    }
 }

@@ -1,0 +1,29 @@
+[2m2026-12-01T10:48:09.386780Z[0m [32m INFO[0m loaded combined index from cache, source unchanged [3mside[0m[2m=[0m"A" [3mvecs[0m[2m=[0m1000 [3melapsed_ms[0m[2m=[0m"17.9"
+[2m2026-12-01T10:48:09.407245Z[0m [32m INFO[0m loaded combined index from cache, source unchanged [3mside[0m[2m=[0m"B" [3mvecs[0m[2m=[0m1000 [3melapsed_ms[0m[2m=[0m"16.8"
+[2m2026-12-01T10:48:09.408777Z[0m [32m INFO[0m WAL opened for writing [3mpath[0m[2m=[0m/tmp/melder-phase2-regression-ynz8imzu/baseline-file-True-memory/embedding-csv-parquet/csv/phase2_regression.graph.match_log_20261201T104809Z_000001.ndjson
+[2m2026-12-01T10:48:09.409028Z[0m [32m INFO[0m scoring log opened [3mpath[0m[2m=[0m/tmp/melder-phase2-regression-ynz8imzu/baseline-file-True-memory/embedding-csv-parquet/csv/scores.phase2_regression.graph.match_log_20261201T104809Z_000001.scoring_log.ndjson [3mzstd[0m[2m=[0mfalse
+[2m2026-12-01T10:48:09.470202Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m1000 [3mtotal[0m[2m=[0m1000 [3mrate[0m[2m=[0m"20512" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T10:48:09.502768Z[0m [32m INFO[0m scoring log read [3mpath[0m[2m=[0m/tmp/melder-phase2-regression-ynz8imzu/baseline-file-True-memory/embedding-csv-parquet/csv/scores.phase2_regression.graph.match_log_20261201T104809Z_000001.scoring_log.ndjson [3mfield_scores[0m[2m=[0m0 [3mcandidates[0m[2m=[0m4000
+[2m2026-12-01T10:48:09.505597Z[0m [32m INFO[0m CSV output written [3mrelationships[0m[2m=[0m362 [3munmatched[0m[2m=[0m638 [3mfield_scores[0m[2m=[0m0 [3mdir[0m[2m=[0m/tmp/melder-phase2-regression-ynz8imzu/baseline-file-True-memory/embedding-csv-parquet/csv
+[2m2026-12-01T10:48:09.515110Z[0m [32m INFO[0m Parquet output written [3mrelationships[0m[2m=[0m362 [3munmatched[0m[2m=[0m638 [3mfield_scores[0m[2m=[0m0 [3mdir[0m[2m=[0m/tmp/melder-phase2-regression-ynz8imzu/baseline-file-True-memory/embedding-csv-parquet/parquet
+
+Batch matching complete:
+  Total B records: 1000
+  Skipped (crossmap): 0
+  Auto-matched: 58
+  Review:       304
+  No match:     638
+  Batch assignment: graph (approximate)
+  Groups: 58 exact · 0 approximate · largest: 2 records
+  Retained edges: 58 · fixed pairs: 0
+  Graph solver time: 0.000139s
+  Result: optimal over all retained eligible pairs.
+  Scoring time: 0.0s
+  Total elapsed:0.1s
+  Throughput:   20157 records/sec
+
+Output files:
+  relationships: /tmp/melder-phase2-regression-ynz8imzu/baseline-file-True-memory/embedding-csv-parquet/csv/relationships.csv (362 rows)
+  unmatched:     /tmp/melder-phase2-regression-ynz8imzu/baseline-file-True-memory/embedding-csv-parquet/csv/unmatched.csv (638 rows)
+  relationships: /tmp/melder-phase2-regression-ynz8imzu/baseline-file-True-memory/embedding-csv-parquet/parquet/relationships.parquet (362 rows)
+  unmatched:     /tmp/melder-phase2-regression-ynz8imzu/baseline-file-True-memory/embedding-csv-parquet/parquet/unmatched.parquet (638 rows)

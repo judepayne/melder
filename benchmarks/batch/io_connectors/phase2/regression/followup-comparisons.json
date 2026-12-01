@@ -1,0 +1,35 @@
+[
+  {
+    "kind": "export",
+    "exact_rows_equal": true,
+    "baseline_row_counts": {
+      "candidate_edges.csv": 0,
+      "field_scores.csv": 0,
+      "relationships.csv": 0,
+      "unmatched.csv": 10000
+    },
+    "candidate_row_counts": {
+      "candidate_edges.csv": 0,
+      "field_scores.csv": 0,
+      "relationships.csv": 0,
+      "unmatched.csv": 10000
+    }
+  },
+  {
+    "kind": "embedding-csv-parquet",
+    "exact_rows_equal": false,
+    "baseline_row_counts": {
+      "candidate_edges.csv": 5000,
+      "candidates.csv": 4000,
+      "field_scores.csv": 25000,
+      "relationships.csv": 362,
+      "unmatched.csv": 638
+    },
+    "candidate_row_counts": {
+      "candidate_edges.csv": 5000,
+      "field_scores.csv": 25000,
+      "relationships.csv": 362,
+      "unmatched.csv": 638
+    }
+  }
+]

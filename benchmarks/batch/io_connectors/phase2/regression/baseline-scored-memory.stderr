@@ -1,0 +1,24 @@
+Initializing encoder pool (model=all-MiniLM-L6-v2, pool_size=4, device=cpu)...
+Encoder ready (dim=384), took 0.3s
+Loaded dataset A: 10000 records in 0.0s
+State loaded in 0.3s (A: 10000 records)
+Loaded 10000 B records in 0.0s
+Batch graph log: /tmp/melder-phase2-regression-ynz8imzu/baseline-file-False-memory/scored/csv/phase2_regression.graph.match_log_20261201T104904Z_000001.ndjson
+        1.63 real         2.03 user         0.25 sys
+           615563264  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               40220  page reclaims
+                1099  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 279  voluntary context switches
+                2836  involuntary context switches
+         22074882721  instructions retired
+          7812382755  cycles elapsed
+           567444416  peak memory footprint

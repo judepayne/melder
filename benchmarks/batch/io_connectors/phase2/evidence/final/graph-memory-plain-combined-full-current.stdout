@@ -1,0 +1,5 @@
+Export complete (build pipeline):
+  relationships.csv: 2 matches + 1 review
+  unmatched.csv:     1 records
+  database:          /tmp/melder-phase2-w53ajqu_/graph-memory-plain-combined-full/current/output.sqlite
+  elapsed:           0.0s

@@ -1,0 +1,677 @@
+{
+  "work": "/tmp/melder-settled-7n5h39ux",
+  "binary": "/private/tmp/melder-phase2-target-verified/release/meld",
+  "sha256": "0ddc1d376eea10da9bebe71648d2117ce066723449a54bbf55e7d463c8dde53f",
+  "runs": [
+    {
+      "key": "baseline-memory",
+      "argv": [
+        "/tmp/melder-phase2-target-baseline/release/meld",
+        "run",
+        "-c",
+        "/tmp/melder-settled-7n5h39ux/baseline-memory.yaml"
+      ],
+      "exit": 0,
+      "seconds": 12.107386332994793,
+      "rss_bytes": 635600896
+    },
+    {
+      "key": "baseline-export",
+      "argv": [
+        "/tmp/melder-phase2-target-baseline/release/meld",
+        "export",
+        "-c",
+        "/tmp/melder-settled-7n5h39ux/baseline-export.yaml",
+        "-o",
+        "/tmp/melder-settled-7n5h39ux/baseline-export/csv"
+      ],
+      "exit": 0,
+      "seconds": 0.7861255409952719,
+      "rss_bytes": 115212288
+    },
+    {
+      "key": "candidate-export",
+      "argv": [
+        "/private/tmp/melder-phase2-target-verified/release/meld",
+        "export",
+        "-c",
+        "/tmp/melder-settled-7n5h39ux/candidate-export.yaml",
+        "-o",
+        "/tmp/melder-settled-7n5h39ux/candidate-export/csv"
+      ],
+      "exit": 0,
+      "seconds": 0.8388455829990562,
+      "rss_bytes": 110362624
+    },
+    {
+      "key": "baseline-sqlite",
+      "argv": [
+        "/tmp/melder-phase2-target-baseline/release/meld",
+        "run",
+        "-c",
+        "/tmp/melder-settled-7n5h39ux/baseline-sqlite.yaml"
+      ],
+      "exit": 0,
+      "seconds": 0.9985767909965944,
+      "rss_bytes": 106414080
+    },
+    {
+      "key": "baseline-repeat-memory",
+      "argv": [
+        "/tmp/melder-phase2-target-baseline/release/meld",
+        "run",
+        "-c",
+        "/tmp/melder-settled-7n5h39ux/baseline-repeat-memory.yaml"
+      ],
+      "exit": 0,
+      "seconds": 1.372402916997089,
+      "rss_bytes": 617332736
+    },
+    {
+      "key": "baseline-repeat-sqlite",
+      "argv": [
+        "/tmp/melder-phase2-target-baseline/release/meld",
+        "run",
+        "-c",
+        "/tmp/melder-settled-7n5h39ux/baseline-repeat-sqlite.yaml"
+      ],
+      "exit": 0,
+      "seconds": 0.9935851659975015,
+      "rss_bytes": 106119168
+    },
+    {
+      "key": "candidate-memory",
+      "argv": [
+        "/private/tmp/melder-phase2-target-verified/release/meld",
+        "run",
+        "-c",
+        "/tmp/melder-settled-7n5h39ux/candidate-memory.yaml"
+      ],
+      "exit": 0,
+      "seconds": 1.3176975840033265,
+      "rss_bytes": 586432512
+    },
+    {
+      "key": "candidate-sqlite",
+      "argv": [
+        "/private/tmp/melder-phase2-target-verified/release/meld",
+        "run",
+        "-c",
+        "/tmp/melder-settled-7n5h39ux/candidate-sqlite.yaml"
+      ],
+      "exit": 0,
+      "seconds": 3.1127661249920493,
+      "rss_bytes": 91439104
+    },
+    {
+      "key": "baseline-sqlite-no-db",
+      "argv": [
+        "/tmp/melder-phase2-target-baseline/release/meld",
+        "run",
+        "-c",
+        "/tmp/melder-settled-7n5h39ux/baseline-sqlite-no-db.yaml"
+      ],
+      "exit": 0,
+      "seconds": 0.6766310410021106,
+      "rss_bytes": 105136128
+    },
+    {
+      "key": "candidate-sqlite-no-db",
+      "argv": [
+        "/private/tmp/melder-phase2-target-verified/release/meld",
+        "run",
+        "-c",
+        "/tmp/melder-settled-7n5h39ux/candidate-sqlite-no-db.yaml"
+      ],
+      "exit": 0,
+      "seconds": 2.8287316670030123,
+      "rss_bytes": 88981504
+    },
+    {
+      "key": "baseline-embedding-cold",
+      "argv": [
+        "/tmp/melder-phase2-target-baseline/release/meld",
+        "run",
+        "-c",
+        "/tmp/melder-settled-7n5h39ux/baseline-embedding-cold.yaml"
+      ],
+      "exit": 0,
+      "seconds": 3.9323886249912903,
+      "rss_bytes": 759840768
+    },
+    {
+      "key": "baseline-embedding-warm",
+      "argv": [
+        "/tmp/melder-phase2-target-baseline/release/meld",
+        "run",
+        "-c",
+        "/tmp/melder-settled-7n5h39ux/baseline-embedding-warm.yaml"
+      ],
+      "exit": 0,
+      "seconds": 0.40428720899217296,
+      "rss_bytes": 541392896
+    },
+    {
+      "key": "candidate-embedding-cold",
+      "argv": [
+        "/private/tmp/melder-phase2-target-verified/release/meld",
+        "run",
+        "-c",
+        "/tmp/melder-settled-7n5h39ux/candidate-embedding-cold.yaml"
+      ],
+      "exit": 0,
+      "seconds": 3.9363609579886543,
+      "rss_bytes": 754237440
+    },
+    {
+      "key": "candidate-embedding-warm",
+      "argv": [
+        "/private/tmp/melder-phase2-target-verified/release/meld",
+        "run",
+        "-c",
+        "/tmp/melder-settled-7n5h39ux/candidate-embedding-warm.yaml"
+      ],
+      "exit": 0,
+      "seconds": 0.38687262499297503,
+      "rss_bytes": 535183360
+    }
+  ],
+  "comparisons": [
+    {
+      "left": "baseline-memory",
+      "right": "baseline-repeat-memory",
+      "counts": {
+        "baseline-memory": {
+          "candidate_edges.csv": 42858,
+          "candidates.csv": 34124,
+          "field_scores.csv": 128574,
+          "relationships.csv": 8655,
+          "unmatched.csv": 1345
+        },
+        "baseline-repeat-memory": {
+          "candidate_edges.csv": 42858,
+          "candidates.csv": 34124,
+          "field_scores.csv": 128574,
+          "relationships.csv": 8649,
+          "unmatched.csv": 1351
+        }
+      },
+      "equal": {
+        "candidate_edges.csv": false,
+        "field_scores.csv": false,
+        "unmatched.csv": false,
+        "relationships.csv": false,
+        "candidates.csv": false
+      }
+    },
+    {
+      "left": "baseline-memory",
+      "right": "candidate-memory",
+      "counts": {
+        "baseline-memory": {
+          "candidate_edges.csv": 42858,
+          "candidates.csv": 34124,
+          "field_scores.csv": 128574,
+          "relationships.csv": 8655,
+          "unmatched.csv": 1345
+        },
+        "candidate-memory": {
+          "candidate_edges.csv": 42858,
+          "candidates.csv": 34124,
+          "field_scores.csv": 128574,
+          "relationships.csv": 8658,
+          "unmatched.csv": 1342
+        }
+      },
+      "equal": {
+        "candidate_edges.csv": false,
+        "field_scores.csv": false,
+        "unmatched.csv": false,
+        "relationships.csv": false,
+        "candidates.csv": false
+      }
+    },
+    {
+      "left": "baseline-sqlite",
+      "right": "candidate-sqlite",
+      "counts": {
+        "baseline-sqlite": {
+          "candidate_edges.csv": 42858,
+          "field_scores.csv": 128574,
+          "relationships.csv": 8660,
+          "unmatched.csv": 1340
+        },
+        "candidate-sqlite": {
+          "candidate_edges.csv": 42858,
+          "candidates.csv": 34124,
+          "field_scores.csv": 128574,
+          "relationships.csv": 8660,
+          "unmatched.csv": 1340
+        }
+      },
+      "equal": {
+        "candidate_edges.csv": true,
+        "field_scores.csv": false,
+        "relationships.csv": true,
+        "unmatched.csv": true,
+        "candidates.csv": false
+      }
+    },
+    {
+      "left": "baseline-export",
+      "right": "candidate-export",
+      "counts": {
+        "baseline-export": {
+          "candidate_edges.csv": 42858,
+          "candidates.csv": 34124,
+          "field_scores.csv": 128574,
+          "relationships.csv": 8655,
+          "unmatched.csv": 1345
+        },
+        "candidate-export": {
+          "candidate_edges.csv": 42858,
+          "candidates.csv": 34124,
+          "field_scores.csv": 128574,
+          "relationships.csv": 8655,
+          "unmatched.csv": 1345
+        }
+      },
+      "equal": {
+        "candidate_edges.csv": true,
+        "field_scores.csv": false,
+        "unmatched.csv": true,
+        "relationships.csv": true,
+        "candidates.csv": true
+      }
+    },
+    {
+      "left": "baseline-embedding-cold",
+      "right": "candidate-embedding-cold",
+      "counts": {
+        "baseline-embedding-cold": {
+          "candidate_edges.csv": 5000,
+          "candidates.csv": 4000,
+          "field_scores.csv": 25000,
+          "relationships.csv": 362,
+          "unmatched.csv": 638
+        },
+        "candidate-embedding-cold": {
+          "candidate_edges.csv": 5000,
+          "candidates.csv": 4000,
+          "field_scores.csv": 25000,
+          "relationships.csv": 362,
+          "unmatched.csv": 638
+        }
+      },
+      "equal": {
+        "candidate_edges.csv": true,
+        "field_scores.csv": false,
+        "unmatched.csv": true,
+        "relationships.csv": true,
+        "candidates.csv": true
+      }
+    },
+    {
+      "left": "candidate-embedding-cold",
+      "right": "candidate-embedding-warm",
+      "counts": {
+        "candidate-embedding-cold": {
+          "candidate_edges.csv": 5000,
+          "candidates.csv": 4000,
+          "field_scores.csv": 25000,
+          "relationships.csv": 362,
+          "unmatched.csv": 638
+        },
+        "candidate-embedding-warm": {
+          "candidate_edges.csv": 5000,
+          "candidates.csv": 4000,
+          "field_scores.csv": 25000,
+          "relationships.csv": 362,
+          "unmatched.csv": 638
+        }
+      },
+      "equal": {
+        "candidate_edges.csv": true,
+        "field_scores.csv": true,
+        "unmatched.csv": true,
+        "relationships.csv": true,
+        "candidates.csv": true
+      }
+    }
+  ],
+  "sink_checks": {
+    "baseline-memory": {
+      "field_scores": {
+        "parquet_rows": 128574,
+        "csv_rows": 128574,
+        "endpoint_equal": true
+      },
+      "relationships": {
+        "parquet_rows": 8655,
+        "csv_rows": 8655,
+        "endpoint_equal": true
+      },
+      "candidates": {
+        "parquet_rows": 34124,
+        "csv_rows": 34124,
+        "endpoint_equal": true
+      },
+      "candidate_edges": {
+        "parquet_rows": 42858,
+        "csv_rows": 42858,
+        "endpoint_equal": true
+      },
+      "unmatched": {
+        "parquet_rows": 1345,
+        "csv_rows": 1345,
+        "endpoint_equal": true
+      }
+    },
+    "baseline-export": {
+      "field_scores": {
+        "parquet_rows": 128574,
+        "csv_rows": 128574,
+        "endpoint_equal": true
+      },
+      "relationships": {
+        "parquet_rows": 8655,
+        "csv_rows": 8655,
+        "endpoint_equal": true
+      },
+      "candidates": {
+        "parquet_rows": 34124,
+        "csv_rows": 34124,
+        "endpoint_equal": true
+      },
+      "candidate_edges": {
+        "parquet_rows": 42858,
+        "csv_rows": 42858,
+        "endpoint_equal": true
+      },
+      "unmatched": {
+        "parquet_rows": 1345,
+        "csv_rows": 1345,
+        "endpoint_equal": true
+      }
+    },
+    "candidate-export": {
+      "field_scores": {
+        "parquet_rows": 128574,
+        "csv_rows": 128574,
+        "endpoint_equal": true
+      },
+      "relationships": {
+        "parquet_rows": 8655,
+        "csv_rows": 8655,
+        "endpoint_equal": true
+      },
+      "candidate_edges": {
+        "parquet_rows": 42858,
+        "csv_rows": 42858,
+        "endpoint_equal": true
+      },
+      "unmatched": {
+        "parquet_rows": 1345,
+        "csv_rows": 1345,
+        "endpoint_equal": true
+      }
+    },
+    "baseline-sqlite": {
+      "field_scores": {
+        "parquet_rows": 128574,
+        "csv_rows": 128574,
+        "endpoint_equal": true
+      },
+      "relationships": {
+        "parquet_rows": 8660,
+        "csv_rows": 8660,
+        "endpoint_equal": true
+      },
+      "candidate_edges": {
+        "parquet_rows": 42858,
+        "csv_rows": 42858,
+        "endpoint_equal": true
+      },
+      "unmatched": {
+        "parquet_rows": 1340,
+        "csv_rows": 1340,
+        "endpoint_equal": true
+      }
+    },
+    "baseline-repeat-memory": {
+      "field_scores": {
+        "parquet_rows": 128574,
+        "csv_rows": 128574,
+        "endpoint_equal": true
+      },
+      "relationships": {
+        "parquet_rows": 8649,
+        "csv_rows": 8649,
+        "endpoint_equal": true
+      },
+      "candidates": {
+        "parquet_rows": 34124,
+        "csv_rows": 34124,
+        "endpoint_equal": true
+      },
+      "candidate_edges": {
+        "parquet_rows": 42858,
+        "csv_rows": 42858,
+        "endpoint_equal": true
+      },
+      "unmatched": {
+        "parquet_rows": 1351,
+        "csv_rows": 1351,
+        "endpoint_equal": true
+      }
+    },
+    "baseline-repeat-sqlite": {
+      "field_scores": {
+        "parquet_rows": 128574,
+        "csv_rows": 128574,
+        "endpoint_equal": true
+      },
+      "relationships": {
+        "parquet_rows": 8660,
+        "csv_rows": 8660,
+        "endpoint_equal": true
+      },
+      "candidate_edges": {
+        "parquet_rows": 42858,
+        "csv_rows": 42858,
+        "endpoint_equal": true
+      },
+      "unmatched": {
+        "parquet_rows": 1340,
+        "csv_rows": 1340,
+        "endpoint_equal": true
+      }
+    },
+    "candidate-memory": {
+      "field_scores": {
+        "parquet_rows": 128574,
+        "csv_rows": 128574,
+        "endpoint_equal": true
+      },
+      "relationships": {
+        "parquet_rows": 8658,
+        "csv_rows": 8658,
+        "endpoint_equal": true
+      },
+      "candidate_edges": {
+        "parquet_rows": 42858,
+        "csv_rows": 42858,
+        "endpoint_equal": true
+      },
+      "unmatched": {
+        "parquet_rows": 1342,
+        "csv_rows": 1342,
+        "endpoint_equal": true
+      }
+    },
+    "candidate-sqlite": {
+      "field_scores": {
+        "parquet_rows": 128574,
+        "csv_rows": 128574,
+        "endpoint_equal": true
+      },
+      "relationships": {
+        "parquet_rows": 8660,
+        "csv_rows": 8660,
+        "endpoint_equal": true
+      },
+      "candidate_edges": {
+        "parquet_rows": 42858,
+        "csv_rows": 42858,
+        "endpoint_equal": true
+      },
+      "unmatched": {
+        "parquet_rows": 1340,
+        "csv_rows": 1340,
+        "endpoint_equal": true
+      }
+    },
+    "baseline-sqlite-no-db": {
+      "field_scores": {
+        "parquet_rows": 128574,
+        "csv_rows": 128574,
+        "endpoint_equal": true
+      },
+      "relationships": {
+        "parquet_rows": 8660,
+        "csv_rows": 8660,
+        "endpoint_equal": true
+      },
+      "candidate_edges": {
+        "parquet_rows": 42858,
+        "csv_rows": 42858,
+        "endpoint_equal": true
+      },
+      "unmatched": {
+        "parquet_rows": 1340,
+        "csv_rows": 1340,
+        "endpoint_equal": true
+      }
+    },
+    "candidate-sqlite-no-db": {
+      "field_scores": {
+        "parquet_rows": 128574,
+        "csv_rows": 128574,
+        "endpoint_equal": true
+      },
+      "relationships": {
+        "parquet_rows": 8660,
+        "csv_rows": 8660,
+        "endpoint_equal": true
+      },
+      "candidate_edges": {
+        "parquet_rows": 42858,
+        "csv_rows": 42858,
+        "endpoint_equal": true
+      },
+      "unmatched": {
+        "parquet_rows": 1340,
+        "csv_rows": 1340,
+        "endpoint_equal": true
+      }
+    },
+    "baseline-embedding-cold": {
+      "field_scores": {
+        "parquet_rows": 25000,
+        "csv_rows": 25000,
+        "endpoint_equal": true
+      },
+      "relationships": {
+        "parquet_rows": 362,
+        "csv_rows": 362,
+        "endpoint_equal": true
+      },
+      "candidates": {
+        "parquet_rows": 4000,
+        "csv_rows": 4000,
+        "endpoint_equal": true
+      },
+      "candidate_edges": {
+        "parquet_rows": 5000,
+        "csv_rows": 5000,
+        "endpoint_equal": true
+      },
+      "unmatched": {
+        "parquet_rows": 638,
+        "csv_rows": 638,
+        "endpoint_equal": true
+      }
+    },
+    "baseline-embedding-warm": {
+      "field_scores": {
+        "parquet_rows": 25000,
+        "csv_rows": 25000,
+        "endpoint_equal": true
+      },
+      "relationships": {
+        "parquet_rows": 362,
+        "csv_rows": 362,
+        "endpoint_equal": true
+      },
+      "candidates": {
+        "parquet_rows": 4000,
+        "csv_rows": 4000,
+        "endpoint_equal": true
+      },
+      "candidate_edges": {
+        "parquet_rows": 5000,
+        "csv_rows": 5000,
+        "endpoint_equal": true
+      },
+      "unmatched": {
+        "parquet_rows": 638,
+        "csv_rows": 638,
+        "endpoint_equal": true
+      }
+    },
+    "candidate-embedding-cold": {
+      "field_scores": {
+        "parquet_rows": 25000,
+        "csv_rows": 25000,
+        "endpoint_equal": true
+      },
+      "relationships": {
+        "parquet_rows": 362,
+        "csv_rows": 362,
+        "endpoint_equal": true
+      },
+      "candidate_edges": {
+        "parquet_rows": 5000,
+        "csv_rows": 5000,
+        "endpoint_equal": true
+      },
+      "unmatched": {
+        "parquet_rows": 638,
+        "csv_rows": 638,
+        "endpoint_equal": true
+      }
+    },
+    "candidate-embedding-warm": {
+      "field_scores": {
+        "parquet_rows": 25000,
+        "csv_rows": 25000,
+        "endpoint_equal": true
+      },
+      "relationships": {
+        "parquet_rows": 362,
+        "csv_rows": 362,
+        "endpoint_equal": true
+      },
+      "candidate_edges": {
+        "parquet_rows": 5000,
+        "csv_rows": 5000,
+        "endpoint_equal": true
+      },
+      "unmatched": {
+        "parquet_rows": 638,
+        "csv_rows": 638,
+        "endpoint_equal": true
+      }
+    }
+  }
+}

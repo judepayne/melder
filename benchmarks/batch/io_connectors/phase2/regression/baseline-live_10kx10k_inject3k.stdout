@@ -1,0 +1,84 @@
+=== Phase 0: Using existing data ===
+Ground truth: 9100 known pairs
+
+=== Phase 1: Starting server (initial match pass) ===
+  [meld] Initializing encoder pool (model=all-MiniLM-L6-v2, pool_size=4, device=cpu)...
+  [meld] [2m2026-12-01T10:41:09.874762Z[0m [32m INFO[0m encoder ready [3mdim[0m[2m=[0m384 [3melapsed_s[0m[2m=[0m"8.9"
+  [meld] [2m2026-12-01T10:41:09.887274Z[0m [32m INFO[0m loaded dataset [3mside[0m[2m=[0m"A" [3mrecords[0m[2m=[0m10000 [3melapsed_s[0m[2m=[0m"0.0"
+  [meld] [2m2026-12-01T10:41:09.902842Z[0m [32m INFO[0m loaded dataset [3mside[0m[2m=[0m"B" [3mrecords[0m[2m=[0m10000 [3melapsed_s[0m[2m=[0m"0.0"
+  [meld] [2m2026-12-01T10:41:09.903025Z[0m [32m INFO[0m building combined embedding index [3mside[0m[2m=[0m"A" [3mrecords[0m[2m=[0m10000 [3mdim[0m[2m=[0m768 [3mfields[0m[2m=[0m2
+  [meld] [2m2026-12-01T10:41:11.802780Z[0m [32m INFO[0m embedding encoding progress [3mside[0m[2m=[0m"A" [3mencoded[0m[2m=[0m1024 [3mtotal[0m[2m=[0m10000 [3mpct[0m[2m=[0m"10"
+  [meld] [2m2026-12-01T10:41:13.895056Z[0m [32m INFO[0m embedding encoding progress [3mside[0m[2m=[0m"A" [3mencoded[0m[2m=[0m2048 [3mtotal[0m[2m=[0m10000 [3mpct[0m[2m=[0m"20"
+  [meld] [2m2026-12-01T10:41:15.883066Z[0m [32m INFO[0m embedding encoding progress [3mside[0m[2m=[0m"A" [3mencoded[0m[2m=[0m3072 [3mtotal[0m[2m=[0m10000 [3mpct[0m[2m=[0m"31"
+  [meld] [2m2026-12-01T10:41:17.825464Z[0m [32m INFO[0m embedding encoding progress [3mside[0m[2m=[0m"A" [3mencoded[0m[2m=[0m4096 [3mtotal[0m[2m=[0m10000 [3mpct[0m[2m=[0m"41"
+  [meld] [2m2026-12-01T10:41:19.788577Z[0m [32m INFO[0m embedding encoding progress [3mside[0m[2m=[0m"A" [3mencoded[0m[2m=[0m5120 [3mtotal[0m[2m=[0m10000 [3mpct[0m[2m=[0m"51"
+  [meld] [2m2026-12-01T10:41:21.791527Z[0m [32m INFO[0m embedding encoding progress [3mside[0m[2m=[0m"A" [3mencoded[0m[2m=[0m6144 [3mtotal[0m[2m=[0m10000 [3mpct[0m[2m=[0m"61"
+  [meld] [2m2026-12-01T10:41:23.677313Z[0m [32m INFO[0m embedding encoding progress [3mside[0m[2m=[0m"A" [3mencoded[0m[2m=[0m7168 [3mtotal[0m[2m=[0m10000 [3mpct[0m[2m=[0m"72"
+  [meld] [2m2026-12-01T10:41:25.639449Z[0m [32m INFO[0m embedding encoding progress [3mside[0m[2m=[0m"A" [3mencoded[0m[2m=[0m8192 [3mtotal[0m[2m=[0m10000 [3mpct[0m[2m=[0m"82"
+  [meld] [2m2026-12-01T10:41:27.886402Z[0m [32m INFO[0m embedding encoding progress [3mside[0m[2m=[0m"A" [3mencoded[0m[2m=[0m9216 [3mtotal[0m[2m=[0m10000 [3mpct[0m[2m=[0m"92"
+  [meld] [2m2026-12-01T10:41:30.427746Z[0m [32m INFO[0m embedding encoding progress [3mside[0m[2m=[0m"A" [3mencoded[0m[2m=[0m10000 [3mtotal[0m[2m=[0m10000 [3mpct[0m[2m=[0m"100"
+  [meld] [2m2026-12-01T10:41:30.427854Z[0m [32m INFO[0m combined embedding index built [3mside[0m[2m=[0m"A" [3mvecs[0m[2m=[0m10000 [3melapsed_s[0m[2m=[0m"20.5" [3mrecords_per_sec[0m[2m=[0m"487"
+  [meld] [2m2026-12-01T10:41:30.717959Z[0m [32m INFO[0m saved combined index cache [3mside[0m[2m=[0m"A" [3mpath[0m[2m=[0mbenchmarks/accuracy/live_10kx10k_inject3k/cache/a.combined_embedding_77903dd7.index
+  [meld] [2m2026-12-01T10:41:30.718018Z[0m [32m INFO[0m building combined embedding index [3mside[0m[2m=[0m"B" [3mrecords[0m[2m=[0m10000 [3mdim[0m[2m=[0m768 [3mfields[0m[2m=[0m2
+  [meld] [2m2026-12-01T10:41:34.375644Z[0m [32m INFO[0m embedding encoding progress [3mside[0m[2m=[0m"B" [3mencoded[0m[2m=[0m1024 [3mtotal[0m[2m=[0m10000 [3mpct[0m[2m=[0m"10"
+  [meld] [2m2026-12-01T10:41:38.033344Z[0m [32m INFO[0m embedding encoding progress [3mside[0m[2m=[0m"B" [3mencoded[0m[2m=[0m2048 [3mtotal[0m[2m=[0m10000 [3mpct[0m[2m=[0m"20"
+  [meld] [2m2026-12-01T10:41:42.221235Z[0m [32m INFO[0m embedding encoding progress [3mside[0m[2m=[0m"B" [3mencoded[0m[2m=[0m3072 [3mtotal[0m[2m=[0m10000 [3mpct[0m[2m=[0m"31"
+  [meld] [2m2026-12-01T10:41:46.358387Z[0m [32m INFO[0m embedding encoding progress [3mside[0m[2m=[0m"B" [3mencoded[0m[2m=[0m4096 [3mtotal[0m[2m=[0m10000 [3mpct[0m[2m=[0m"41"
+  [meld] [2m2026-12-01T10:41:49.905679Z[0m [32m INFO[0m embedding encoding progress [3mside[0m[2m=[0m"B" [3mencoded[0m[2m=[0m5120 [3mtotal[0m[2m=[0m10000 [3mpct[0m[2m=[0m"51"
+  [meld] [2m2026-12-01T10:41:53.486174Z[0m [32m INFO[0m embedding encoding progress [3mside[0m[2m=[0m"B" [3mencoded[0m[2m=[0m6144 [3mtotal[0m[2m=[0m10000 [3mpct[0m[2m=[0m"61"
+  [meld] [2m2026-12-01T10:41:56.393569Z[0m [32m INFO[0m embedding encoding progress [3mside[0m[2m=[0m"B" [3mencoded[0m[2m=[0m7168 [3mtotal[0m[2m=[0m10000 [3mpct[0m[2m=[0m"72"
+  [meld] [2m2026-12-01T10:41:58.720451Z[0m [32m INFO[0m embedding encoding progress [3mside[0m[2m=[0m"B" [3mencoded[0m[2m=[0m8192 [3mtotal[0m[2m=[0m10000 [3mpct[0m[2m=[0m"82"
+  [meld] [2m2026-12-01T10:42:01.372589Z[0m [32m INFO[0m embedding encoding progress [3mside[0m[2m=[0m"B" [3mencoded[0m[2m=[0m9216 [3mtotal[0m[2m=[0m10000 [3mpct[0m[2m=[0m"92"
+  [meld] [2m2026-12-01T10:42:02.960719Z[0m [32m INFO[0m embedding encoding progress [3mside[0m[2m=[0m"B" [3mencoded[0m[2m=[0m10000 [3mtotal[0m[2m=[0m10000 [3mpct[0m[2m=[0m"100"
+  [meld] [2m2026-12-01T10:42:02.960820Z[0m [32m INFO[0m combined embedding index built [3mside[0m[2m=[0m"B" [3mvecs[0m[2m=[0m10000 [3melapsed_s[0m[2m=[0m"32.2" [3mrecords_per_sec[0m[2m=[0m"310"
+  [meld] [2m2026-12-01T10:42:03.062744Z[0m [32m INFO[0m saved combined index cache [3mside[0m[2m=[0m"B" [3mpath[0m[2m=[0mbenchmarks/accuracy/live_10kx10k_inject3k/cache/b.combined_embedding_77903dd7.index
+  [meld] [2m2026-12-01T10:42:03.071378Z[0m [32m INFO[0m built blocking indices [3melapsed_ms[0m[2m=[0m"62133.6"
+  [meld] [2m2026-12-01T10:42:03.074728Z[0m [32m INFO[0m WAL opened for writing [3mpath[0m[2m=[0mbenchmarks/accuracy/live_10kx10k_inject3k/wal/events_20261201T104203Z_000001.ndjson
+  [meld] [2m2026-12-01T10:42:03.074736Z[0m [32m INFO[0m live state loaded [3mlabel[0m[2m=[0m"" [3ma_records[0m[2m=[0m10000 [3ma_unmatched[0m[2m=[0m10000 [3mb_records[0m[2m=[0m10000 [3mb_unmatched[0m[2m=[0m10000 [3mcrossmap_pairs[0m[2m=[0m0 [3melapsed_s[0m[2m=[0m"62.1"
+  [meld] [2m2026-12-01T10:42:03.075289Z[0m [32m INFO[0m live assignment policy [3mstrategy[0m[2m=[0mGreedy [3mmax_displacements[0m[2m=[0m32
+  [meld] [2m2026-12-01T10:42:03.076188Z[0m [32m INFO[0m initial match pass starting [3munmatched[0m[2m=[0m10000 [3ma_count[0m[2m=[0m10000 [3mb_count[0m[2m=[0m10000
+  [meld] [2m2026-12-01T10:42:03.412300Z[0m [32m INFO[0m initial match progress [3mdone[0m[2m=[0m1000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"2975"
+  [meld] [2m2026-12-01T10:42:03.745485Z[0m [32m INFO[0m initial match progress [3mdone[0m[2m=[0m2000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"2988"
+  [meld] [2m2026-12-01T10:42:04.085619Z[0m [32m INFO[0m initial match progress [3mdone[0m[2m=[0m3000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"2972"
+  [meld] [2m2026-12-01T10:42:04.436426Z[0m [32m INFO[0m initial match progress [3mdone[0m[2m=[0m4000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"2941"
+  [meld] [2m2026-12-01T10:42:04.894124Z[0m [32m INFO[0m initial match progress [3mdone[0m[2m=[0m5000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"2750"
+  [meld] [2m2026-12-01T10:42:05.348431Z[0m [32m INFO[0m initial match progress [3mdone[0m[2m=[0m6000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"2640"
+  [meld] [2m2026-12-01T10:42:05.780986Z[0m [32m INFO[0m initial match progress [3mdone[0m[2m=[0m7000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"2588"
+  [meld] [2m2026-12-01T10:42:06.180030Z[0m [32m INFO[0m initial match progress [3mdone[0m[2m=[0m8000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"2577"
+  [meld] [2m2026-12-01T10:42:06.591245Z[0m [32m INFO[0m initial match progress [3mdone[0m[2m=[0m9000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"2560"
+  [meld] [2m2026-12-01T10:42:06.967886Z[0m [32m INFO[0m initial match progress [3mdone[0m[2m=[0m10000 [3mtotal[0m[2m=[0m10000 [3mrate[0m[2m=[0m"2570"
+  [meld] [2m2026-12-01T10:42:06.968332Z[0m [32m INFO[0m initial match pass complete [3mauto_matched[0m[2m=[0m5712 [3mreview_count[0m[2m=[0m3292 [3mno_match[0m[2m=[0m945 [3melapsed_s[0m[2m=[0m"3.9"
+  [meld] [2m2026-12-01T10:42:06.970884Z[0m [32m INFO[0m server listening [3mbind[0m[2m=[0m"127.0.0.1" [3mport[0m[2m=[0m8092
+Server ready (initial match pass complete).
+
+=== Phase 2: Validate initial match ===
+  Crossmap after initial match: 5712 pairs
+  Review queue: 3292 entries
+  [initial_match] PASS — 5712 pairs match expected
+
+=== Phase 3: Injecting 3,000 B records ===
+  Injected 500/3000 (166 rec/s)
+  Injected 1000/3000 (155 rec/s)
+  Injected 1500/3000 (164 rec/s)
+  Injected 2000/3000 (139 rec/s)
+  Injected 2500/3000 (146 rec/s)
+  Injected 3000/3000 (151 rec/s)
+  Done: 3000 records in 19.9s, 0 errors
+
+=== Phase 4: Validate final state ===
+  Crossmap after injection: 6423 pairs
+  Review queue: 5049 entries
+  [final_crossmap] PASS — 6423 pairs match expected
+
+=== Phase 5: Review queue check ===
+  PASS — Review queue has 5049 entries
+
+=== Phase 6: Initial match contribution check ===
+  PASS — Initial match pass produced 5712 pairs
+  Injection added 711 new matches
+
+Stopping server...
+
+============================================================
+RESULT: ALL CHECKS PASSED
+============================================================

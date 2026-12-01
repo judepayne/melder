@@ -1,0 +1,3 @@
+SQLite batch mode: /tmp/melder-phase2-ob30orwe/greedy-sqlite-evidence-parquet-protected/scratch.sqlite (readers: 8, cache: 128MB/reader)
+Loaded crossmap: 1 existing pairs
+Imported 1 crossmap pairs into SQLite

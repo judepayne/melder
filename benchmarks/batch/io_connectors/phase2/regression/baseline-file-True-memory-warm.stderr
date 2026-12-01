@@ -1,0 +1,6 @@
+Initializing encoder pool (model=all-MiniLM-L6-v2, pool_size=4, device=cpu)...
+Encoder ready (dim=384), took 0.2s
+Loaded dataset A: 1000 records in 0.0s
+State loaded in 0.2s (A: 1000 records)
+Loaded 1000 B records in 0.0s
+Batch graph log: /tmp/melder-phase2-regression-ynz8imzu/baseline-file-True-memory/warm/csv/phase2_regression.graph.match_log_20261201T104335Z_000001.ndjson

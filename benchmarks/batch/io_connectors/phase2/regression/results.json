@@ -1,0 +1,258 @@
+{
+  "work": "/tmp/melder-phase2-regression-ynz8imzu",
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "commands": [
+    {
+      "key": "baseline-live_10kx10k_inject3k",
+      "argv": [
+        "python3",
+        "/tmp/melder-phase2-regression-ynz8imzu/baseline-live_10kx10k_inject3k/benchmarks/accuracy/live_10kx10k_inject3k/run_test.py",
+        "--binary",
+        "/tmp/melder-phase2-target-baseline/release/meld"
+      ],
+      "cwd": "/tmp/melder-phase2-regression-ynz8imzu/baseline-live_10kx10k_inject3k",
+      "exit": 0,
+      "wall_seconds": 87.33286237501306,
+      "time_l": "       87.28 real       325.10 user        17.27 sys\n           826982400  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               64704  page reclaims\n                 195  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n               27228  messages sent\n               47105  messages received\n                   1  signals received\n               14009  voluntary context switches\n             3669106  involuntary context switches\n          5200655629  instructions retired\n          4254708120  cycles elapsed\n            26837424  peak memory footprint\n",
+      "timing": "serialized after acceptance process exit"
+    },
+    {
+      "key": "baseline-enroll_5k_inject1k",
+      "argv": [
+        "python3",
+        "/tmp/melder-phase2-regression-ynz8imzu/baseline-enroll_5k_inject1k/benchmarks/accuracy/enroll_5k_inject1k/run_test.py",
+        "--binary",
+        "/tmp/melder-phase2-target-baseline/release/meld"
+      ],
+      "cwd": "/tmp/melder-phase2-regression-ynz8imzu/baseline-enroll_5k_inject1k",
+      "exit": 0,
+      "wall_seconds": 27.452283666003495,
+      "time_l": "       27.43 real        76.69 user         6.16 sys\n           786137088  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               52543  page reclaims\n                  20  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n               10396  messages sent\n               38203  messages received\n                   1  signals received\n               17305  voluntary context switches\n             1075985  involuntary context switches\n          1908236667  instructions retired\n          1442883717  cycles elapsed\n            19710360  peak memory footprint\n",
+      "timing": "serialized after acceptance process exit"
+    },
+    {
+      "key": "baseline-file-False-memory-cold",
+      "argv": [
+        "/tmp/melder-phase2-target-baseline/release/meld",
+        "run",
+        "-c",
+        "/tmp/melder-phase2-regression-ynz8imzu/baseline-file-False-memory/config.yaml"
+      ],
+      "cwd": "/tmp/melder-phase2-regression-ynz8imzu/baseline-file-False-memory",
+      "exit": 0,
+      "wall_seconds": 12.802847791012027,
+      "time_l": "       12.77 real         0.67 user         1.48 sys\n           667353088  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               40935  page reclaims\n                 166  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                  66  messages sent\n               22159  messages received\n                   0  signals received\n                9846  voluntary context switches\n                5591  involuntary context switches\n          8543841186  instructions retired\n          5099643826  cycles elapsed\n           643662928  peak memory footprint\n",
+      "timing": "serialized after acceptance process exit"
+    },
+    {
+      "key": "baseline-file-False-memory-warm",
+      "argv": [
+        "/tmp/melder-phase2-target-baseline/release/meld",
+        "run",
+        "-c",
+        "/tmp/melder-phase2-regression-ynz8imzu/baseline-file-False-memory/config.yaml"
+      ],
+      "cwd": "/tmp/melder-phase2-regression-ynz8imzu/baseline-file-False-memory",
+      "exit": 0,
+      "wall_seconds": 0.5002367080014665,
+      "time_l": "        0.49 real         0.49 user         0.09 sys\n           650264576  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               40038  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                 118  voluntary context switches\n                 351  involuntary context switches\n          7241820395  instructions retired\n          2129201057  cycles elapsed\n           629998600  peak memory footprint\n",
+      "timing": "serialized after acceptance process exit"
+    },
+    {
+      "key": "baseline-file-False-sqlite-cold",
+      "argv": [
+        "/tmp/melder-phase2-target-baseline/release/meld",
+        "run",
+        "-c",
+        "/tmp/melder-phase2-regression-ynz8imzu/baseline-file-False-sqlite/config.yaml"
+      ],
+      "cwd": "/tmp/melder-phase2-regression-ynz8imzu/baseline-file-False-sqlite",
+      "exit": 0,
+      "wall_seconds": 4.341411582994624,
+      "time_l": "        4.32 real         5.94 user        17.35 sys\n            73072640  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                4743  page reclaims\n                   5  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                 115  voluntary context switches\n             1439001  involuntary context switches\n         64441920791  instructions retired\n         76451412796  cycles elapsed\n            61227464  peak memory footprint\n",
+      "timing": "serialized after acceptance process exit"
+    },
+    {
+      "key": "baseline-file-False-sqlite-warm",
+      "argv": [
+        "/tmp/melder-phase2-target-baseline/release/meld",
+        "run",
+        "-c",
+        "/tmp/melder-phase2-regression-ynz8imzu/baseline-file-False-sqlite/config.yaml"
+      ],
+      "cwd": "/tmp/melder-phase2-regression-ynz8imzu/baseline-file-False-sqlite",
+      "exit": 0,
+      "wall_seconds": 4.244026125001255,
+      "time_l": "        4.19 real         5.71 user        13.42 sys\n            72597504  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                4697  page reclaims\n                  22  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                 189  voluntary context switches\n             1301094  involuntary context switches\n         60779624506  instructions retired\n         62355606226  cycles elapsed\n            60719584  peak memory footprint\n",
+      "timing": "serialized after acceptance process exit"
+    },
+    {
+      "key": "baseline-file-True-memory-cold",
+      "argv": [
+        "/tmp/melder-phase2-target-baseline/release/meld",
+        "run",
+        "-c",
+        "/tmp/melder-phase2-regression-ynz8imzu/baseline-file-True-memory/config.yaml"
+      ],
+      "cwd": "/tmp/melder-phase2-regression-ynz8imzu/baseline-file-True-memory",
+      "exit": 0,
+      "wall_seconds": 17.216123790989514,
+      "time_l": "       17.20 real        26.19 user         1.28 sys\n           776912896  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               48285  page reclaims\n                  43  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                  66  messages sent\n               26304  messages received\n                   0  signals received\n               14532  voluntary context switches\n               77806  involuntary context switches\n        255115969552  instructions retired\n         81025664151  cycles elapsed\n           752371392  peak memory footprint\n",
+      "timing": "serialized after acceptance process exit"
+    },
+    {
+      "key": "baseline-file-True-memory-warm",
+      "argv": [
+        "/tmp/melder-phase2-target-baseline/release/meld",
+        "run",
+        "-c",
+        "/tmp/melder-phase2-regression-ynz8imzu/baseline-file-True-memory/config.yaml"
+      ],
+      "cwd": "/tmp/melder-phase2-regression-ynz8imzu/baseline-file-True-memory",
+      "exit": 0,
+      "wall_seconds": 0.42447341700608376,
+      "time_l": "        0.39 real         0.53 user         0.08 sys\n           541425664  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               33474  page reclaims\n                   2  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                 129  voluntary context switches\n                 692  involuntary context switches\n          6387138803  instructions retired\n          2165639453  cycles elapsed\n           520783240  peak memory footprint\n",
+      "timing": "serialized after acceptance process exit"
+    },
+    {
+      "key": "baseline-file-True-sqlite-cold",
+      "argv": [
+        "/tmp/melder-phase2-target-baseline/release/meld",
+        "run",
+        "-c",
+        "/tmp/melder-phase2-regression-ynz8imzu/baseline-file-True-sqlite/config.yaml"
+      ],
+      "cwd": "/tmp/melder-phase2-regression-ynz8imzu/baseline-file-True-sqlite",
+      "exit": 1,
+      "wall_seconds": 0.012008458012132905,
+      "time_l": "        0.00 real         0.00 user         0.00 sys\n            10420224  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                 903  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   0  voluntary context switches\n                   2  involuntary context switches\n            51637370  instructions retired\n            16961109  cycles elapsed\n             3244416  peak memory footprint\n",
+      "timing": "serialized after acceptance process exit"
+    },
+    {
+      "key": "candidate-live_10kx10k_inject3k",
+      "argv": [
+        "python3",
+        "/tmp/melder-phase2-regression-ynz8imzu/candidate-live_10kx10k_inject3k/benchmarks/accuracy/live_10kx10k_inject3k/run_test.py",
+        "--binary",
+        "/tmp/melder-phase2-target-final/release/meld"
+      ],
+      "cwd": "/tmp/melder-phase2-regression-ynz8imzu/candidate-live_10kx10k_inject3k",
+      "exit": 0,
+      "wall_seconds": 116.91309883299982,
+      "time_l": "      116.87 real       335.79 user        18.57 sys\n           841564160  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               75264  page reclaims\n                  87  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n               27256  messages sent\n               52432  messages received\n                   1  signals received\n               18451  voluntary context switches\n             3368956  involuntary context switches\n          5259234897  instructions retired\n          6241175249  cycles elapsed\n            27591088  peak memory footprint\n",
+      "timing": "serialized after acceptance process exit"
+    },
+    {
+      "key": "candidate-enroll_5k_inject1k",
+      "argv": [
+        "python3",
+        "/tmp/melder-phase2-regression-ynz8imzu/candidate-enroll_5k_inject1k/benchmarks/accuracy/enroll_5k_inject1k/run_test.py",
+        "--binary",
+        "/tmp/melder-phase2-target-final/release/meld"
+      ],
+      "cwd": "/tmp/melder-phase2-regression-ynz8imzu/candidate-enroll_5k_inject1k",
+      "exit": 0,
+      "wall_seconds": 29.674327165994328,
+      "time_l": "       29.63 real        79.02 user         5.18 sys\n           787349504  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               53877  page reclaims\n                  32  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n               10394  messages sent\n               30661  messages received\n                   1  signals received\n               11497  voluntary context switches\n             1143540  involuntary context switches\n          1927581095  instructions retired\n          1526380456  cycles elapsed\n            19677616  peak memory footprint\n",
+      "timing": "serialized after acceptance process exit"
+    },
+    {
+      "key": "candidate-file-False-memory-cold",
+      "argv": [
+        "/tmp/melder-phase2-target-final/release/meld",
+        "run",
+        "-c",
+        "/tmp/melder-phase2-regression-ynz8imzu/candidate-file-False-memory/config.yaml"
+      ],
+      "cwd": "/tmp/melder-phase2-regression-ynz8imzu/candidate-file-False-memory",
+      "exit": 0,
+      "wall_seconds": 10.940390999996453,
+      "time_l": "       10.92 real         0.61 user         1.22 sys\n           585777152  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               35958  page reclaims\n                 155  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                  66  messages sent\n               21406  messages received\n                   0  signals received\n                9236  voluntary context switches\n                3967  involuntary context switches\n          8084565526  instructions retired\n          4144184969  cycles elapsed\n           561939512  peak memory footprint\n",
+      "timing": "serialized after acceptance process exit"
+    },
+    {
+      "key": "candidate-file-False-memory-warm",
+      "argv": [
+        "/tmp/melder-phase2-target-final/release/meld",
+        "run",
+        "-c",
+        "/tmp/melder-phase2-regression-ynz8imzu/candidate-file-False-memory/config.yaml"
+      ],
+      "cwd": "/tmp/melder-phase2-regression-ynz8imzu/candidate-file-False-memory",
+      "exit": 0,
+      "wall_seconds": 0.5111985000112327,
+      "time_l": "        0.46 real         0.47 user         0.08 sys\n           580861952  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               35765  page reclaims\n                  22  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                  26  voluntary context switches\n                 446  involuntary context switches\n          6811918985  instructions retired\n          1982347219  cycles elapsed\n           560497624  peak memory footprint\n",
+      "timing": "serialized after acceptance process exit"
+    },
+    {
+      "key": "candidate-file-False-sqlite-cold",
+      "argv": [
+        "/tmp/melder-phase2-target-final/release/meld",
+        "run",
+        "-c",
+        "/tmp/melder-phase2-regression-ynz8imzu/candidate-file-False-sqlite/config.yaml"
+      ],
+      "cwd": "/tmp/melder-phase2-regression-ynz8imzu/candidate-file-False-sqlite",
+      "exit": 0,
+      "wall_seconds": 6.43034262501169,
+      "time_l": "        6.39 real         7.46 user        10.54 sys\n            62324736  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                4093  page reclaims\n                   4  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                  21  voluntary context switches\n             1168382  involuntary context switches\n        103027119940  instructions retired\n         59716508875  cycles elapsed\n            50332104  peak memory footprint\n",
+      "timing": "serialized after acceptance process exit"
+    },
+    {
+      "key": "candidate-file-False-sqlite-warm",
+      "argv": [
+        "/tmp/melder-phase2-target-final/release/meld",
+        "run",
+        "-c",
+        "/tmp/melder-phase2-regression-ynz8imzu/candidate-file-False-sqlite/config.yaml"
+      ],
+      "cwd": "/tmp/melder-phase2-regression-ynz8imzu/candidate-file-False-sqlite",
+      "exit": 0,
+      "wall_seconds": 6.952002249992802,
+      "time_l": "        6.91 real         8.41 user        18.20 sys\n            63078400  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                4144  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                  95  voluntary context switches\n             1366545  involuntary context switches\n        109449421452  instructions retired\n         86591033715  cycles elapsed\n            51085768  peak memory footprint\n",
+      "timing": "serialized after acceptance process exit"
+    },
+    {
+      "key": "candidate-file-True-memory-cold",
+      "argv": [
+        "/tmp/melder-phase2-target-final/release/meld",
+        "run",
+        "-c",
+        "/tmp/melder-phase2-regression-ynz8imzu/candidate-file-True-memory/config.yaml"
+      ],
+      "cwd": "/tmp/melder-phase2-regression-ynz8imzu/candidate-file-True-memory",
+      "exit": 1,
+      "wall_seconds": 14.330677833000664,
+      "time_l": "       14.30 real        26.45 user         1.67 sys\n           762232832  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               47659  page reclaims\n                  15  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                  66  messages sent\n               21557  messages received\n                   0  signals received\n                9180  voluntary context switches\n               78817  involuntary context switches\n        259835156707  instructions retired\n         84339874237  cycles elapsed\n           737773248  peak memory footprint\n",
+      "timing": "serialized after acceptance process exit"
+    },
+    {
+      "key": "candidate-file-True-memory-warm",
+      "argv": [
+        "/tmp/melder-phase2-target-final/release/meld",
+        "run",
+        "-c",
+        "/tmp/melder-phase2-regression-ynz8imzu/candidate-file-True-memory/config.yaml"
+      ],
+      "cwd": "/tmp/melder-phase2-regression-ynz8imzu/candidate-file-True-memory",
+      "exit": 1,
+      "wall_seconds": 0.3176697500020964,
+      "time_l": "        0.30 real         0.46 user         0.07 sys\n           532545536  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               32972  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                  15  voluntary context switches\n                 897  involuntary context switches\n          5031624395  instructions retired\n          1848274640  cycles elapsed\n           511968648  peak memory footprint\n",
+      "timing": "serialized after acceptance process exit"
+    },
+    {
+      "key": "candidate-file-True-sqlite-cold",
+      "argv": [
+        "/tmp/melder-phase2-target-final/release/meld",
+        "run",
+        "-c",
+        "/tmp/melder-phase2-regression-ynz8imzu/candidate-file-True-sqlite/config.yaml"
+      ],
+      "cwd": "/tmp/melder-phase2-regression-ynz8imzu/candidate-file-True-sqlite",
+      "exit": 1,
+      "wall_seconds": 0.011855415999889374,
+      "time_l": "        0.00 real         0.00 user         0.00 sys\n            10436608  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                 905  page reclaims\n                   0  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   0  voluntary context switches\n                   3  involuntary context switches\n            51675009  instructions retired\n            17032591  cycles elapsed\n             3260824  peak memory footprint\n",
+      "timing": "serialized after acceptance process exit"
+    }
+  ]
+}

@@ -1,0 +1,794 @@
+{
+  "graph-memory-evidence-combined-full": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-evidence-combined-full/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-evidence-combined-full/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_graph.graph.match_log_20261201T100826Z_000001.ndjson": "22e6373d461f4189a5e07a70663e889b09fe621fb3b14915f4eb8f893b49371c",
+      "scores.native_phase1_graph.graph.match_log_20261201T100826Z_000001.scoring_log.ndjson": "4c1c3c4acc347d1bfc9e523d70c05ae5844f4e63494a036ad891f591a23153e3"
+    },
+    "stderr": ""
+  },
+  "graph-memory-evidence-combined-limit": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-evidence-combined-limit/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-evidence-combined-limit/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_graph.graph.match_log_20261201T100836Z_000001.ndjson": "b4b4c3a02790f2181639e23705e3a93b8590888e2d5fc8357ce0d74ab8b23a63",
+      "scores.native_phase1_graph.graph.match_log_20261201T100836Z_000001.scoring_log.ndjson": "0af6d7b6bfcf6d5a68d6024f42ad3b00b787290900e6d03888209b463bab62b4"
+    },
+    "stderr": ""
+  },
+  "graph-memory-evidence-combined-protected": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-evidence-combined-protected/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-evidence-combined-protected/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_graph.graph.match_log_20261201T100845Z_000001.ndjson": "6fd6ab88d238a686414d768aba90a3aba38894776b727ee6d750509ac6410f97",
+      "scores.native_phase1_graph.graph.match_log_20261201T100845Z_000001.scoring_log.ndjson": "059df72bbecb47c9147fdff5b1a8e5795fe7a0083832e421753556411b2edfa3"
+    },
+    "stderr": ""
+  },
+  "graph-memory-evidence-csv-full": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-evidence-csv-full/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-evidence-csv-full/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_graph.graph.match_log_20261201T100701Z_000001.ndjson": "fe54e38ded09f80631071032f5bc630eb6867131ffcca5a255bbd7850fa24d54",
+      "scores.native_phase1_graph.graph.match_log_20261201T100701Z_000001.scoring_log.ndjson": "4c1c3c4acc347d1bfc9e523d70c05ae5844f4e63494a036ad891f591a23153e3"
+    },
+    "stderr": ""
+  },
+  "graph-memory-evidence-csv-limit": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-evidence-csv-limit/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-evidence-csv-limit/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_graph.graph.match_log_20261201T100711Z_000001.ndjson": "4cd94f4bf838c89465c2b402dc8a073bc30aec7656022f7dd124ddac69668853",
+      "scores.native_phase1_graph.graph.match_log_20261201T100711Z_000001.scoring_log.ndjson": "0af6d7b6bfcf6d5a68d6024f42ad3b00b787290900e6d03888209b463bab62b4"
+    },
+    "stderr": ""
+  },
+  "graph-memory-evidence-csv-protected": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-evidence-csv-protected/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-evidence-csv-protected/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_graph.graph.match_log_20261201T100720Z_000001.ndjson": "a5e489985a654b666d0a3a475cf896611c8b391519f29e5a7fea801a0ae3854b",
+      "scores.native_phase1_graph.graph.match_log_20261201T100720Z_000001.scoring_log.ndjson": "ba2ab84ad6c186548769fb8002551d8ff7328fb55db9cf3de9041ec1f0b0762d"
+    },
+    "stderr": ""
+  },
+  "graph-memory-evidence-parquet-full": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-evidence-parquet-full/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-evidence-parquet-full/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_graph.graph.match_log_20261201T100729Z_000001.ndjson": "e0f359b4494ab1f3c4f75eccddf8187a637c0a8e638b548d3574d051bd8c4ba7",
+      "scores.native_phase1_graph.graph.match_log_20261201T100729Z_000001.scoring_log.ndjson": "efa571163eb1625bac7073703aada2ee4dbdff51b07fa997062d5e994b3e2e5e"
+    },
+    "stderr": ""
+  },
+  "graph-memory-evidence-parquet-limit": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-evidence-parquet-limit/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-evidence-parquet-limit/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_graph.graph.match_log_20261201T100739Z_000001.ndjson": "a6844548326e2ac593454cc2d1f92f2dd7cd78b045e888226f9cb32546572211",
+      "scores.native_phase1_graph.graph.match_log_20261201T100739Z_000001.scoring_log.ndjson": "0af6d7b6bfcf6d5a68d6024f42ad3b00b787290900e6d03888209b463bab62b4"
+    },
+    "stderr": ""
+  },
+  "graph-memory-evidence-parquet-protected": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-evidence-parquet-protected/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-evidence-parquet-protected/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_graph.graph.match_log_20261201T100748Z_000001.ndjson": "b8902bae9191ccb552632cdd036b1cd1234d4d665dcd28667b00950009e9a418",
+      "scores.native_phase1_graph.graph.match_log_20261201T100748Z_000001.scoring_log.ndjson": "059df72bbecb47c9147fdff5b1a8e5795fe7a0083832e421753556411b2edfa3"
+    },
+    "stderr": ""
+  },
+  "graph-memory-evidence-sqlite-full": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-evidence-sqlite-full/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-evidence-sqlite-full/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_graph.graph.match_log_20261201T100758Z_000001.ndjson": "18f2c666d1494f7d9a3698d9a16a0979c2fc3de895e41b2c294ac9d24960802c",
+      "scores.native_phase1_graph.graph.match_log_20261201T100758Z_000001.scoring_log.ndjson": "6eb5b3e8a02fe6c5f746c68b83f82577ea6fca8c94b473288959e4574a7b7c65"
+    },
+    "stderr": ""
+  },
+  "graph-memory-evidence-sqlite-limit": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-evidence-sqlite-limit/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-evidence-sqlite-limit/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_graph.graph.match_log_20261201T100807Z_000001.ndjson": "5d6c3eb81099c74ca16fdbe4bf3e4febd9e01cff3470eb27688721d3a477d9bb",
+      "scores.native_phase1_graph.graph.match_log_20261201T100807Z_000001.scoring_log.ndjson": "0af6d7b6bfcf6d5a68d6024f42ad3b00b787290900e6d03888209b463bab62b4"
+    },
+    "stderr": ""
+  },
+  "graph-memory-evidence-sqlite-protected": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-evidence-sqlite-protected/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-evidence-sqlite-protected/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_graph.graph.match_log_20261201T100817Z_000001.ndjson": "8af53edcbec6339f0b3cb14565eb27fcc829e2821518453707cc57c490a1257c",
+      "scores.native_phase1_graph.graph.match_log_20261201T100817Z_000001.scoring_log.ndjson": "059df72bbecb47c9147fdff5b1a8e5795fe7a0083832e421753556411b2edfa3"
+    },
+    "stderr": ""
+  },
+  "graph-memory-plain-combined-full": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-plain-combined-full/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-plain-combined-full/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_graph.graph.match_log_20261201T100612Z_000001.ndjson": "6cd0db71f001fb32b2cf344740d6a3b5259ddf6e88552f66d9529afcce0a071d"
+    },
+    "stderr": ""
+  },
+  "graph-memory-plain-combined-limit": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-plain-combined-limit/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-plain-combined-limit/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_graph.graph.match_log_20261201T100622Z_000001.ndjson": "cb530fe34413b28f0d48598b4a9adeaf003bb9481cb03811322b4988aaa2bad5"
+    },
+    "stderr": ""
+  },
+  "graph-memory-plain-combined-protected": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-plain-combined-protected/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-plain-combined-protected/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_graph.graph.match_log_20261201T100653Z_000001.ndjson": "54db5d9e195b6db57744a3dc7465132718afe5dbcbfd5b4397571e841daf4b4e"
+    },
+    "stderr": ""
+  },
+  "graph-memory-plain-csv-full": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-plain-csv-full/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-plain-csv-full/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_graph.graph.match_log_20261201T100442Z_000001.ndjson": "da51d392908a39770d3a8a0706aec44860edd2060cf49aa2c5e2d17d3e9df8ab"
+    },
+    "stderr": ""
+  },
+  "graph-memory-plain-csv-limit": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-plain-csv-limit/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-plain-csv-limit/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_graph.graph.match_log_20261201T100452Z_000001.ndjson": "de89f941c94ec72ba56cfc270a3a067160b30f47da8f699fc9a640d95511f4b8"
+    },
+    "stderr": ""
+  },
+  "graph-memory-plain-csv-protected": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-plain-csv-protected/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-plain-csv-protected/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_graph.graph.match_log_20261201T100502Z_000001.ndjson": "d0d2d6dcea85d763b1184150ec2f22f326fa79dbcac56cb2d035a5f6e180cb07"
+    },
+    "stderr": ""
+  },
+  "graph-memory-plain-parquet-full": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-plain-parquet-full/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-plain-parquet-full/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_graph.graph.match_log_20261201T100511Z_000001.ndjson": "8e7cc873bde63491d229b9849356ccb50b4497571859d622249480daadc68d89"
+    },
+    "stderr": ""
+  },
+  "graph-memory-plain-parquet-limit": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-plain-parquet-limit/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-plain-parquet-limit/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_graph.graph.match_log_20261201T100521Z_000001.ndjson": "9a3314f04cf2c3a5bee69ddac2df9a085ee39bd5c08a14ba2d3d6d027c07e91e"
+    },
+    "stderr": ""
+  },
+  "graph-memory-plain-parquet-protected": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-plain-parquet-protected/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-plain-parquet-protected/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_graph.graph.match_log_20261201T100531Z_000001.ndjson": "54905ded7d324dd4842f9e60fa0d7f1a35920fd1d5b6317c682d6696057f85ca"
+    },
+    "stderr": ""
+  },
+  "graph-memory-plain-sqlite-full": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-plain-sqlite-full/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-plain-sqlite-full/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_graph.graph.match_log_20261201T100540Z_000001.ndjson": "4660a6eae68df0f48bea18207ddb53fbb90a1fcf9ad1bbd13e8f96936cae79e9"
+    },
+    "stderr": ""
+  },
+  "graph-memory-plain-sqlite-limit": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-plain-sqlite-limit/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-plain-sqlite-limit/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_graph.graph.match_log_20261201T100550Z_000001.ndjson": "dee24c764de250493481faf4651844ff956c0002d09010088180a34336963246"
+    },
+    "stderr": ""
+  },
+  "graph-memory-plain-sqlite-protected": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-plain-sqlite-protected/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/graph-memory-plain-sqlite-protected/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_graph.graph.match_log_20261201T100602Z_000001.ndjson": "bf6dd6d05104cc30a33c1c45959d82f32a887ac40885eccd6882891ef7fb62c7"
+    },
+    "stderr": ""
+  },
+  "greedy-memory-evidence-combined-full": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-evidence-combined-full/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-evidence-combined-full/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_greedy.match_log_20261201T101256Z_000001.ndjson": "d176b2dd894389729cc4bc11a1c315b662cdac77ae8d990e6e45e49668df29b2",
+      "scores.native_phase1_greedy.match_log_20261201T101256Z_000001.scoring_log.ndjson": "7fe410371f333e39b89be9fb899d7400359757c258a8cb782c6babc7ccedbf97"
+    },
+    "stderr": ""
+  },
+  "greedy-memory-evidence-combined-limit": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-evidence-combined-limit/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-evidence-combined-limit/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_greedy.match_log_20261201T101309Z_000001.ndjson": "f310d76e7ea49cf3e68d042c72e52e99f21e5ab2bde6b8e145dacdcf37859afa",
+      "scores.native_phase1_greedy.match_log_20261201T101309Z_000001.scoring_log.ndjson": "6829a8591a5ccac3cc8b31bd9ee8dc29cb931d2303fcb07b2f2c94c275ebc2ea"
+    },
+    "stderr": ""
+  },
+  "greedy-memory-evidence-combined-protected": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-evidence-combined-protected/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-evidence-combined-protected/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_greedy.match_log_20261201T101322Z_000001.ndjson": "c6eccf1f617f47c5dfc8fc133f9899e5acb69168dcc9a35422b5ae7d9a613ff7",
+      "scores.native_phase1_greedy.match_log_20261201T101322Z_000001.scoring_log.ndjson": "840d84b06ab328cd378efce857a02a63ea2a89e8e0c0158008ab328b84153671"
+    },
+    "stderr": ""
+  },
+  "greedy-memory-evidence-csv-full": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-evidence-csv-full/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-evidence-csv-full/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_greedy.match_log_20261201T101119Z_000001.ndjson": "be29d9466f32b4f257486f431d5acbd59a6d320d420cbb7532ed1abf81999062",
+      "scores.native_phase1_greedy.match_log_20261201T101119Z_000001.scoring_log.ndjson": "8886d0d65a1d7978283995e2bfee76fb11a1d55203799f5e75fffc19cf1496d4"
+    },
+    "stderr": ""
+  },
+  "greedy-memory-evidence-csv-limit": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-evidence-csv-limit/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-evidence-csv-limit/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_greedy.match_log_20261201T101130Z_000001.ndjson": "c86866936100acdcf8a3628b1acc22381e5382b66d357f6f1d92ae7d198e9caa",
+      "scores.native_phase1_greedy.match_log_20261201T101130Z_000001.scoring_log.ndjson": "be872bd3c0f08979a648bdedff4e1291aafba900c3faec3df7ce869c1b0587c4"
+    },
+    "stderr": ""
+  },
+  "greedy-memory-evidence-csv-protected": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-evidence-csv-protected/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-evidence-csv-protected/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_greedy.match_log_20261201T101142Z_000001.ndjson": "0153c0d29f73b11afc7b06df4e65b5588cee44068fd17964be030201a7d7471d",
+      "scores.native_phase1_greedy.match_log_20261201T101142Z_000001.scoring_log.ndjson": "840d84b06ab328cd378efce857a02a63ea2a89e8e0c0158008ab328b84153671"
+    },
+    "stderr": ""
+  },
+  "greedy-memory-evidence-parquet-full": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-evidence-parquet-full/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-evidence-parquet-full/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_greedy.match_log_20261201T101150Z_000001.ndjson": "a158eb380ad655fc64bceebcbeff496e53dc3bc213a519239f35c2eb3838d871",
+      "scores.native_phase1_greedy.match_log_20261201T101150Z_000001.scoring_log.ndjson": "d188645da50fc807da4a5264f5e3c747471f648a148142a3c18256b8ada499d7"
+    },
+    "stderr": ""
+  },
+  "greedy-memory-evidence-parquet-limit": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-evidence-parquet-limit/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-evidence-parquet-limit/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_greedy.match_log_20261201T101200Z_000001.ndjson": "efd0a1b6e17e91ebf6b225b9ee0f3c7fcf9f3c04ebba3af2de9bbc6b04201cc4",
+      "scores.native_phase1_greedy.match_log_20261201T101200Z_000001.scoring_log.ndjson": "be872bd3c0f08979a648bdedff4e1291aafba900c3faec3df7ce869c1b0587c4"
+    },
+    "stderr": ""
+  },
+  "greedy-memory-evidence-parquet-protected": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-evidence-parquet-protected/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-evidence-parquet-protected/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_greedy.match_log_20261201T101210Z_000001.ndjson": "8f9ae21d6b8e2462afe59d663c69b167a63ac051bddc942a601fd5fb87f38e6c",
+      "scores.native_phase1_greedy.match_log_20261201T101210Z_000001.scoring_log.ndjson": "840d84b06ab328cd378efce857a02a63ea2a89e8e0c0158008ab328b84153671"
+    },
+    "stderr": ""
+  },
+  "greedy-memory-evidence-sqlite-full": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-evidence-sqlite-full/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-evidence-sqlite-full/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_greedy.match_log_20261201T101221Z_000001.ndjson": "b65dc7bdb7b09a10b259a7263cdad20536728bc63cb29ab3ce829c94c0facbfb",
+      "scores.native_phase1_greedy.match_log_20261201T101221Z_000001.scoring_log.ndjson": "46a81d33197da12b57979bff1da751ad12c4f5981df1cf12f5cadf8e15f79824"
+    },
+    "stderr": ""
+  },
+  "greedy-memory-evidence-sqlite-limit": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-evidence-sqlite-limit/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-evidence-sqlite-limit/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_greedy.match_log_20261201T101232Z_000001.ndjson": "ae5d7a60a62fd89bd3d8d8176cc9160845a2d2607070ae3eda0b8d45e2a0b9ba",
+      "scores.native_phase1_greedy.match_log_20261201T101232Z_000001.scoring_log.ndjson": "99a885be8e5152343a80629d1509737c1f15eb05b099722ad1ab5df14e55019b"
+    },
+    "stderr": ""
+  },
+  "greedy-memory-evidence-sqlite-protected": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-evidence-sqlite-protected/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-evidence-sqlite-protected/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_greedy.match_log_20261201T101244Z_000001.ndjson": "179e1c9f5fed591a5a978319c31d5ac0095a7d0e078482458262bdf4a7c592f3",
+      "scores.native_phase1_greedy.match_log_20261201T101244Z_000001.scoring_log.ndjson": "840d84b06ab328cd378efce857a02a63ea2a89e8e0c0158008ab328b84153671"
+    },
+    "stderr": ""
+  },
+  "greedy-memory-plain-combined-full": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-plain-combined-full/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-plain-combined-full/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_greedy.match_log_20261201T101043Z_000001.ndjson": "8d6e0f0956d9a6260a469387024bdda55d8ca484ba067c81862a0b576040e6d6"
+    },
+    "stderr": ""
+  },
+  "greedy-memory-plain-combined-limit": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-plain-combined-limit/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-plain-combined-limit/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_greedy.match_log_20261201T101054Z_000001.ndjson": "c91fb0c39cfedd0208c19ef054836e996d748b636135aba25f35b6feaf25d69c"
+    },
+    "stderr": ""
+  },
+  "greedy-memory-plain-combined-protected": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-plain-combined-protected/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-plain-combined-protected/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_greedy.match_log_20261201T101107Z_000001.ndjson": "b17db26c1933fc76f182704ca4a8a58a3b934ca26a985952c521d609ee2f76c1"
+    },
+    "stderr": ""
+  },
+  "greedy-memory-plain-csv-full": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-plain-csv-full/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-plain-csv-full/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_greedy.match_log_20261201T100855Z_000001.ndjson": "ea13eb314ef26f15f99b44149ce3e5727ca7c89150315caea6af6b70d4050c9c"
+    },
+    "stderr": ""
+  },
+  "greedy-memory-plain-csv-limit": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-plain-csv-limit/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-plain-csv-limit/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_greedy.match_log_20261201T100906Z_000001.ndjson": "7cc70d3e6a0b9564b4d9b532b59932e899f63e3fab7c9d1b2abb65175963e3c3"
+    },
+    "stderr": ""
+  },
+  "greedy-memory-plain-csv-protected": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-plain-csv-protected/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-plain-csv-protected/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_greedy.match_log_20261201T100918Z_000001.ndjson": "10d56df3483813ca11dd189ba002c2d4aa2d90310315c4ea95e92b64bbfd9280"
+    },
+    "stderr": ""
+  },
+  "greedy-memory-plain-parquet-full": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-plain-parquet-full/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-plain-parquet-full/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_greedy.match_log_20261201T100930Z_000001.ndjson": "b144b995eeeb59c553cff54431a32dca1a6cfdcd74169f3bf78565199877ee73"
+    },
+    "stderr": ""
+  },
+  "greedy-memory-plain-parquet-limit": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-plain-parquet-limit/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-plain-parquet-limit/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_greedy.match_log_20261201T100943Z_000001.ndjson": "291278481674bfd868a73ee337807e355927aa11c559bd14b24a899e5660d3d8"
+    },
+    "stderr": ""
+  },
+  "greedy-memory-plain-parquet-protected": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-plain-parquet-protected/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-plain-parquet-protected/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_greedy.match_log_20261201T100956Z_000001.ndjson": "3253557195ef54f8dde5af4779477c0659c35cb60e190fb34acdffce1236ad79"
+    },
+    "stderr": ""
+  },
+  "greedy-memory-plain-sqlite-full": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-plain-sqlite-full/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-plain-sqlite-full/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_greedy.match_log_20261201T101008Z_000001.ndjson": "7d9734520d9d9b7e966135e8c1607a49cbe8ad755ee3898bc8504e503d27dc58"
+    },
+    "stderr": ""
+  },
+  "greedy-memory-plain-sqlite-limit": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-plain-sqlite-limit/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-plain-sqlite-limit/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_greedy.match_log_20261201T101020Z_000001.ndjson": "ceea87d2e0e6197b3f4a3f2254309e4d2b9be1de8e848aad5138e3761d84e4c5"
+    },
+    "stderr": ""
+  },
+  "greedy-memory-plain-sqlite-protected": {
+    "argv": [
+      "/tmp/melder-phase2-target-output-corrected/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-plain-sqlite-protected/baseline-replay.yaml",
+      "-o",
+      "/tmp/melder-phase2-4huhokcz/greedy-memory-plain-sqlite-protected/baseline-replay/csv"
+    ],
+    "differences": {},
+    "exit": 0,
+    "log_hashes": {
+      "native_phase1_greedy.match_log_20261201T101031Z_000001.ndjson": "06f2d09255da33f167807bbc982cb9145f16b4c6d8bffbc62b4de0c527343d94"
+    },
+    "stderr": ""
+  }
+}

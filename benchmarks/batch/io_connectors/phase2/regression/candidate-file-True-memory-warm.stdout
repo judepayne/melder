@@ -1,0 +1,5 @@
+[2m2026-12-01T10:46:42.122056Z[0m [32m INFO[0m loaded combined index from cache, source unchanged [3mside[0m[2m=[0m"A" [3mvecs[0m[2m=[0m1000 [3melapsed_ms[0m[2m=[0m"2.9"
+[2m2026-12-01T10:46:42.126952Z[0m [32m INFO[0m loaded combined index from cache, source unchanged [3mside[0m[2m=[0m"B" [3mvecs[0m[2m=[0m1000 [3melapsed_ms[0m[2m=[0m"2.8"
+[2m2026-12-01T10:46:42.127112Z[0m [32m INFO[0m WAL opened for writing [3mpath[0m[2m=[0m/tmp/melder-phase2-regression-ynz8imzu/candidate-file-True-memory/warm/csv/phase2_regression.graph.match_log_20261201T104642Z_000001.ndjson
+[2m2026-12-01T10:46:42.127212Z[0m [32m INFO[0m scoring log opened [3mpath[0m[2m=[0m/tmp/melder-phase2-regression-ynz8imzu/candidate-file-True-memory/warm/csv/scores.phase2_regression.graph.match_log_20261201T104642Z_000001.scoring_log.ndjson [3mzstd[0m[2m=[0mfalse
+[2m2026-12-01T10:46:42.173213Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m1000 [3mtotal[0m[2m=[0m1000 [3mrate[0m[2m=[0m"27234" [3meta_s[0m[2m=[0m"0"

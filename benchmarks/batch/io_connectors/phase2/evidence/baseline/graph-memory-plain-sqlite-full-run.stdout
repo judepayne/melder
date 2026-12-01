@@ -1,0 +1,22 @@
+[2m2026-12-01T10:05:40.784469Z[0m [32m INFO[0m WAL opened for writing [3mpath[0m[2m=[0m./native_phase1_graph.graph.match_log_20261201T100540Z_000001.ndjson
+[2m2026-12-01T10:05:40.790250Z[0m [32m INFO[0m BM25 index build complete [3ma_records[0m[2m=[0m4 [3melapsed_ms[0m[2m=[0m"0.1"
+[2m2026-12-01T10:05:40.790520Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m4 [3mtotal[0m[2m=[0m4 [3mrate[0m[2m=[0m"15873" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T10:05:40.815219Z[0m [32m INFO[0m SQLite DB written [3mpath[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/graph-memory-plain-sqlite-full/output.sqlite [3ma_records[0m[2m=[0m4 [3mb_records[0m[2m=[0m4 [3mrelationships[0m[2m=[0m3
+
+Batch matching complete:
+  Total B records: 4
+  Skipped (crossmap): 0
+  Auto-matched: 2
+  Review:       1
+  No match:     1
+  Batch assignment: graph (approximate)
+  Groups: 2 exact · 0 approximate · largest: 2 records
+  Retained edges: 2 · fixed pairs: 0
+  Graph solver time: 0.000116s
+  Result: optimal over all retained eligible pairs.
+  Scoring time: 0.0s
+  Total elapsed:0.0s
+  Throughput:   10777 records/sec
+
+Output files:
+  database:      /tmp/melder-phase2-ykrt4f3z/graph-memory-plain-sqlite-full/output.sqlite

@@ -1,0 +1,1 @@
+Config error: invalid value for match_fields: embedding match fields are not supported with batch.db_path (SQLite batch has no embedding index); use memory batch mode

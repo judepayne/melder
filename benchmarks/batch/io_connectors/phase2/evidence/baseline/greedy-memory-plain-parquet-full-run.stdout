@@ -1,0 +1,20 @@
+[2m2026-12-01T10:09:30.825067Z[0m [32m INFO[0m WAL opened for writing [3mpath[0m[2m=[0m./native_phase1_greedy.match_log_20261201T100930Z_000001.ndjson
+[2m2026-12-01T10:09:30.825179Z[0m [32m INFO[0m BM25 index build complete [3ma_records[0m[2m=[0m4 [3melapsed_ms[0m[2m=[0m"0.0"
+[2m2026-12-01T10:09:30.825348Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m4 [3mtotal[0m[2m=[0m4 [3mrate[0m[2m=[0m"24781" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T10:09:30.830147Z[0m [32m INFO[0m batch match log written [3mpath[0m[2m=[0m./native_phase1_greedy.match_log_20261201T100930Z_000001.ndjson
+[2m2026-12-01T10:09:30.830340Z[0m [32m INFO[0m WAL replayed [3mevents[0m[2m=[0m12 [3mpath[0m[2m=[0m./native_phase1_greedy.match_log_20261201T100930Z_000001.ndjson
+[2m2026-12-01T10:09:30.832157Z[0m [32m INFO[0m Parquet output written [3mrelationships[0m[2m=[0m3 [3munmatched[0m[2m=[0m1 [3mfield_scores[0m[2m=[0m0 [3mdir[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/greedy-memory-plain-parquet-full/parquet
+
+Batch matching complete:
+  Total B records: 4
+  Skipped (crossmap): 0
+  Auto-matched: 2
+  Review:       1
+  No match:     1
+  Scoring time: 0.0s
+  Total elapsed:0.0s
+  Throughput:   15219 records/sec
+
+Output files:
+  relationships: /tmp/melder-phase2-ykrt4f3z/greedy-memory-plain-parquet-full/parquet/relationships.parquet (3 rows)
+  unmatched:     /tmp/melder-phase2-ykrt4f3z/greedy-memory-plain-parquet-full/parquet/unmatched.parquet (1 rows)

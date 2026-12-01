@@ -1,0 +1,25 @@
+[2m2026-12-01T10:34:35.067085Z[0m [32m INFO[0m WAL opened for writing [3mpath[0m[2m=[0m/tmp/melder-phase2-w53ajqu_/graph-memory-plain-combined-full/csv/native_phase1_graph.graph.match_log_20261201T103435Z_000001.ndjson
+[2m2026-12-01T10:34:35.072704Z[0m [32m INFO[0m BM25 index build complete [3ma_records[0m[2m=[0m4 [3melapsed_ms[0m[2m=[0m"0.0"
+[2m2026-12-01T10:34:35.072848Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m4 [3mtotal[0m[2m=[0m4 [3mrate[0m[2m=[0m"29851" [3meta_s[0m[2m=[0m"0"
+
+Batch matching complete:
+  Total B records: 4
+  Skipped (crossmap): 0
+  Auto-matched: 2
+  Review:       1
+  No match:     1
+  Batch assignment: graph (approximate)
+  Groups: 2 exact · 0 approximate · largest: 2 records
+  Retained edges: 2 · fixed pairs: 0
+  Graph solver time: 0.000037s
+  Result: optimal over all retained eligible pairs.
+  Scoring time: 0.0s
+  Total elapsed:0.0s
+  Throughput:   24660 records/sec
+
+Output files:
+  relationships: /tmp/melder-phase2-w53ajqu_/graph-memory-plain-combined-full/csv/relationships.csv (3 rows)
+  unmatched:     /tmp/melder-phase2-w53ajqu_/graph-memory-plain-combined-full/csv/unmatched.csv (1 rows)
+  relationships: /tmp/melder-phase2-w53ajqu_/graph-memory-plain-combined-full/parquet/relationships.parquet (3 rows)
+  unmatched:     /tmp/melder-phase2-w53ajqu_/graph-memory-plain-combined-full/parquet/unmatched.parquet (1 rows)
+  database:      /tmp/melder-phase2-w53ajqu_/graph-memory-plain-combined-full/output.sqlite

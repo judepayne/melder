@@ -1,0 +1,5 @@
+Initializing encoder pool (model=all-MiniLM-L6-v2, pool_size=4, device=cpu)...
+Encoder ready (dim=384), took 10.7s
+Loaded 1000 B records in 0.0s
+Batch graph log: /tmp/melder-phase2-regression-ynz8imzu/candidate-file-True-memory/cold/csv/phase2_regression.graph.match_log_20261201T104641Z_000001.ndjson
+Batch job failed: foreign key mismatch - "field_scores" referencing "candidate_edges"

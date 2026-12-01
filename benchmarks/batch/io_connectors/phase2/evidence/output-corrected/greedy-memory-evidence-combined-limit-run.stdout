@@ -1,0 +1,22 @@
+[2m2026-12-01T11:22:38.917010Z[0m [32m INFO[0m WAL opened for writing [3mpath[0m[2m=[0m/tmp/melder-phase2-4huhokcz/greedy-memory-evidence-combined-limit/csv/native_phase1_greedy.match_log_20261201T112238Z_000001.ndjson
+[2m2026-12-01T11:22:38.917228Z[0m [32m INFO[0m scoring log opened [3mpath[0m[2m=[0m/tmp/melder-phase2-4huhokcz/greedy-memory-evidence-combined-limit/csv/scores.native_phase1_greedy.match_log_20261201T112238Z_000001.scoring_log.ndjson [3mzstd[0m[2m=[0mfalse
+[2m2026-12-01T11:22:38.917303Z[0m [32m INFO[0m BM25 index build complete [3ma_records[0m[2m=[0m4 [3melapsed_ms[0m[2m=[0m"0.0"
+[2m2026-12-01T11:22:38.917411Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m1 [3mtotal[0m[2m=[0m1 [3mrate[0m[2m=[0m"9693" [3meta_s[0m[2m=[0m"0"
+[2m2026-12-01T11:22:38.922180Z[0m [32m INFO[0m batch match log written [3mpath[0m[2m=[0m/tmp/melder-phase2-4huhokcz/greedy-memory-evidence-combined-limit/csv/native_phase1_greedy.match_log_20261201T112238Z_000001.ndjson
+
+Batch matching complete:
+  Total B records: 1
+  Skipped (crossmap): 0
+  Auto-matched: 0
+  Review:       1
+  No match:     0
+  Scoring time: 0.0s
+  Total elapsed:0.0s
+  Throughput:   5814 records/sec
+
+Output files:
+  relationships: /tmp/melder-phase2-4huhokcz/greedy-memory-evidence-combined-limit/csv/relationships.csv (1 rows)
+  unmatched:     /tmp/melder-phase2-4huhokcz/greedy-memory-evidence-combined-limit/csv/unmatched.csv (0 rows)
+  relationships: /tmp/melder-phase2-4huhokcz/greedy-memory-evidence-combined-limit/parquet/relationships.parquet (1 rows)
+  unmatched:     /tmp/melder-phase2-4huhokcz/greedy-memory-evidence-combined-limit/parquet/unmatched.parquet (0 rows)
+  database:      /tmp/melder-phase2-4huhokcz/greedy-memory-evidence-combined-limit/output.sqlite

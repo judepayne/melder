@@ -917,6 +917,261 @@ fn empty_and_isolated_queries_publish_empty_evidence() -> TestResult {
     Ok(())
 }
 
+// Baseline compatibility gates for final/REPORT.md discrepancies 2–4.
+// Accumulate failures so every strategy/backend is exercised even during regressions.
+fn baseline_check<T: std::fmt::Debug + PartialEq>(
+    failures: &mut Vec<String>,
+    context: &str,
+    actual: T,
+    expected: T,
+) {
+    if actual != expected {
+        failures.push(format!("{context}: expected {expected:?}, got {actual:?}"));
+    }
+}
+
+#[test]
+fn baseline_plain_sqlite_tables_and_views() -> TestResult {
+    let mut failures = Vec::new();
+    for strategy in ["graph", "greedy"] {
+        for sqlite in [false, true] {
+            let mut fixture = Fixture::new(sqlite, json!({"strategy": strategy}))?;
+            fixture.config["scoring_log"]["enabled"] = json!(false);
+            fixture.run(1)?;
+            // Memory has replayable WAL; scratch intentionally has no export path.
+            for phase in ["run", "replay"] {
+                if phase == "replay" {
+                    if sqlite {
+                        continue;
+                    }
+                    fixture.config["output"]["db_path"] = json!(fixture.path("replay.db"));
+                    assert_success(&fixture.export("replay")?);
+                }
+                let db = rusqlite::Connection::open(fixture.path(if phase == "run" {
+                    "output.db"
+                } else {
+                    "replay.db"
+                }))?;
+                let tables = db
+                    .prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name")?
+                    .query_map([], |r| r.get::<_, String>(0))?
+                    .collect::<Result<Vec<_>, _>>()?;
+                baseline_check(
+                    &mut failures,
+                    &format!("{strategy} scratch={sqlite} {phase} tables"),
+                    tables,
+                    [
+                        "a_records",
+                        "b_records",
+                        "field_scores",
+                        "metadata",
+                        "relationships",
+                    ]
+                    .map(str::to_owned)
+                    .to_vec(),
+                );
+                for view in ["unmatched_a", "unmatched_b"] {
+                    let kind: Option<String> = db
+                        .query_row(
+                            "SELECT type FROM sqlite_master WHERE name=?1",
+                            [view],
+                            |r| r.get(0),
+                        )
+                        .ok();
+                    baseline_check(
+                        &mut failures,
+                        &format!("{strategy} scratch={sqlite} {phase} {view}"),
+                        kind,
+                        Some("view".to_owned()),
+                    );
+                }
+            }
+        }
+    }
+    assert!(failures.is_empty(), "{}", failures.join("\n"));
+    Ok(())
+}
+
+#[test]
+fn baseline_log_off_selected_field_scores_and_metadata() -> TestResult {
+    let mut failures = Vec::new();
+    for strategy in ["graph", "greedy"] {
+        for sqlite in [false, true] {
+            let mut fixture = Fixture::new(sqlite, json!({"strategy": strategy}))?;
+            fixture.config["scoring_log"]["enabled"] = json!(false);
+            fixture.run(1)?;
+            for phase in ["run", "replay"] {
+                if phase == "replay" {
+                    if sqlite {
+                        continue;
+                    }
+                    fixture.config["output"]["db_path"] = json!(fixture.path("replay.db"));
+                    assert_success(&fixture.export("replay")?);
+                }
+                let db = rusqlite::Connection::open(fixture.path(if phase == "run" {
+                    "output.db"
+                } else {
+                    "replay.db"
+                }))?;
+                let count: usize =
+                    db.query_row("SELECT count(*) FROM field_scores", [], |r| r.get(0))?;
+                let enabled: String = db.query_row(
+                    "SELECT value FROM metadata WHERE key='scoring_log_enabled'",
+                    [],
+                    |r| r.get(0),
+                )?;
+                let context = format!("{strategy} scratch={sqlite} {phase}");
+                // Baseline scratch preserves selected-pair detail even with WAL scoring off;
+                // memory run/replay do not. This is intentionally not backend equality.
+                baseline_check(
+                    &mut failures,
+                    &format!("{context} field score rows"),
+                    count,
+                    if sqlite { 4 } else { 0 },
+                );
+                baseline_check(
+                    &mut failures,
+                    &format!("{context} scoring_log_enabled"),
+                    enabled,
+                    sqlite.to_string(),
+                );
+                let orphan: usize = db.query_row("SELECT count(*) FROM field_scores f LEFT JOIN relationships r USING(a_id,b_id) WHERE r.a_id IS NULL", [], |r| r.get(0))?;
+                baseline_check(
+                    &mut failures,
+                    &format!("{context} non-selected field scores"),
+                    orphan,
+                    0,
+                );
+            }
+        }
+    }
+    assert!(failures.is_empty(), "{}", failures.join("\n"));
+    Ok(())
+}
+
+#[test]
+fn absent_protected_b_endpoint_is_delivered_once_and_reported() -> TestResult {
+    for sqlite in [false, true] {
+        for strategy in ["graph", "greedy"] {
+            let fixture = Fixture::new(sqlite, json!({"strategy": strategy}))?;
+            // The protected B endpoint is deliberately absent from the input.
+            // Phase 2 must enumerate CrossMap membership, not just stored B IDs.
+            fs::write(fixture.path("crossmap.csv"), "aid,bid\na2,b_missing\n")?;
+            fs::write(fixture.path("b.csv"), "bid,name,text\nb1,aaaa,shared\n")?;
+            let output = fixture.run(1)?;
+            let context = format!("{strategy} scratch={sqlite}");
+            let pairs = expected(&[("a1", "b1"), ("a2", "b_missing")]);
+            assert_eq!(
+                fixture.pairs()?,
+                pairs,
+                "{context}: preserve final CrossMap"
+            );
+            // Scratch/greedy keeps its historical scored-result CSV projection:
+            // protected-only links are omitted there, but must still reach the
+            // persistent SQLite sink and remain in the saved CrossMap.
+            let csv_expected = if sqlite && strategy == "greedy" {
+                expected(&[("a1", "b1")])
+            } else {
+                pairs.clone()
+            };
+            assert_eq!(
+                csv_pairs(&fixture.path("out/relationships.csv"), true)?,
+                csv_expected,
+                "{context}: accepted CSV projection"
+            );
+            assert_eq!(
+                db_pairs(&fixture.path("output.db"))?,
+                pairs,
+                "{context}: deliver all accepted persistent SQLite pairs"
+            );
+
+            let rows = csv_rows(&fixture.path("out/relationships.csv"))?;
+            assert_eq!(
+                rows.len(),
+                csv_expected.len(),
+                "{context}: no duplicate CSV relationships"
+            );
+            let protected: Vec<_> = rows.iter().filter(|r| r["bid"] == "b_missing").collect();
+            assert_eq!(
+                protected.len(),
+                usize::from(!(sqlite && strategy == "greedy")),
+                "{context}: absent endpoint follows CSV projection exactly once"
+            );
+            if let Some(row) = protected.first() {
+                assert_eq!(row["aid"], "a2", "{context}: preserve protected A");
+            }
+            let db = rusqlite::Connection::open(fixture.path("output.db"))?;
+            // Persistent SQLite historically projects losing shortlist rows as
+            // review relationships too; compare accepted rows, not that legacy
+            // evidence projection, with the CSV delivery report.
+            let count: usize = db.query_row(
+                "SELECT count(*) FROM relationships WHERE relationship_type='match'",
+                [],
+                |r| r.get(0),
+            )?;
+            assert_eq!(
+                count,
+                pairs.len(),
+                "{context}: persistent SQLite accepted row count"
+            );
+            let duplicates: usize = db.query_row(
+                "SELECT count(*) FROM (SELECT a_id,b_id FROM relationships GROUP BY a_id,b_id HAVING count(*) > 1)",
+                [], |r| r.get(0),
+            )?;
+            assert_eq!(
+                duplicates, 0,
+                "{context}: no duplicate persistent SQLite relationships"
+            );
+            let stdout = String::from_utf8_lossy(&output.stdout);
+            let report = stdout
+                .lines()
+                .find(|line| line.trim_start().starts_with("relationships:"))
+                .ok_or("missing relationships output report")?;
+            assert!(
+                report.ends_with(&format!("({} rows)", rows.len())),
+                "{context}: reported rows must equal delivered rows: {stdout}"
+            );
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn baseline_protected_pair_reason_run_and_replay() -> TestResult {
+    // diagnosis.json's baseline SQLite relationships use `crossmap` (not NULL)
+    // for protected links, with NULL score/rank. Pin that oracle, not the
+    // regressed run's empty reason described in REPORT.md #4.
+    let mut failures = Vec::new();
+    for strategy in ["graph", "greedy"] {
+        let mut fixture = Fixture::new(false, json!({"strategy": strategy}))?;
+        fixture.config["scoring_log"]["enabled"] = json!(false);
+        fs::write(fixture.path("crossmap.csv"), "aid,bid\na1,b1\n")?;
+        fixture.run(1)?;
+        for phase in ["run", "replay"] {
+            if phase == "replay" {
+                fixture.config["output"]["db_path"] = json!(fixture.path("replay.db"));
+                assert_success(&fixture.export("replay")?);
+            }
+            let db = rusqlite::Connection::open(fixture.path(if phase == "run" {
+                "output.db"
+            } else {
+                "replay.db"
+            }))?;
+            let row: (Option<f64>, Option<i64>, String) = db.query_row(
+                "SELECT score,rank,coalesce(reason,'') FROM relationships WHERE a_id='a1' AND b_id='b1'", [],
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?;
+            baseline_check(
+                &mut failures,
+                &format!("{strategy} {phase} protected metadata"),
+                row,
+                (None, None, "crossmap".to_owned()),
+            );
+        }
+    }
+    assert!(failures.is_empty(), "{}", failures.join("\n"));
+    Ok(())
+}
+
 #[test]
 fn field_score_companions_follow_batch_opt_in() -> TestResult {
     for sqlite in [false, true] {

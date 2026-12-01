@@ -126,6 +126,20 @@ pub fn stream_jsonl(
     chunk_size: usize,
     callback: &mut dyn FnMut(Vec<(String, Record)>),
 ) -> Result<usize, DataError> {
+    try_stream_jsonl(path, id_field, required_fields, chunk_size, &mut |rows| {
+        callback(rows);
+        Ok(())
+    })
+}
+
+/// Stream chunks, stopping immediately on a consumer error.
+pub fn try_stream_jsonl(
+    path: &Path,
+    id_field: &str,
+    required_fields: &[String],
+    chunk_size: usize,
+    callback: &mut dyn FnMut(Vec<(String, Record)>) -> Result<(), DataError>,
+) -> Result<usize, DataError> {
     if !path.exists() {
         return Err(DataError::NotFound {
             path: path.display().to_string(),
@@ -205,13 +219,13 @@ pub fn stream_jsonl(
         total += 1;
 
         if chunk.len() >= chunk_size {
-            callback(std::mem::take(&mut chunk));
+            callback(std::mem::take(&mut chunk))?;
             chunk = Vec::with_capacity(chunk_size);
         }
     }
 
     if !chunk.is_empty() {
-        callback(chunk);
+        callback(chunk)?;
     }
 
     Ok(total)

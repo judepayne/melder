@@ -1,0 +1,4 @@
+[2m2026-12-01T10:36:40.979467Z[0m [32m INFO[0m WAL opened for writing [3mpath[0m[2m=[0m/tmp/melder-phase2-w53ajqu_/graph-memory-evidence-combined-limit/csv/native_phase1_graph.graph.match_log_20261201T103640Z_000001.ndjson
+[2m2026-12-01T10:36:40.979609Z[0m [32m INFO[0m scoring log opened [3mpath[0m[2m=[0m/tmp/melder-phase2-w53ajqu_/graph-memory-evidence-combined-limit/csv/scores.native_phase1_graph.graph.match_log_20261201T103640Z_000001.scoring_log.ndjson [3mzstd[0m[2m=[0mfalse
+[2m2026-12-01T10:36:40.985491Z[0m [32m INFO[0m BM25 index build complete [3ma_records[0m[2m=[0m4 [3melapsed_ms[0m[2m=[0m"0.1"
+[2m2026-12-01T10:36:40.985650Z[0m [32m INFO[0m scoring progress [3mdone[0m[2m=[0m1 [3mtotal[0m[2m=[0m1 [3mrate[0m[2m=[0m"7057" [3meta_s[0m[2m=[0m"0"

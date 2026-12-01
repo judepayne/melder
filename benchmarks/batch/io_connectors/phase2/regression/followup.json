@@ -1,0 +1,54 @@
+[
+  {
+    "key": "baseline-export",
+    "argv": [
+      "/tmp/melder-phase2-target-baseline/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-regression-ynz8imzu/baseline-file-False-memory/followup.yaml",
+      "-o",
+      "/tmp/melder-phase2-regression-ynz8imzu/baseline-file-False-memory/export/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-regression-ynz8imzu/baseline-file-False-memory",
+    "exit": 0,
+    "seconds": 0.19732687500072643
+  },
+  {
+    "key": "baseline-embedding-csv-parquet",
+    "argv": [
+      "/tmp/melder-phase2-target-baseline/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-regression-ynz8imzu/baseline-file-True-memory/followup.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-regression-ynz8imzu/baseline-file-True-memory",
+    "exit": 0,
+    "seconds": 0.6966429999883985
+  },
+  {
+    "key": "candidate-export",
+    "argv": [
+      "/tmp/melder-phase2-target-final/release/meld",
+      "export",
+      "-c",
+      "/tmp/melder-phase2-regression-ynz8imzu/candidate-file-False-memory/followup.yaml",
+      "-o",
+      "/tmp/melder-phase2-regression-ynz8imzu/candidate-file-False-memory/export/csv"
+    ],
+    "cwd": "/tmp/melder-phase2-regression-ynz8imzu/candidate-file-False-memory",
+    "exit": 0,
+    "seconds": 0.2107185409986414
+  },
+  {
+    "key": "candidate-embedding-csv-parquet",
+    "argv": [
+      "/tmp/melder-phase2-target-final/release/meld",
+      "run",
+      "-c",
+      "/tmp/melder-phase2-regression-ynz8imzu/candidate-file-True-memory/followup.yaml"
+    ],
+    "cwd": "/tmp/melder-phase2-regression-ynz8imzu/candidate-file-True-memory",
+    "exit": 0,
+    "seconds": 0.4410737089929171
+  }
+]

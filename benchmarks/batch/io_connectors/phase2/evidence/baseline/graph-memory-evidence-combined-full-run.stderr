@@ -1,0 +1,6 @@
+Initializing encoder pool (model=all-MiniLM-L6-v2, pool_size=1, device=cpu)...
+Encoder ready (dim=384), took 9.0s
+Loaded dataset A: 4 records in 0.0s
+State loaded in 9.0s (A: 4 records)
+Loaded 4 B records in 0.0s
+Batch graph log: /tmp/melder-phase2-ykrt4f3z/graph-memory-evidence-combined-full/csv/native_phase1_graph.graph.match_log_20261201T100826Z_000001.ndjson

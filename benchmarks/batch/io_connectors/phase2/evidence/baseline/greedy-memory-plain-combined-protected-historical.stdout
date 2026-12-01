@@ -1,0 +1,10 @@
+[2m2026-12-01T10:11:07.595821Z[0m [32m INFO[0m WAL replayed legacy file [3mevents[0m[2m=[0m12 [3mpath[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/greedy-memory-plain-combined-protected/history/native_phase1_greedy.match_log_20261201T101107Z_000001.ndjson
+[2m2026-12-01T10:11:07.595914Z[0m [32m INFO[0m WAL replayed legacy file [3mevents[0m[2m=[0m12 [3mpath[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/greedy-memory-plain-combined-protected/history/native_phase1_greedy.match_log_20261201T101107Z_000001.ndjson
+[2m2026-12-01T10:11:07.596296Z[0m [32m INFO[0m CSV output written [3mrelationships[0m[2m=[0m3 [3munmatched[0m[2m=[0m1 [3mfield_scores[0m[2m=[0m0 [3mdir[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/greedy-memory-plain-combined-protected/historical/csv
+[2m2026-12-01T10:11:07.596822Z[0m [32m INFO[0m Parquet output written [3mrelationships[0m[2m=[0m3 [3munmatched[0m[2m=[0m1 [3mfield_scores[0m[2m=[0m0 [3mdir[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/greedy-memory-plain-combined-protected/historical/parquet
+[2m2026-12-01T10:11:07.603676Z[0m [32m INFO[0m SQLite DB written [3mpath[0m[2m=[0m/tmp/melder-phase2-ykrt4f3z/greedy-memory-plain-combined-protected/historical/output.sqlite [3ma_records[0m[2m=[0m4 [3mb_records[0m[2m=[0m4 [3mrelationships[0m[2m=[0m3
+Export complete (build pipeline):
+  relationships.csv: 2 matches + 1 review
+  unmatched.csv:     1 records
+  database:          /tmp/melder-phase2-ykrt4f3z/greedy-memory-plain-combined-protected/historical/output.sqlite
+  elapsed:           0.0s

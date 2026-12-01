@@ -89,7 +89,7 @@ When a task mentions these features, start with the listed docs/code:
 - CLI utilities: `docs/cli-reference.md`, `src/cli/{validate,tune,cache,crossmap,export}.rs`.
 - Threshold tuning / accuracy diagnostics: `docs/accuracy-and-tuning.md`, `src/cli/tune.rs`.
 - Vector cache commands and invalidation: `docs/vector-caching.md`, `src/cli/cache.rs`, `src/vectordb/{manifest,texthash}.rs`.
-- Data formats and streaming: `docs/batch-mode.md#data-formats`, `src/data/`.
+- Data formats and streaming: `docs/batch-mode.md#data-formats`, `src/data/`. For batch integrations start at `docs/native-batch.md`, `src/batch/{io,native,files}.rs`, `src/data/source.rs` and `src/output/producer.rs`. Do not infer connector freshness from a script or config filename; keep file fingerprints and record-text checks distinct. A slow sink must backpressure delivery, not queue whole result tables.
 - Synonym/acronym matching: `docs/scoring.md#synonym`, `src/synonym/`.
 - Common ID fast path: `docs/configuration.md#datasets`, `src/config/derivation.rs`, `src/matching/pipeline.rs`.
 - Live admin flush/shutdown and WAL lifecycle: `docs/live-mode.md`, `docs/api-reference.md`, `src/state/match_log.rs`.

@@ -1,0 +1,6 @@
+SQLite batch mode: /private/tmp/melder-scaling-j1h3hqcu/evidence-off/scratch.sqlite (readers: 8, cache: 128MB/reader)
+Loaded crossmap: 1020 existing pairs
+Imported 1020 crossmap pairs into SQLite
+SCALING input 0.186322084
+SCALING matching 0.292914042
+SCALING output 0.176884083
