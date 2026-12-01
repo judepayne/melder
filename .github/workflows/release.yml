@@ -3,16 +3,59 @@ name: Release
 on:
   push:
     tags: ["v*.*.*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing unpublished stable tag to build (e.g. v0.1.6)
+        required: true
+        type: string
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: publish-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
 
 env:
   CARGO_TERM_COLOR: always
   RUST_BACKTRACE: 1
+  RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
 
 jobs:
+  source:
+    name: Verify release source
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      sha: ${{ steps.verify.outputs.sha }}
+    steps:
+      - name: Check stable tag syntax
+        shell: bash
+        run: '[[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]'
+      - uses: actions/checkout@v6
+        with:
+          ref: refs/tags/${{ env.RELEASE_TAG }}
+      - name: Refuse to replace a published release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name' > "$RUNNER_TEMP/releases"
+          if grep -Fxq "$RELEASE_TAG" "$RUNNER_TEMP/releases"; then
+            echo "Release $RELEASE_TAG already exists" >&2
+            exit 1
+          fi
+      - id: verify
+        name: Pin tagged commit and check package version
+        run: |
+          python -c 'import os,tomllib; assert "v" + tomllib.load(open("Cargo.toml","rb"))["package"]["version"] == os.environ["RELEASE_TAG"]'
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: source
+    permissions:
+      contents: read
     name: Build ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     strategy:
@@ -20,7 +63,7 @@ jobs:
       matrix:
         include:
           - name: macOS ARM
-            os: macos-14
+            os: macos-latest
             target: aarch64-apple-darwin
             binary: meld
             archive: tar.gz
@@ -42,6 +85,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.source.outputs.sha }}
 
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -60,7 +105,7 @@ jobs:
         if: matrix.archive == 'tar.gz'
         shell: bash
         run: |
-          ARCHIVE="meld-${{ github.ref_name }}-${{ matrix.target }}.tar.gz"
+          ARCHIVE="meld-${RELEASE_TAG}-${{ matrix.target }}.tar.gz"
           tar -czf "$ARCHIVE" -C "target/${{ matrix.target }}/release" "${{ matrix.binary }}"
           echo "ASSET=$ARCHIVE" >> "$GITHUB_ENV"
 
@@ -68,7 +113,7 @@ jobs:
         if: matrix.archive == 'zip'
         shell: pwsh
         run: |
-          $archive = "meld-${{ github.ref_name }}-${{ matrix.target }}.zip"
+          $archive = "meld-${env:RELEASE_TAG}-${{ matrix.target }}.zip"
           Compress-Archive `
             -Path "target\${{ matrix.target }}\release\${{ matrix.binary }}" `
             -DestinationPath $archive
@@ -105,6 +150,7 @@ jobs:
       - name: Create release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ env.RELEASE_TAG }}
           files: artifacts/*
           generate_release_notes: true
           fail_on_unmatched_files: true
