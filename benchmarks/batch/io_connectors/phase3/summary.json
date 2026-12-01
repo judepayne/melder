@@ -1,0 +1,116 @@
+{
+  "release_runs": 144,
+  "successful": 144,
+  "identity_passes": 144,
+  "paired_cells": 16,
+  "exact_table_differences": [
+    "n256-scratch0-e1-multi1-t0-python",
+    "n256-scratch0-e1-multi1-t0-compiled",
+    "n256-scratch0-e1-multi1-t1-compiled",
+    "n256-scratch0-e1-multi1-t1-python",
+    "n256-scratch0-e1-multi1-t1-file",
+    "n256-scratch0-e1-multi1-t2-file",
+    "n256-scratch0-e1-multi1-t2-python",
+    "n256-scratch0-e1-multi1-t2-compiled",
+    "n256-scratch1-e1-multi1-t0-python",
+    "n256-scratch1-e1-multi1-t0-compiled",
+    "n256-scratch1-e1-multi1-t1-compiled",
+    "n256-scratch1-e1-multi1-t1-python",
+    "n256-scratch1-e1-multi1-t1-file",
+    "n256-scratch1-e1-multi1-t2-file",
+    "n256-scratch1-e1-multi1-t2-python",
+    "n256-scratch1-e1-multi1-t2-compiled",
+    "n2048-scratch0-e1-multi1-t0-python",
+    "n2048-scratch0-e1-multi1-t0-compiled",
+    "n2048-scratch0-e1-multi1-t1-compiled",
+    "n2048-scratch0-e1-multi1-t1-python",
+    "n2048-scratch0-e1-multi1-t1-file",
+    "n2048-scratch0-e1-multi1-t2-file",
+    "n2048-scratch0-e1-multi1-t2-python",
+    "n2048-scratch0-e1-multi1-t2-compiled",
+    "n2048-scratch1-e1-multi1-t0-python",
+    "n2048-scratch1-e1-multi1-t0-compiled",
+    "n2048-scratch1-e1-multi1-t1-compiled",
+    "n2048-scratch1-e1-multi1-t1-python",
+    "n2048-scratch1-e1-multi1-t1-file",
+    "n2048-scratch1-e1-multi1-t2-file",
+    "n2048-scratch1-e1-multi1-t2-python",
+    "n2048-scratch1-e1-multi1-t2-compiled"
+  ],
+  "observed_batch_counts": {
+    "256": [
+      [
+        1,
+        256,
+        15360
+      ]
+    ],
+    "2048": [
+      [
+        4,
+        512,
+        30720
+      ]
+    ]
+  },
+  "rss_bytes_ranges": {
+    "parent_rss": [
+      18661376,
+      227770368
+    ],
+    "children_aggregate_rss": [
+      83279872,
+      251346944
+    ],
+    "simultaneous_tree_rss": [
+      104939520,
+      478871552
+    ]
+  },
+  "followups": [
+    {
+      "label": "packaged-smoke",
+      "exit": 0
+    },
+    {
+      "label": "native-fixture-rerun",
+      "exit": 0
+    },
+    {
+      "label": "source-exit",
+      "exit": 1,
+      "scratch": false,
+      "delivered_database_exists": false
+    },
+    {
+      "label": "sink-partial",
+      "exit": 1,
+      "scratch": false,
+      "delivered_database_exists": true,
+      "counts": {
+        "batches": 1,
+        "rows": 256,
+        "max_rows": 256,
+        "max_bytes": 15360
+      }
+    },
+    {
+      "label": "source-exit",
+      "exit": 1,
+      "scratch": true,
+      "delivered_database_exists": false
+    },
+    {
+      "label": "sink-partial",
+      "exit": 1,
+      "scratch": true,
+      "delivered_database_exists": true,
+      "counts": {
+        "batches": 1,
+        "rows": 256,
+        "max_rows": 256,
+        "max_bytes": 15360
+      }
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 
 ## v0.1.6 (unreleased)
 
+- Added batch subprocess source/sink connectors using version-1 Arrow IPC streams. Release archives enable `connector-ipc`; library defaults remain unchanged. CI gates extracted Linux, macOS and Windows archives with the Python SQLite source/sink example; this is not a claim of support for arbitrary database drivers or live/enroll connectors.
+
 - With batch scoring logging enabled, export every shortlisted pair’s rank, score and field breakdown to CSV, Parquet or SQLite on either storage backend. [Batch outputs](docs/batch-mode.md#sinks-and-scoring-evidence)
 
 - Made graph assignment the default for batch matching. Greedy remains available. [Batch docs](docs/batch-mode.md#choosing-pairs-with-the-graph-optimizer)

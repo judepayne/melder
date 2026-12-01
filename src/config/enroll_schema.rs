@@ -175,6 +175,7 @@ fn deserialize_dataset<'de, D: serde::Deserializer<'de>>(
 ) -> Result<DatasetConfig, D::Error> {
     let seed = EnrollDatasetConfig::deserialize(deserializer)?;
     Ok(DatasetConfig {
+        source: None,
         path: seed.path,
         id_field: seed.id_field,
         format: seed.format,
@@ -185,6 +186,7 @@ fn deserialize_dataset<'de, D: serde::Deserializer<'de>>(
 
 fn default_dataset() -> DatasetConfig {
     DatasetConfig {
+        source: None,
         path: String::new(),
         id_field: "id".into(),
         format: None,

@@ -204,10 +204,20 @@ pub struct DatasetsConfig {
     pub b: DatasetConfig,
 }
 
+/// Subprocess source using an argv vector (never a shell string).
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SourceConfig {
+    pub command: Vec<String>,
+}
+
 #[derive(Debug, Deserialize, Default)]
+#[serde(try_from = "DatasetWire")]
 pub struct DatasetConfig {
     #[serde(default)]
     pub path: String,
+    #[serde(default)]
+    pub source: Option<SourceConfig>,
     #[serde(default)]
     pub id_field: String,
     /// Optional shared identifier field (e.g. LEI). If set on one side,
@@ -221,6 +231,50 @@ pub struct DatasetConfig {
     /// For csv/jsonl; defaults to utf-8.
     #[serde(default)]
     pub encoding: Option<String>,
+}
+
+#[derive(Deserialize)]
+struct DatasetWire {
+    path: Option<String>,
+    source: Option<SourceConfig>,
+    #[serde(default)]
+    id_field: String,
+    common_id_field: Option<String>,
+    format: Option<String>,
+    encoding: Option<String>,
+}
+
+impl DatasetConfig {
+    /// Show the file path or a command placeholder without exposing argv or credentials.
+    pub fn binding_label(&self) -> &str {
+        if self.source.is_some() {
+            "<command>"
+        } else {
+            &self.path
+        }
+    }
+}
+
+impl TryFrom<DatasetWire> for DatasetConfig {
+    type Error = String;
+
+    fn try_from(wire: DatasetWire) -> Result<Self, Self::Error> {
+        if wire.source.is_some()
+            && (wire.path.is_some() || wire.format.is_some() || wire.encoding.is_some())
+        {
+            return Err(
+                "source conflicts with path, format, and encoding (including empty values)".into(),
+            );
+        }
+        Ok(Self {
+            path: wire.path.unwrap_or_default(),
+            source: wire.source,
+            id_field: wire.id_field,
+            common_id_field: wire.common_id_field,
+            format: wire.format,
+            encoding: wire.encoding,
+        })
+    }
 }
 
 #[derive(Debug, Deserialize, Default)]
@@ -420,6 +474,9 @@ pub struct ThresholdsConfig {
 
 #[derive(Debug, Deserialize, Default)]
 pub struct OutputConfig {
+    /// Additional subprocess destinations.
+    #[serde(default)]
+    pub sinks: Vec<SinkConfig>,
     /// Directory for CSV output files (relationships.csv, unmatched.csv).
     #[serde(default)]
     pub csv_dir_path: Option<String>,
@@ -432,6 +489,35 @@ pub struct OutputConfig {
     /// Reserved; currently does not remove the batch match log.
     #[serde(default)]
     pub cleanup_match_log: bool,
+}
+
+/// Subprocess output destination.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SinkConfig {
+    pub dataset: SinkDataset,
+    pub command: Vec<String>,
+}
+
+/// Logical subprocess output dataset.
+#[derive(Debug, Clone, Copy, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum SinkDataset {
+    Relationships,
+    Unmatched,
+    CandidateEdges,
+    FieldScores,
+}
+
+impl From<SinkDataset> for crate::batch::io::Dataset {
+    fn from(value: SinkDataset) -> Self {
+        match value {
+            SinkDataset::Relationships => Self::Relationships,
+            SinkDataset::Unmatched => Self::Unmatched,
+            SinkDataset::CandidateEdges => Self::CandidateEdges,
+            SinkDataset::FieldScores => Self::FieldScores,
+        }
+    }
 }
 
 /// Scoring log configuration.

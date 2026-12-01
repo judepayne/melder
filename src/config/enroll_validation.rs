@@ -16,6 +16,12 @@ const VALID_VECTOR_QUANTIZATIONS: &[&str] = &["f32", "f16", "bf16"];
 const VALID_VECTOR_INDEX_MODES: &[&str] = &["load", "mmap"];
 
 pub(super) fn validate_enroll(cfg: &EnrollJobConfig) -> Result<(), ConfigError> {
+    if cfg.dataset.source.is_some() || !cfg.output.sinks.is_empty() {
+        return Err(ConfigError::InvalidValue {
+            field: "source/output.sinks".into(),
+            message: "subprocess connectors are batch-only".into(),
+        });
+    }
     // An empty seed pool is valid.
     if !cfg.dataset.path.is_empty() {
         validate_dataset(&cfg.dataset, "dataset")?;

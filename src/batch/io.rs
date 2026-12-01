@@ -92,7 +92,7 @@ pub enum IoStage {
 /// First failure plus delivery state and secondary cleanup failures.
 #[derive(Debug, thiserror::Error)]
 #[error(
-    "batch I/O {stage:?} failed at {connector} (side={side:?}, dataset={dataset:?}): {message}"
+    "batch I/O {stage:?} failed at {connector} (side={side:?}, dataset={dataset:?}): {message}; finished={finished:?}, potentially_partial={potentially_partial:?}, cleanup failures={}", .cleanup.len()
 )]
 pub struct IoError {
     pub connector: Box<str>,
@@ -157,6 +157,23 @@ pub fn ingest_source(
     id_field: &str,
     mut insert: impl FnMut(String, Record) -> Result<(), String>,
 ) -> Result<(), IoError> {
+    ingest_source_chunks(source, side, id_field, |rows| {
+        for (id, record) in rows {
+            insert(id, record)?;
+        }
+        Ok(())
+    })
+    .map(|_| ())
+}
+
+/// Validate and deliver bounded, fallible chunks; close errors remain load errors.
+pub fn ingest_source_chunks(
+    source: &mut dyn BatchSource,
+    side: Side,
+    id_field: &str,
+    mut insert: impl FnMut(Vec<(String, Record)>) -> Result<(), String>,
+) -> Result<usize, IoError> {
+    let mut count = 0;
     let name = source.name().to_owned();
     let strict = source.policy() == SourcePolicy::Strict;
     let error = |stage, message| {
@@ -183,6 +200,7 @@ pub fn ingest_source(
                     "source batch exceeds limits".into(),
                 ));
             }
+            let mut rows = Vec::with_capacity(batch.len());
             for record in batch {
                 if strict
                     && (record.len() != fields.len() || record.keys().any(|k| !fields.contains(k)))
@@ -200,8 +218,11 @@ pub fn ingest_source(
                         }
                     })
                     .ok_or_else(|| error(IoStage::Validate, "missing or empty ID".into()))?;
-                insert(id, record).map_err(|e| error(IoStage::Insert, e))?;
+                rows.push((id, record));
             }
+            let len = rows.len();
+            insert(rows).map_err(|e| error(IoStage::Insert, e))?;
+            count += len;
         }
         Ok(())
     })();
@@ -212,7 +233,7 @@ pub fn ingest_source(
             Err(primary)
         }
         (Err(primary), _) => Err(primary),
-        (Ok(()), close) => close,
+        (Ok(()), close) => close.map(|()| count),
     }
 }
 

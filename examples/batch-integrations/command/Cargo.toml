@@ -1,0 +1,10 @@
+[package]
+name = "melder-arrow-command-example"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+arrow-ipc = "54"

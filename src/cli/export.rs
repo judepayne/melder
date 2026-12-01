@@ -37,6 +37,7 @@ pub fn cmd_export(config_path: &Path, out_dir: &Path) {
         },
     };
 
+    super::reject_connectors_or_exit(&cfg);
     if let Err(e) = crate::output::build::validate_live_output_path(&cfg) {
         eprintln!("Export failed: {e}");
         process::exit(1);

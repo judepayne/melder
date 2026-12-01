@@ -48,6 +48,9 @@ rayon = "1"
 # Parquet support (feature-flagged)
 parquet = { version = "54", optional = true, default-features = false, features = ["arrow", "snap"] }
 arrow = { version = "54", optional = true, default-features = false, features = ["prettyprint"] }
+arrow-ipc = { version = "54", optional = true }
+arrow-array = { version = "54", optional = true }
+arrow-schema = { version = "54", optional = true }
 
 # HNSW vector index (feature-flagged)
 # TEMPORARY: using forked repo with MAP_FAILED fix for Windows MSVC.
@@ -76,6 +79,7 @@ libc = "0.2"
 [features]
 default = ["usearch"]
 parquet-format = ["dep:parquet", "dep:arrow"]
+connector-ipc = ["dep:arrow-ipc", "dep:arrow-array", "dep:arrow-schema"]
 usearch = ["dep:usearch"]
 simd = ["dep:simsimd"]
 builtin-model = []

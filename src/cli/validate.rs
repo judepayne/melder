@@ -4,11 +4,12 @@ use std::path::Path;
 
 /// Validate a config file and print a summary.
 pub fn cmd_validate(config_path: &Path) {
-    let cfg = super::load_config_or_exit(config_path);
+    let cfg = super::load_batch_config_or_exit(config_path);
     println!("Config valid: job={:?}", cfg.job.name);
     println!(
         "  datasets: A={}, B={}",
-        cfg.datasets.a.path, cfg.datasets.b.path
+        cfg.datasets.a.binding_label(),
+        cfg.datasets.b.binding_label()
     );
     println!("  match_fields: {} fields", cfg.match_fields.len());
     println!(

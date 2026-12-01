@@ -1,6 +1,8 @@
 //! Batch matching engine: process all B records against A pool.
 
 pub mod assignment;
+#[cfg(feature = "connector-ipc")]
+pub mod connector;
 pub mod engine;
 pub mod files;
 pub mod io;

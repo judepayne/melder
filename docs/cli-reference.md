@@ -2,6 +2,10 @@
 
 # CLI Reference
 
+`meld run --config job.yaml` also supports argv-based Arrow IPC sources/sinks
+when built with `connector-ipc`; see [Batch integrations](batch-integrations.md)
+for runnable Python and compiled-command examples.
+
 On Windows, replace `meld` with `meld.exe` in all commands below.
 
 ## Installing the Binary on Your PATH

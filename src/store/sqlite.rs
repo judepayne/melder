@@ -996,6 +996,34 @@ impl SqliteStore {
             &mut dyn FnMut(Vec<(String, Record)>) -> Result<(), crate::error::DataError>,
         ) -> Result<usize, crate::error::DataError>,
     {
+        self.load_chunks(side, stream_fn, false)
+    }
+
+    /// Atomically ingest command rows, rejecting duplicate IDs instead of replacing them.
+    pub fn try_bulk_load_unique<F>(
+        &self,
+        side: Side,
+        stream_fn: F,
+    ) -> Result<usize, crate::error::DataError>
+    where
+        F: FnOnce(
+            &mut dyn FnMut(Vec<(String, Record)>) -> Result<(), crate::error::DataError>,
+        ) -> Result<usize, crate::error::DataError>,
+    {
+        self.load_chunks(side, stream_fn, true)
+    }
+
+    fn load_chunks<F>(
+        &self,
+        side: Side,
+        stream_fn: F,
+        unique: bool,
+    ) -> Result<usize, crate::error::DataError>
+    where
+        F: FnOnce(
+            &mut dyn FnMut(Vec<(String, Record)>) -> Result<(), crate::error::DataError>,
+        ) -> Result<usize, crate::error::DataError>,
+    {
         let conn = self.writer.lock().unwrap_or_else(|e| e.into_inner());
         let prefix = side_prefix(side);
 
@@ -1012,8 +1040,9 @@ impl SqliteStore {
             .collect();
         let placeholders: Vec<String> =
             (1..=columns.len() + 1).map(|i| format!("?{}", i)).collect();
+        let conflict = if unique { "" } else { " OR REPLACE" };
         let rec_sql = format!(
-            "INSERT OR REPLACE INTO {prefix}_records ({}) VALUES ({})",
+            "INSERT{conflict} INTO {prefix}_records ({}) VALUES ({})",
             col_names.join(", "),
             placeholders.join(", ")
         );
@@ -1182,6 +1211,55 @@ mod tests {
                 .expect("retry"),
             1,
             "transaction must be reusable"
+        );
+    }
+
+    #[test]
+    fn unique_bulk_load_duplicate_rolls_back_indexes_and_markers() {
+        let store = make_store();
+        let result = store.try_bulk_load_unique(Side::A, |insert| {
+            insert(vec![("001".into(), make_record(&[("country_a", "old")]))])?;
+            insert(vec![("001".into(), make_record(&[("country_a", "new")]))])?;
+            Ok(2)
+        });
+        assert!(result.is_err(), "duplicate across chunks must fail");
+        assert!(
+            store.ids(Side::A).expect("ids").is_empty(),
+            "rows rolled back"
+        );
+        assert_eq!(
+            store.unmatched_count(Side::A).expect("markers"),
+            0,
+            "markers rolled back"
+        );
+        {
+            let conn = store.writer.lock().unwrap_or_else(|e| e.into_inner());
+            let count: i64 = conn
+                .query_row("SELECT count(*) FROM a_blocking_keys", [], |r| r.get(0))
+                .expect("blocking rows");
+            assert_eq!(count, 0, "blocking rows rolled back");
+            let count: i64 = conn
+                .query_row(
+                    "SELECT count(*) FROM sqlite_master WHERE name = 'idx_a_blocking'",
+                    [],
+                    |r| r.get(0),
+                )
+                .expect("index");
+            assert_eq!(count, 1, "index drop rolled back");
+        }
+        assert_eq!(
+            store
+                .try_bulk_load_unique(Side::A, |insert| {
+                    insert(vec![("001".into(), make_record(&[("country_a", "new")]))])?;
+                    Ok(1)
+                })
+                .expect("retry"),
+            1,
+            "retry after rollback"
+        );
+        assert!(
+            store.is_unmatched(Side::A, "001").expect("marker"),
+            "successful load marks unmatched"
         );
     }
 

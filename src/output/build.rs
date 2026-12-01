@@ -402,7 +402,37 @@ pub fn build_batch_run_outputs(
     greedy: Option<&crate::config::Config>,
     policy: LegacyOutputPolicy,
 ) -> Result<BuildReport, Box<dyn std::error::Error>> {
-    stream_batch_outputs_with_best(
+    build_batch_run_outputs_with_sinks(
+        store,
+        crossmap,
+        result,
+        csv_dir,
+        parquet_dir,
+        db_path,
+        manifest,
+        evidence,
+        greedy,
+        policy,
+        Vec::new(),
+    )
+}
+
+/// Deliver built-in and subscribed outputs through one producer.
+#[allow(clippy::too_many_arguments)]
+pub fn build_batch_run_outputs_with_sinks<'a>(
+    store: &'a dyn RecordStore,
+    crossmap: &dyn CrossMapOps,
+    result: &BatchResult,
+    csv_dir: Option<&Path>,
+    parquet_dir: Option<&Path>,
+    db_path: Option<&Path>,
+    manifest: &OutputManifest,
+    evidence: Option<&Path>,
+    greedy: Option<&crate::config::Config>,
+    policy: LegacyOutputPolicy,
+    sinks: Vec<Box<dyn crate::batch::io::BatchSink + 'a>>,
+) -> Result<BuildReport, Box<dyn std::error::Error>> {
+    stream_batch_outputs_with_best_and_sinks(
         store,
         crossmap,
         result,
@@ -414,6 +444,7 @@ pub fn build_batch_run_outputs(
         greedy,
         &HashMap::new(),
         policy,
+        sinks,
     )
 }
 
@@ -457,6 +488,37 @@ fn stream_batch_outputs_with_best(
     greedy: Option<&crate::config::Config>,
     best_ids: &HashMap<String, String>,
     policy: LegacyOutputPolicy,
+) -> Result<BuildReport, Box<dyn std::error::Error>> {
+    stream_batch_outputs_with_best_and_sinks(
+        store,
+        crossmap,
+        result,
+        csv_dir,
+        parquet_dir,
+        db_path,
+        manifest,
+        evidence,
+        greedy,
+        best_ids,
+        policy,
+        Vec::new(),
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+fn stream_batch_outputs_with_best_and_sinks<'a>(
+    store: &'a dyn RecordStore,
+    crossmap: &dyn CrossMapOps,
+    result: &BatchResult,
+    csv_dir: Option<&Path>,
+    parquet_dir: Option<&Path>,
+    db_path: Option<&Path>,
+    manifest: &OutputManifest,
+    evidence: Option<&Path>,
+    greedy: Option<&crate::config::Config>,
+    best_ids: &HashMap<String, String>,
+    policy: LegacyOutputPolicy,
+    extra_sinks: Vec<Box<dyn crate::batch::io::BatchSink + 'a>>,
 ) -> Result<BuildReport, Box<dyn std::error::Error>> {
     use crate::batch::io::{BatchSink, Dispatcher};
     let start = Instant::now();
@@ -573,6 +635,7 @@ fn stream_batch_outputs_with_best(
             crossmap,
         }));
     }
+    sinks.extend(extra_sinks);
     let mut refs: Vec<&mut dyn BatchSink> = sinks
         .iter_mut()
         .map(|s| s.as_mut() as &mut dyn BatchSink)

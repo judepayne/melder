@@ -1,4 +1,8 @@
-# Native batch API (Phase 2)
+# Native batch API
+
+For subprocess Arrow IPC sources/sinks and runnable SQL examples, see
+[Batch integrations](batch-integrations.md). The standalone native consumer is
+`examples/batch-integrations/native/`.
 
 `melder::batch::{BatchJob, run_batch_with_io}` runs the existing shared batch
 engine with caller-owned synchronous `batch::io::{BatchSource, BatchSink}`
@@ -48,7 +52,8 @@ are rejected by `BatchJob::new`, not silently approximated. Existing dataset pat
 `Config` are ignored, not loaded or persisted by the native runner. To bind a file
 explicitly, supply `melder::data::FileBatchSource` on either side. Existing file-based
 `meld run` jobs continue to use their configured storage and persistence. External
-source and sink commands are not part of this phase.
+source and sink commands are configured through the CLI adapter rather than
+this caller-owned native API; see [Batch integrations](batch-integrations.md).
 
 Assignment completes before any sink begins. There is no durable match/scoring
 log in this initial slice. Delivery errors are returned with dispatcher partial

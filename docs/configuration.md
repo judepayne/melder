@@ -2,6 +2,13 @@
 
 # Configuration Reference
 
+Batch subprocess bindings (`connector-ipc`): use `datasets.a.source.command`
+and `datasets.b.source.command` as nonempty argv arrays instead of `path`.
+Use `output.sinks: [{dataset: relationships, command: [...]}]` for additional
+outputs. Dataset values are `relationships`, `unmatched`, `candidate_edges`,
+and `field_scores`; the last two require `scoring_log.enabled`.
+See [Batch integrations](batch-integrations.md) for the protocol and complete runnable example.
+
 All behaviour is driven by a single YAML config file. This page describes every config section. Optional fields are noted with their defaults. Fields without a default annotation are required.
 
 For detailed descriptions of each scoring method including worked examples, see [Scoring Methods](scoring.md).

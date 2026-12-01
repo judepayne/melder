@@ -4,6 +4,10 @@ The [changelog](CHANGELOG.md) says what shipped; this log explains why. Keep IDs
 
 ## 0.1.6 (unreleased) — accepted decisions
 
+### D-013 — Ship batch IPC connectors without adding Arrow to library defaults
+
+Enable `connector-ipc` in all distributed Linux, macOS and Windows archives, independently of `parquet-format`. Keep both optional for native library consumers. The batch subprocess protocol is version 1; it does not extend live/enroll inputs or promise support for arbitrary connector drivers. Gate release upload on extracting the archive and running the Python SQLite source/sink example against that binary, from an isolated working directory without model downloads. This adds Python/PyArrow to acceptance tooling, not the deployed Rust binary's runtime requirements. CI also tests default/minimal, IPC-only, Parquet-only and combined feature builds; existing regression jobs remain in place.
+
 ### D-001 — Search the whole BM25 index directly when batch blocking is off
 
 With no blocking rule, every reference record is eligible. Search the index directly instead of rebuilding the same list of eligible IDs for every query. The results stay the same; only the redundant work goes away.

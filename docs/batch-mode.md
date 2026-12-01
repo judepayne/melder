@@ -2,6 +2,9 @@
 
 # Batch Mode
 
+For incremental SQL/custom sources and transactional Arrow subprocess sinks,
+see [Batch integrations](batch-integrations.md), including a packaged-binary smoke test.
+
 Use batch mode to match an incoming dataset **B** against a reference pool
 **A** in one run. A and B have different roles; each record can have at most
 one accepted partner. Start with the small

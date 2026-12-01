@@ -42,6 +42,7 @@ pub(crate) fn validate_native(cfg: &Config) -> Result<(), ConfigError> {
 }
 
 fn validate_with_bindings(cfg: &Config, files: bool) -> Result<(), ConfigError> {
+    validate_connectors(cfg)?;
     if files {
         // Match-mode specific checks
         validate_dataset(&cfg.datasets.a, "datasets.a")?;
@@ -84,6 +85,7 @@ fn validate_with_bindings(cfg: &Config, files: bool) -> Result<(), ConfigError> 
         && cfg.output.csv_dir_path.is_none()
         && cfg.output.parquet_dir_path.is_none()
         && cfg.output.db_path.is_none()
+        && cfg.output.sinks.is_empty()
     {
         return Err(ConfigError::InvalidValue {
             field: "output".into(),
@@ -562,6 +564,16 @@ pub(super) fn validate_hooks(cfg: &super::schema::HooksConfig) -> Result<(), Con
 }
 
 pub(crate) fn validate_dataset(d: &DatasetConfig, prefix: &str) -> Result<(), ConfigError> {
+    if let Some(source) = &d.source {
+        if !d.path.is_empty() || d.format.is_some() || d.encoding.is_some() {
+            return Err(ConfigError::InvalidValue {
+                field: prefix.into(),
+                message: "source conflicts with file settings".into(),
+            });
+        }
+        validate_command(&source.command, &format!("{prefix}.source.command"))?;
+        return require_non_empty(&d.id_field, &format!("{prefix}.id_field"));
+    }
     require_non_empty(&d.path, &format!("{}.path", prefix))?;
     require_non_empty(&d.id_field, &format!("{}.id_field", prefix))?;
 
@@ -578,6 +590,65 @@ pub(crate) fn validate_dataset(d: &DatasetConfig, prefix: &str) -> Result<(), Co
         }
     }
 
+    Ok(())
+}
+
+fn validate_command(command: &[String], field: &str) -> Result<(), ConfigError> {
+    if command.is_empty()
+        || command[0].trim().is_empty()
+        || command.iter().any(|arg| arg.contains('\0'))
+    {
+        return Err(ConfigError::InvalidValue {
+            field: field.into(),
+            message: "expected nonempty argv with a nonempty executable and no NUL bytes".into(),
+        });
+    }
+    Ok(())
+}
+
+/// Whether a paired job contains subprocess bindings.
+pub fn has_connectors(cfg: &Config) -> bool {
+    cfg.datasets.a.source.is_some()
+        || cfg.datasets.b.source.is_some()
+        || !cfg.output.sinks.is_empty()
+}
+
+/// Reject batch-only subprocess bindings in other command contexts.
+pub fn reject_connectors(cfg: &Config) -> Result<(), ConfigError> {
+    if has_connectors(cfg) {
+        return Err(ConfigError::InvalidValue {
+            field: "source/output.sinks".into(),
+            message: "subprocess connectors are supported only by run and validate".into(),
+        });
+    }
+    Ok(())
+}
+
+fn validate_connectors(cfg: &Config) -> Result<(), ConfigError> {
+    if has_connectors(cfg) && !cfg!(feature = "connector-ipc") {
+        return Err(ConfigError::InvalidValue {
+            field: "source/output.sinks".into(),
+            message: "subprocess connectors require the connector-ipc feature".into(),
+        });
+    }
+    for dataset in [&cfg.datasets.a, &cfg.datasets.b] {
+        if let Some(source) = &dataset.source {
+            validate_command(&source.command, "source.command")?;
+        }
+    }
+    for sink in &cfg.output.sinks {
+        validate_command(&sink.command, "output.sinks.command")?;
+        if matches!(
+            sink.dataset,
+            super::schema::SinkDataset::CandidateEdges | super::schema::SinkDataset::FieldScores
+        ) && !cfg.scoring_log.enabled
+        {
+            return Err(ConfigError::InvalidValue {
+                field: "output.sinks.dataset".into(),
+                message: "evidence datasets require scoring_log.enabled".into(),
+            });
+        }
+    }
     Ok(())
 }
 
@@ -643,6 +714,46 @@ mod tests {
     use crate::config::defaults::{apply_defaults, normalise_blocking};
     use crate::config::loader::infer_format;
 
+    #[test]
+    fn connector_bindings_are_static_and_strict() {
+        for extra in ["path: ''", "path: a.csv", "format: csv", "encoding: utf-8"] {
+            let yaml = format!("source: {{command: [never-execute]}}\n{extra}\nid_field: id");
+            assert!(
+                serde_yaml::from_str::<DatasetConfig>(&yaml).is_err(),
+                "conflicting {extra}"
+            );
+        }
+        for command in [
+            vec![],
+            vec!["".into()],
+            vec!["bad\0exe".into()],
+            vec!["exe".into(), "bad\0arg".into()],
+        ] {
+            assert!(
+                validate_command(&command, "test").is_err(),
+                "reject malformed argv"
+            );
+        }
+        assert!(
+            validate_command(&["never-execute".into(), "".into()], "test").is_ok(),
+            "empty arguments are valid"
+        );
+        let dataset: DatasetConfig =
+            serde_yaml::from_str("source: {command: [never-execute]}\nid_field: id")
+                .expect("source object");
+        assert!(
+            validate_dataset(&dataset, "dataset").is_ok(),
+            "validation must not execute commands"
+        );
+        assert!(
+            serde_yaml::from_str::<super::super::schema::SinkConfig>(
+                "dataset: unknown\ncommand: [exe]"
+            )
+            .is_err(),
+            "unknown dataset rejected"
+        );
+    }
+
     /// Helper: minimal valid YAML for tests that add custom match fields.
     fn base_yaml_with_match_fields(match_fields_yaml: &str) -> String {
         format!(
@@ -676,6 +787,46 @@ output: {{ csv_dir_path: /tmp/test/output }}
             serde_yaml::from_str(yaml).map_err(ConfigError::Parse)?;
         super::super::enroll_native::apply_defaults(&mut cfg);
         super::super::enroll_validation::validate_enroll(&cfg)
+    }
+
+    #[test]
+    fn connector_job_validation_and_command_context() {
+        let base = base_yaml_with_match_fields(
+            "  - { field_a: name, field_b: name, method: exact, weight: 1.0 }",
+        );
+        let mixed = base.replace("path: \"a.csv\"", "source: { command: [never-execute] }");
+        assert_eq!(
+            parse_and_validate(&mixed).is_ok(),
+            cfg!(feature = "connector-ipc"),
+            "mixed bindings require connector-ipc"
+        );
+        let mut cfg: Config = serde_yaml::from_str(&mixed).expect("mixed config");
+        assert!(
+            reject_connectors(&cfg).is_err(),
+            "non-batch context rejects source"
+        );
+        cfg.datasets.a.source = None;
+        cfg.datasets.a.path = "a.csv".into();
+        assert!(
+            reject_connectors(&cfg).is_ok(),
+            "file-only context unchanged"
+        );
+        for dataset in ["candidate_edges", "field_scores"] {
+            let yaml = base.replace(
+                "output: { csv_dir_path: /tmp/test/output }",
+                &format!("output: {{ sinks: [{{dataset: {dataset}, command: [never-execute]}}] }}"),
+            );
+            assert!(
+                parse_and_validate(&yaml).is_err(),
+                "evidence requires scoring log: {dataset}"
+            );
+            let enabled = format!("{yaml}\nscoring_log: {{ enabled: true }}");
+            assert_eq!(
+                parse_and_validate(&enabled).is_ok(),
+                cfg!(feature = "connector-ipc"),
+                "sink-only output with evidence enabled: {dataset}"
+            );
+        }
     }
 
     #[test]

@@ -24,21 +24,21 @@ jobs:
             target: aarch64-apple-darwin
             binary: meld
             archive: tar.gz
-            cargo_features: "--features usearch,parquet-format,simd"
+            cargo_features: "--features usearch,parquet-format,simd,connector-ipc"
 
           - name: Linux x86_64
             os: ubuntu-latest
             target: x86_64-unknown-linux-gnu
             binary: meld
             archive: tar.gz
-            cargo_features: "--features usearch,parquet-format,simd"
+            cargo_features: "--features usearch,parquet-format,simd,connector-ipc"
 
           - name: Windows x86_64 MSVC
             os: windows-latest
             target: x86_64-pc-windows-msvc
             binary: meld.exe
             archive: zip
-            cargo_features: "--features usearch,parquet-format,simd"
+            cargo_features: "--features usearch,parquet-format,simd,connector-ipc"
 
     steps:
       - uses: actions/checkout@v6
@@ -53,7 +53,7 @@ jobs:
 
       # ── Build ───────────────────────────────────────────────────────────────
       - name: Build
-        run: cargo build --release ${{ matrix.cargo_features }} --target ${{ matrix.target }}
+        run: cargo build --locked --release ${{ matrix.cargo_features }} --target ${{ matrix.target }}
 
       # ── Package ─────────────────────────────────────────────────────────────
       - name: Package (tar.gz)
@@ -73,6 +73,16 @@ jobs:
             -Path "target\${{ matrix.target }}\release\${{ matrix.binary }}" `
             -DestinationPath $archive
           "ASSET=$archive" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install connector smoke dependency
+        run: python -m pip install pyarrow==19.0.1
+
+      - name: Accept extracted archive (Python and compiled command)
+        run: python scripts/ci/check_archive.py "${{ env.ASSET }}"
 
       - uses: actions/upload-artifact@v7
         with:

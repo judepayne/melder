@@ -47,6 +47,7 @@ cargo test --all-features   # required before commit
 Feature flags currently in use:
 - `usearch`: HNSW ANN backend
 - `parquet-format`: Parquet IO
+- `connector-ipc`: version-1 batch subprocess source/sink Arrow IPC; independent of Parquet, not a library default. Distributed archives enable it. `.github/workflows/{ci,release}.yml` and `scripts/ci/` gate extracted Linux/macOS/Windows binaries via `examples/batch-integrations/smoke.py` (Python SQLite source/sink, no model download). Keep default/minimal no-Arrow native consumer checks and IPC-only/Parquet-only/combined tests; do not imply live/enroll connector support.
 - `simd`: SimSIMD dot product acceleration
 - `gpu-encode`: GPU ONNX inference in batch mode (CoreML macOS / CUDA Linux)
 - `builtin-model`: embed ONNX weights into binary via `include_bytes!()`

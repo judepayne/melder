@@ -1,0 +1,700 @@
+{
+  "same_run_audit": [
+    {
+      "case": "n256-scratch0-e1-multi1-t0-file",
+      "edges": 1280,
+      "fields": 2560,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "0f85bc25df68f89100bf34946ffa05c609e4abeb67fb5f901cd378e488efa020",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "3d3ccc274f79ef7d8035dc2a93722257bb849e57d55a741057edc0567e7f6f60"
+    },
+    {
+      "case": "n256-scratch0-e1-multi1-t0-python",
+      "edges": 1280,
+      "fields": 2560,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "0f85bc25df68f89100bf34946ffa05c609e4abeb67fb5f901cd378e488efa020",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "6e3b83e1375ec4134f6d091ab93c3c093231e38ce0d2970ba495d95e27dfc5a5"
+    },
+    {
+      "case": "n256-scratch0-e1-multi1-t0-compiled",
+      "edges": 1280,
+      "fields": 2560,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "0f85bc25df68f89100bf34946ffa05c609e4abeb67fb5f901cd378e488efa020",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "4a5b90cc268111203aae17f0655f0eea7903e3569d83fefda823813bfc404e28"
+    },
+    {
+      "case": "n256-scratch0-e1-multi1-t1-compiled",
+      "edges": 1280,
+      "fields": 2560,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "0f85bc25df68f89100bf34946ffa05c609e4abeb67fb5f901cd378e488efa020",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "34a38baf223b99062575479b8df5c78754096f441db5bd15002ab8efe86fae6c"
+    },
+    {
+      "case": "n256-scratch0-e1-multi1-t1-python",
+      "edges": 1280,
+      "fields": 2560,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "0f85bc25df68f89100bf34946ffa05c609e4abeb67fb5f901cd378e488efa020",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "8695750e4d9db8d2f76d90a75a20d8c64ca1700152ccf4650958f43fb0384d7d"
+    },
+    {
+      "case": "n256-scratch0-e1-multi1-t1-file",
+      "edges": 1280,
+      "fields": 2560,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "0f85bc25df68f89100bf34946ffa05c609e4abeb67fb5f901cd378e488efa020",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "f36badede2cf9bfab757c304f2316522b1acd2552427a8fe4e80f3a4ff6a23dc"
+    },
+    {
+      "case": "n256-scratch0-e1-multi1-t2-file",
+      "edges": 1280,
+      "fields": 2560,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "0f85bc25df68f89100bf34946ffa05c609e4abeb67fb5f901cd378e488efa020",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "109d654040c5b13f7ed1d5dc32cd94d6e4a21f534fdc67c41cf58b267634b150"
+    },
+    {
+      "case": "n256-scratch0-e1-multi1-t2-python",
+      "edges": 1280,
+      "fields": 2560,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "0f85bc25df68f89100bf34946ffa05c609e4abeb67fb5f901cd378e488efa020",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "cf2755b0c305070ab180fb4683c58880e0cdae88664e94cbfc921692dd67562b"
+    },
+    {
+      "case": "n256-scratch0-e1-multi1-t2-compiled",
+      "edges": 1280,
+      "fields": 2560,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "0f85bc25df68f89100bf34946ffa05c609e4abeb67fb5f901cd378e488efa020",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "fe819c4d6f355d22b373b5ee5bb92bc99b2ec8475e75696feb94a871d5c37235"
+    },
+    {
+      "case": "n256-scratch1-e1-multi1-t0-file",
+      "edges": 1280,
+      "fields": 2560,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "0f85bc25df68f89100bf34946ffa05c609e4abeb67fb5f901cd378e488efa020",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "3bc5e239d8fbdb9cbf3ccb53d6ff98a9495219b6b903bb8dc01a6810a4ebc1a7"
+    },
+    {
+      "case": "n256-scratch1-e1-multi1-t0-python",
+      "edges": 1280,
+      "fields": 2560,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "0f85bc25df68f89100bf34946ffa05c609e4abeb67fb5f901cd378e488efa020",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "59b428a99203080b805d17ebf0a459b306a28a072ee987537cba53920d3109f8"
+    },
+    {
+      "case": "n256-scratch1-e1-multi1-t0-compiled",
+      "edges": 1280,
+      "fields": 2560,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "0f85bc25df68f89100bf34946ffa05c609e4abeb67fb5f901cd378e488efa020",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "ae2e85a070b2e10aa15308633aec2b7bee4accf8a7638c5a159e8b54243b96ca"
+    },
+    {
+      "case": "n256-scratch1-e1-multi1-t1-compiled",
+      "edges": 1280,
+      "fields": 2560,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "0f85bc25df68f89100bf34946ffa05c609e4abeb67fb5f901cd378e488efa020",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "0e9d583bfb68615891d0b8d1549e1ac81936c10168b6d6f6e5aa34039d12ada9"
+    },
+    {
+      "case": "n256-scratch1-e1-multi1-t1-python",
+      "edges": 1280,
+      "fields": 2560,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "0f85bc25df68f89100bf34946ffa05c609e4abeb67fb5f901cd378e488efa020",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "6f5aadca1000126bcc21b5c5bb9c758ef5d82c323ab9460444820116fa801d87"
+    },
+    {
+      "case": "n256-scratch1-e1-multi1-t1-file",
+      "edges": 1280,
+      "fields": 2560,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "0f85bc25df68f89100bf34946ffa05c609e4abeb67fb5f901cd378e488efa020",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "e92d5d3ce4020dd38994e876a761fceb6637bcdc2c58a08630568d119e726c0b"
+    },
+    {
+      "case": "n256-scratch1-e1-multi1-t2-file",
+      "edges": 1280,
+      "fields": 2560,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "0f85bc25df68f89100bf34946ffa05c609e4abeb67fb5f901cd378e488efa020",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "2b0c9fa8e207fe020b7e9ab3f6c595c3a21f8ebdcefc69a44c6f9c73191c5581"
+    },
+    {
+      "case": "n256-scratch1-e1-multi1-t2-python",
+      "edges": 1280,
+      "fields": 2560,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "0f85bc25df68f89100bf34946ffa05c609e4abeb67fb5f901cd378e488efa020",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "64a8d17cbec567c7627e11446aae0b53675451261ec4f1b8eaa62c839182d390"
+    },
+    {
+      "case": "n256-scratch1-e1-multi1-t2-compiled",
+      "edges": 1280,
+      "fields": 2560,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "0f85bc25df68f89100bf34946ffa05c609e4abeb67fb5f901cd378e488efa020",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "136c751f1da8524f41bbe3b4d63567517c3ad4c7bf3d00e252ed26db32ced065"
+    },
+    {
+      "case": "n2048-scratch0-e1-multi1-t0-file",
+      "edges": 10240,
+      "fields": 20480,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "395096b7a5d605073644a34c870c6a1f4416295e9fd42c391a24ab6609775a5c",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "d372a6159a22bebf8acd317aeb8959febe32df2c81c3649e0f2f465f71b42a89"
+    },
+    {
+      "case": "n2048-scratch0-e1-multi1-t0-python",
+      "edges": 10240,
+      "fields": 20480,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "395096b7a5d605073644a34c870c6a1f4416295e9fd42c391a24ab6609775a5c",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "61ffceda3ad6a7593d2d49f89ddea7736db35a88341a53838fa60ee8c1ca6629"
+    },
+    {
+      "case": "n2048-scratch0-e1-multi1-t0-compiled",
+      "edges": 10240,
+      "fields": 20480,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "395096b7a5d605073644a34c870c6a1f4416295e9fd42c391a24ab6609775a5c",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "c1a2a6a16348f47b13b31bec80c63325cfbf65da8850e3090c348a5a8293d5c4"
+    },
+    {
+      "case": "n2048-scratch0-e1-multi1-t1-compiled",
+      "edges": 10240,
+      "fields": 20480,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "395096b7a5d605073644a34c870c6a1f4416295e9fd42c391a24ab6609775a5c",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "fe5936297e15068a146dd9804706783e70b59ff2540a22a5b29bfca865e3aeee"
+    },
+    {
+      "case": "n2048-scratch0-e1-multi1-t1-python",
+      "edges": 10240,
+      "fields": 20480,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "395096b7a5d605073644a34c870c6a1f4416295e9fd42c391a24ab6609775a5c",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "8b67910de583c1cf1e684172f7428ce3613622999c603d8332feb0ed94574833"
+    },
+    {
+      "case": "n2048-scratch0-e1-multi1-t1-file",
+      "edges": 10240,
+      "fields": 20480,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "395096b7a5d605073644a34c870c6a1f4416295e9fd42c391a24ab6609775a5c",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "0903e0063473a056d21ad3bb1efe56c2b4e0dcc33f60761b46a3802eb3507e55"
+    },
+    {
+      "case": "n2048-scratch0-e1-multi1-t2-file",
+      "edges": 10240,
+      "fields": 20480,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "395096b7a5d605073644a34c870c6a1f4416295e9fd42c391a24ab6609775a5c",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "fc1d764ebdf6a1e0cbb7cfd46c2bda9486e609d79c06c3ea4e75ff2e0476aeb1"
+    },
+    {
+      "case": "n2048-scratch0-e1-multi1-t2-python",
+      "edges": 10240,
+      "fields": 20480,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "395096b7a5d605073644a34c870c6a1f4416295e9fd42c391a24ab6609775a5c",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "bfafe03efdd5693338271c4d8f39707cab656b15a727e87724cc1d574818f707"
+    },
+    {
+      "case": "n2048-scratch0-e1-multi1-t2-compiled",
+      "edges": 10240,
+      "fields": 20480,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "395096b7a5d605073644a34c870c6a1f4416295e9fd42c391a24ab6609775a5c",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "8b7fd44ca2e0f2c0cda6acce4a0fe20d2b5243fe28c111219ff7abdd8d073def"
+    },
+    {
+      "case": "n2048-scratch1-e1-multi1-t0-file",
+      "edges": 10240,
+      "fields": 20480,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "395096b7a5d605073644a34c870c6a1f4416295e9fd42c391a24ab6609775a5c",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "a850d556dd313bfe2d7aa6b4e9f6c417850e6e7d45f9d52e1be1cc609305b92a"
+    },
+    {
+      "case": "n2048-scratch1-e1-multi1-t0-python",
+      "edges": 10240,
+      "fields": 20480,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "395096b7a5d605073644a34c870c6a1f4416295e9fd42c391a24ab6609775a5c",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "bced6c6ceec9259b7876812b3eddfc875075ed9907a3eca0bb49528395769480"
+    },
+    {
+      "case": "n2048-scratch1-e1-multi1-t0-compiled",
+      "edges": 10240,
+      "fields": 20480,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "395096b7a5d605073644a34c870c6a1f4416295e9fd42c391a24ab6609775a5c",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "67d2e3695c05063599742f17b3f6efdb672fd900355a05da263d9db4b8677965"
+    },
+    {
+      "case": "n2048-scratch1-e1-multi1-t1-compiled",
+      "edges": 10240,
+      "fields": 20480,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "395096b7a5d605073644a34c870c6a1f4416295e9fd42c391a24ab6609775a5c",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "6679687544eb34d031101f6e7772cbb1067956b985c1e24c78d4289a40cabab1"
+    },
+    {
+      "case": "n2048-scratch1-e1-multi1-t1-python",
+      "edges": 10240,
+      "fields": 20480,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "395096b7a5d605073644a34c870c6a1f4416295e9fd42c391a24ab6609775a5c",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "20c9255c470af98e42b90992ee9591b10dd429f9ce26ac44dddb0e12ea0b062e"
+    },
+    {
+      "case": "n2048-scratch1-e1-multi1-t1-file",
+      "edges": 10240,
+      "fields": 20480,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "395096b7a5d605073644a34c870c6a1f4416295e9fd42c391a24ab6609775a5c",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "b0d45a5c4c5e02e8d9fd3c9c5ec1ea48a0d76f29e977017984ab658e0e1742d1"
+    },
+    {
+      "case": "n2048-scratch1-e1-multi1-t2-file",
+      "edges": 10240,
+      "fields": 20480,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "395096b7a5d605073644a34c870c6a1f4416295e9fd42c391a24ab6609775a5c",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "44d58fb73854350cc8b253af2a4cdde68d8d6f9e5910dd4d27f2f71ccc8e6c2e"
+    },
+    {
+      "case": "n2048-scratch1-e1-multi1-t2-python",
+      "edges": 10240,
+      "fields": 20480,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "395096b7a5d605073644a34c870c6a1f4416295e9fd42c391a24ab6609775a5c",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "6548f40e1047f08744539c7a46ffc47fe30bbe11df0acb10c53e6feb507166e5"
+    },
+    {
+      "case": "n2048-scratch1-e1-multi1-t2-compiled",
+      "edges": 10240,
+      "fields": 20480,
+      "same_run_exact": [
+        true,
+        true
+      ],
+      "rank_one": "395096b7a5d605073644a34c870c6a1f4416295e9fd42c391a24ab6609775a5c",
+      "nonwinner_scores": [
+        0.0
+      ],
+      "evidence_digest": "e24e1cbc740654f2d9a9736872149999f06d35b16c2dcf8c82df4fd7db9a1ae8"
+    }
+  ],
+  "repeated_file_controls": {
+    "n256-scratch0": {
+      "file_trials": 3,
+      "distinct_full": 3,
+      "distinct_rank_one": 1
+    },
+    "n256-scratch1": {
+      "file_trials": 3,
+      "distinct_full": 3,
+      "distinct_rank_one": 1
+    },
+    "n2048-scratch0": {
+      "file_trials": 3,
+      "distinct_full": 3,
+      "distinct_rank_one": 1
+    },
+    "n2048-scratch1": {
+      "file_trials": 3,
+      "distinct_full": 3,
+      "distinct_rank_one": 1
+    }
+  },
+  "fixed_evidence_control": [
+    {
+      "mode": "file",
+      "authoritative": [
+        "3975774288be183b2c31ad921d7589e92fb67f1c110fae5366e51f843e66eb23",
+        "eb894726dea0a91c652dbdd2c9986d068ef0c22ffbe3c32e1f05b16841ff9eb4"
+      ],
+      "tables": {
+        "relationships": "b991114bbe44106d30386b7bd5fd969099e47621c786430b6227adf69c813856",
+        "unmatched": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "candidate_edges": "3975774288be183b2c31ad921d7589e92fb67f1c110fae5366e51f843e66eb23",
+        "field_scores": "eb894726dea0a91c652dbdd2c9986d068ef0c22ffbe3c32e1f05b16841ff9eb4"
+      }
+    },
+    {
+      "mode": "python",
+      "authoritative": [
+        "3975774288be183b2c31ad921d7589e92fb67f1c110fae5366e51f843e66eb23",
+        "eb894726dea0a91c652dbdd2c9986d068ef0c22ffbe3c32e1f05b16841ff9eb4"
+      ],
+      "tables": {
+        "relationships": "b991114bbe44106d30386b7bd5fd969099e47621c786430b6227adf69c813856",
+        "unmatched": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "candidate_edges": "3975774288be183b2c31ad921d7589e92fb67f1c110fae5366e51f843e66eb23",
+        "field_scores": "eb894726dea0a91c652dbdd2c9986d068ef0c22ffbe3c32e1f05b16841ff9eb4"
+      }
+    },
+    {
+      "mode": "compiled",
+      "authoritative": [
+        "3975774288be183b2c31ad921d7589e92fb67f1c110fae5366e51f843e66eb23",
+        "eb894726dea0a91c652dbdd2c9986d068ef0c22ffbe3c32e1f05b16841ff9eb4"
+      ],
+      "tables": {
+        "relationships": "b991114bbe44106d30386b7bd5fd969099e47621c786430b6227adf69c813856",
+        "unmatched": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "candidate_edges": "3975774288be183b2c31ad921d7589e92fb67f1c110fae5366e51f843e66eb23",
+        "field_scores": "eb894726dea0a91c652dbdd2c9986d068ef0c22ffbe3c32e1f05b16841ff9eb4"
+      }
+    }
+  ],
+  "snapshot_changed_files": [
+    "src/batch/connector/WIRE.md",
+    "src/batch/connector/process.rs",
+    "src/batch/connector/wire.rs",
+    "src/batch/files.rs",
+    "src/batch/io.rs",
+    "src/cli/run.rs",
+    "src/cli/validate.rs",
+    "src/config/schema.rs",
+    "src/store/sqlite.rs"
+  ],
+  "timings": {
+    "n256-scratch0-file": {
+      "count": 12,
+      "median_s": 12.731547541996406,
+      "min_s": 9.855367209005635,
+      "max_s": 37.417156291005085
+    },
+    "n256-scratch0-python": {
+      "count": 12,
+      "median_s": 12.268204874999356,
+      "min_s": 9.523996000003535,
+      "max_s": 29.872445125001832
+    },
+    "n256-scratch0-compiled": {
+      "count": 12,
+      "median_s": 11.33133608350181,
+      "min_s": 10.24446075000742,
+      "max_s": 13.190047124997363
+    },
+    "n256-scratch1-file": {
+      "count": 12,
+      "median_s": 0.14470997949683806,
+      "min_s": 0.14152000000467524,
+      "max_s": 0.18071995899663307
+    },
+    "n256-scratch1-python": {
+      "count": 12,
+      "median_s": 0.7149489369985531,
+      "min_s": 0.6837075829971582,
+      "max_s": 0.7471550000045681
+    },
+    "n256-scratch1-compiled": {
+      "count": 12,
+      "median_s": 0.17495377049635863,
+      "min_s": 0.16996962499979418,
+      "max_s": 0.2063508749997709
+    },
+    "n2048-scratch0-file": {
+      "count": 12,
+      "median_s": 12.972921520995442,
+      "min_s": 9.478957708008238,
+      "max_s": 15.361451457996736
+    },
+    "n2048-scratch0-python": {
+      "count": 12,
+      "median_s": 12.761974396496953,
+      "min_s": 8.626138084000559,
+      "max_s": 21.412496457996895
+    },
+    "n2048-scratch0-compiled": {
+      "count": 12,
+      "median_s": 10.972364084002038,
+      "min_s": 8.440164875006303,
+      "max_s": 13.58025075000478
+    },
+    "n2048-scratch1-file": {
+      "count": 12,
+      "median_s": 0.37114731250767363,
+      "min_s": 0.35847458300122526,
+      "max_s": 0.409859207997215
+    },
+    "n2048-scratch1-python": {
+      "count": 12,
+      "median_s": 0.9430818544933572,
+      "min_s": 0.9125943330000155,
+      "max_s": 1.0046986249944894
+    },
+    "n2048-scratch1-compiled": {
+      "count": 12,
+      "median_s": 0.4463876040026662,
+      "min_s": 0.43184908300463576,
+      "max_s": 0.49084108299575746
+    }
+  },
+  "failures": [
+    {
+      "label": "sink-failure",
+      "exit": 1,
+      "stderr": "Initializing encoder pool (model=all-MiniLM-L6-v2, pool_size=1, device=cpu)...\nEncoder ready (dim=384), took 0.1s\nBatch job failed: Failed to load protected crossmap: invalid constraint CSV: /private/tmp/melder-phase3-ih42nn5g/n256-scratch0-e0-multi0-t0-python/crossmap.csv: ID column names must be nonempty and distinct\n",
+      "stdout": ""
+    },
+    {
+      "label": "sink-failure",
+      "exit": 1,
+      "stderr": "SQLite batch mode: /private/tmp/melder-phase3-ih42nn5g/n256-scratch1-e0-multi0-t0-python/scratch.sqlite (readers: 8, cache: 128MB/reader)\nBatch job failed: Failed to load protected crossmap: invalid constraint CSV: /private/tmp/melder-phase3-ih42nn5g/n256-scratch1-e0-multi0-t0-python/crossmap.csv: ID column names must be nonempty and distinct\n",
+      "stdout": ""
+    },
+    {
+      "label": "native-smoke",
+      "exit": 1,
+      "stderr": "   Compiling libc v0.2.191\n   Compiling shlex v2.0.1\n   Compiling find-msvc-tools v0.1.16\n   Compiling memchr v2.8.3\n   Compiling once_cell v1.21.4\n   Compiling smallvec v1.16.6\n   Compiling rustix v1.1.6\n   Compiling syn v3.0.10\n   Compiling syn v2.0.119\n   Compiling serde_core v1.0.229\n   Compiling cfg-if v1.0.5\n   Compiling itoa v1.0.19\n   Compiling log v0.4.35\n   Compiling icu_normalizer_data v2.4.0\n   Compiling icu_properties_data v2.4.0\n   Compiling serde v1.0.229\n   Compiling bytes v1.12.2\n   Compiling bitflags v2.13.2\n   Compiling pin-project-lite v0.2.18\n   Compiling zmij v1.0.23\n   Compiling futures-core v0.3.34\n   Compiling http v1.5.0\n   Compiling zeroize v1.9.2\n   Compiling rustversion v1.0.23\n   Compiling crossbeam-utils v0.8.23\n   Compiling synstructure v0.14.0\n   Compiling jobserver v0.1.35\n   Compiling errno v0.3.15\n   Compiling getrandom v0.4.3\n   Compiling cc v1.12.0\n   Compiling parking_lot_core v0.9.12\n   Compiling rustls-pki-types v1.16.0\n   Compiling num-traits v0.2.19\n   Compiling tracing-core v0.1.36\n   Compiling pkg-config v0.3.34\n   Compiling futures-sink v0.3.34\n   Compiling zerofrom-derive v0.1.8\n   Compiling yoke-derive v0.8.4\n   Compiling zerovec-derive v0.11.7\n   Compiling displaydoc v0.2.7\n   Compiling serde_derive v1.0.229\n   Compiling tokio-macros v2.7.2\n   Compiling futures-macro v0.3.34\n   Compiling ring v0.17.14\n   Compiling zerocopy-derive v0.8.66\n   Compiling security-framework-sys v2.17.0\n   Compiling core-foundation v0.10.1\n   Compiling zerofrom v0.1.8\n   Compiling thiserror v2.0.21\n   Compiling fastrand v2.5.0\n   Compiling security-framework v3.7.0\n   Compiling tempfile v3.27.0\n   Compiling yoke v0.8.4\n   Compiling tracing-attributes v0.1.31\n   Compiling zerovec v0.11.9\n   Compiling parking_lot v0.12.5\n   Compiling zerocopy v0.8.66\n   Compiling signal-hook-registry v1.4.8\n   Compiling mio v1.2.5\n   Compiling socket2 v0.6.5\n   Compiling crossbeam-epoch v0.9.21\n   Compiling simd-adler32 v0.3.10\n   Compiling native-tls v0.2.18\n   Compiling tracing v0.1.44\n   Compiling tinystr v0.8.5\n   Compiling tokio v1.54.1\n   Compiling thiserror-impl v2.0.21\n   Compiling futures-channel v0.3.34\n   Compiling portable-atomic v1.15.0\n   Compiling writeable v0.6.4\n   Compiling base64 v0.23.1\n   Compiling litemap v0.8.3\n   Compiling utf_types v1.0.0\n   Compiling rustls v0.23.46\n   Compiling equivalent v1.0.3\n   Compiling crossbeam-deque v0.8.8\n   Compiling utf8_iter v1.1.0\n   Compiling icu_locale_core v2.4.0\n   Compiling potential_utf v0.1.6\n   Compiling zerotrie v0.2.5\n   Compiling encoding_rs v0.8.44\n   Compiling futures-io v0.3.34\n   Compiling serde_json v1.0.154\n   Compiling futures-task v0.3.34\n   Compiling futures-util v0.3.34\n   Compiling icu_provider v2.4.0\n   Compiling icu_collections v2.4.0\n   Compiling http-body v1.1.0\n   Compiling hashbrown v0.17.2\n   Compiling crc32fast v1.5.6\n   Compiling rayon-core v1.13.0\n   Compiling indexmap v2.14.2\n   Compiling num-integer v0.1.47\n   Compiling either v1.19.0\n   Compiling multiversion_no_op v1.0.0\n   Compiling tokio-util v0.7.20\n   Compiling icu_normalizer v2.4.0\n   Compiling icu_properties v2.4.0\n   Compiling miniz_oxide v0.9.1\n   Compiling form_urlencoded v1.2.3\n   Compiling equator-macro v0.4.2\n   Compiling h2 v0.4.21\n   Compiling equator v0.4.2\n   Compiling ahash v0.8.15\n   Compiling want v0.3.2\n   Compiling system-configuration-sys v0.6.0\n   Compiling idna_adapter v1.2.2\n   Compiling flate2 v1.1.11\n   Compiling rayon v1.12.0\n   Compiling http-body-util v0.1.5\n   Compiling getrandom v0.2.17\n   Compiling core-foundation v0.9.4\n   Compiling sync_wrapper v1.0.2\n   Compiling anyhow v1.0.105\n   Compiling darling_core v0.20.11\n   Compiling pem-rfc7468 v1.0.0\n   Compiling system-configuration v0.7.0\n   Compiling getrandom v0.3.4\n   Compiling aligned-vec v0.6.4\n   Compiling idna v1.1.0\n   Compiling hyper v1.13.0\n   Compiling num-bigint v0.4.8\n   Compiling ipnet v2.12.3\n   Compiling unicode-width v0.2.3\n   Compiling arrayvec v0.7.9\n   Compiling num-rational v0.4.2\n   Compiling hyper-util v0.1.21\n   Compiling rustls-webpki v0.103.17\n   Compiling darling_macro v0.20.11\n   Compiling url v2.5.9\n   Compiling v_frame v0.3.9\n   Compiling rand_core v0.9.5\n   Compiling der v0.8.3\n   Compiling tower v0.5.3\n   Compiling itertools v0.14.0\n   Compiling webpki-roots v1.0.12\n   Compiling ppv-lite86 v0.2.21\n   Compiling ureq-proto v0.7.1\n   Compiling webpki-root-certs v1.0.12\n   Compiling aho-corasick v1.1.5\n   Compiling utf8-zero v0.8.1\n   Compiling built v0.8.1\n   Compiling regex-syntax v0.8.12\n   Compiling mime v0.3.18\n   Compiling rav1e v0.8.1\n   Compiling ureq v3.5.2\n   Compiling rand_chacha v0.9.0\n   Compiling darling v0.20.11\n   Compiling regex-automata v0.4.19\n   Compiling tokio-native-tls v0.3.1\n   Compiling serde_urlencoded v0.7.1\n   Compiling onig_sys v69.9.3\n   Compiling zstd-sys v2.2.0+zstd.1.6.0\n   Compiling arg_enum_proc_macro v0.3.4\n   Compiling profiling-procmacros v1.0.18\n   Compiling matrixmultiply v0.3.11\n   Compiling no_std_io2 v0.9.4\n   Compiling nom v8.0.0\n   Compiling simdutf8 v0.1.5\n   Compiling hmac-sha256 v1.1.15\n   Compiling lzma-rust2 v0.15.8\n   Compiling scopeguard v1.2.0\n   Compiling base64ct v1.8.3\n   Compiling dirs-sys v0.5.0\n   Compiling console v0.15.11\n   Compiling ort-sys v2.0.0-rc.13\n   Compiling av-scenechange v0.14.1\n   Compiling socks v0.3.4\n   Compiling av1-grain v0.2.5\n   Compiling bitstream-io v4.10.0\n   Compiling profiling v1.0.18\n   Compiling webpki-roots v0.26.11\n   Compiling hyper-tls v0.6.0\n   Compiling derive_builder_core v0.20.2\n   Compiling rand v0.9.5\n   Compiling tower-http v0.6.11\n   Compiling maybe-rayon v0.1.1\n   Compiling futures-executor v0.3.34\n   Compiling half v2.7.1\n   Compiling miniz_oxide v0.8.9\n   Compiling num-derive v0.4.2\n   Compiling zune-core v0.5.4\n   Compiling imgref v1.12.3\n   Compiling simd_helpers v0.1.1\n   Compiling nom v7.1.3\n   Compiling loop9 v0.1.5\n   Compiling libsqlite3-sys v0.30.1\n   Compiling indicatif v0.17.11\n   Compiling anstyle-parse v1.0.0\n   Compiling zune-jpeg v0.5.15\n   Compiling reqwest v0.12.28\n   Compiling futures v0.3.34\n   Compiling derive_builder_macro v0.20.2\n   Compiling ureq v2.12.1\n   Compiling dirs v6.0.0\n   Compiling hashbrown v0.14.5\n   Compiling avif-serialize v0.8.9\n   Compiling console v0.16.6\n   Compiling zune-inflate v0.2.54\n   Compiling fdeflate v0.3.7\n   Compiling num-complex v0.4.6\n   Compiling monostate-impl v0.1.18\n   Compiling castaway v0.2.4\n   Compiling num_cpus v1.17.0\n   Compiling zstd-safe v7.4.2\n   Compiling foldhash v0.2.0\n   Compiling fax v0.2.7\n   Compiling unicode-segmentation v1.13.3\n   Compiling colorchoice v1.0.5\n   Compiling unit-prefix v0.5.2\n   Compiling pxfm v0.1.30\n   Compiling pastey v0.2.3\n   Compiling macro_rules_attribute-proc_macro v0.2.3\n   Compiling allocator-api2 v0.2.22\n   Compiling anstyle v1.0.14\n   Compiling bytemuck v1.25.2\n   Compiling bit_field v0.10.4\n   Compiling exr v1.74.3\n   Compiling qoi v0.4.1\n   Compiling macro_rules_attribute v0.2.3\n   Compiling hashbrown v0.16.1\n   Compiling anstream v1.0.0\n   Compiling gif v0.14.2\n   Compiling moxcms v0.8.1\n   Compiling spm_precompiled v0.1.4\n   Compiling ravif v0.13.0\n   Compiling indicatif v0.18.6\n   Compiling tiff v0.11.3\n   Compiling compact_str v0.9.1\n   Compiling hf-hub v0.4.3\n   Compiling monostate v0.1.18\n   Compiling ndarray v0.17.2\n   Compiling png v0.18.1\n   Compiling onig v6.5.3\n   Compiling derive_builder v0.20.2\n   Compiling regex v1.13.2\n   Compiling rayon-cond v0.4.0\n   Compiling dary_heap v0.3.9\n   Compiling unicode-normalization-alignments v0.1.12\n   Compiling clap_lex v1.1.2\n   Compiling lazy_static v1.5.1\n   Compiling clap_derive v4.6.9\n   Compiling sharded-slab v0.1.7\n   Compiling tokenizers v0.22.2\n   Compiling clap_builder v4.6.10\n   Compiling ort v2.0.0-rc.13\n   Compiling image v0.25.10\n   Compiling melder v0.1.5 (/private/tmp/melder-phase3-ih42nn5g/source)\n   Compiling hf-hub v0.5.0\n   Compiling safetensors v0.8.0\n   Compiling hashlink v0.9.1\n   Compiling matchers v0.2.0\n   Compiling axum-core v0.5.6\n   Compiling tracing-serde v0.2.0\n   Compiling tracing-log v0.2.0\n   Compiling serde_path_to_error v0.1.20\n   Compiling csv-core v0.1.13\n   Compiling thread_local v1.1.10\n   Compiling axum v0.8.9\n   Compiling tracing-subscriber v0.3.23\n   Compiling serde_yaml v0.9.34+deprecated\n   Compiling csv v1.4.0\n   Compiling fastembed v5.17.4\n   Compiling zstd v0.13.6\n   Compiling clap v4.6.10\n   Compiling dashmap v6.2.1\n   Compiling crossbeam-channel v0.5.17\n   Compiling rusqlite v0.32.1\n   Compiling melder-native-example v0.1.0 (/private/tmp/melder-phase3-ih42nn5g/source/examples/batch-integrations/native)\n    Finished `release` profile [optimized] target(s) in 1m 42s\n     Running `target/release/melder-native-example`\nError: Os { code: 2, kind: NotFound, message: \"No such file or directory\" }\n",
+      "stdout": ""
+    },
+    {
+      "label": "source-exit",
+      "exit": 1,
+      "stderr": "Initializing encoder pool (model=all-MiniLM-L6-v2, pool_size=1, device=cpu)...\nEncoder ready (dim=384), took 10.2s\nBatch job failed: batch I/O Open failed at command source (side=Some(B), dataset=None): truncated connector stream; stderr tail: 0 bytes withheld\n",
+      "stdout": ""
+    },
+    {
+      "label": "sink-partial",
+      "exit": 1,
+      "stderr": "Initializing encoder pool (model=all-MiniLM-L6-v2, pool_size=1, device=cpu)...\nEncoder ready (dim=384), took 9.2s\nLoaded 256 B records in 0.3s\nBatch graph log: ./phase3.graph.match_log_20261201T141750Z_000001.ndjson\nBatch job failed: Failed to build outputs: batch I/O Finish failed at command sink (side=None, dataset=None): connector exited unsuccessfully (exit status: 7); stderr tail: 0 bytes withheld\n",
+      "stdout": "\u001b[2m2026-12-01T14:17:50.001810Z\u001b[0m \u001b[32m INFO\u001b[0m WAL opened for writing \u001b[3mpath\u001b[0m\u001b[2m=\u001b[0m./phase3.graph.match_log_20261201T141750Z_000001.ndjson\n\u001b[2m2026-12-01T14:17:50.007110Z\u001b[0m \u001b[32m INFO\u001b[0m BM25 index build complete \u001b[3ma_records\u001b[0m\u001b[2m=\u001b[0m256 \u001b[3melapsed_ms\u001b[0m\u001b[2m=\u001b[0m\"0.3\"\n\u001b[2m2026-12-01T14:17:50.010028Z\u001b[0m \u001b[32m INFO\u001b[0m scoring progress \u001b[3mdone\u001b[0m\u001b[2m=\u001b[0m256 \u001b[3mtotal\u001b[0m\u001b[2m=\u001b[0m256 \u001b[3mrate\u001b[0m\u001b[2m=\u001b[0m\"87971\" \u001b[3meta_s\u001b[0m\u001b[2m=\u001b[0m\"0\"\n"
+    },
+    {
+      "label": "source-exit",
+      "exit": 1,
+      "stderr": "SQLite batch mode: /private/tmp/melder-phase3-ih42nn5g/fresh-1-source-exit/scratch.sqlite (readers: 8, cache: 128MB/reader)\nBatch job failed: batch I/O Open failed at command source (side=Some(B), dataset=None): truncated connector stream; stderr tail: 0 bytes withheld\n",
+      "stdout": ""
+    },
+    {
+      "label": "sink-partial",
+      "exit": 1,
+      "stderr": "SQLite batch mode: /private/tmp/melder-phase3-ih42nn5g/fresh-1-sink-partial/scratch.sqlite (readers: 8, cache: 128MB/reader)\nBatch job failed: batch I/O Finish failed at command sink (side=None, dataset=None): connector exited unsuccessfully (exit status: 7); stderr tail: 0 bytes withheld\n",
+      "stdout": "\u001b[2m2026-12-01T14:17:51.090341Z\u001b[0m \u001b[32m INFO\u001b[0m BM25 index build complete \u001b[3ma_records\u001b[0m\u001b[2m=\u001b[0m256 \u001b[3melapsed_ms\u001b[0m\u001b[2m=\u001b[0m\"0.4\"\n\u001b[2m2026-12-01T14:17:51.096536Z\u001b[0m \u001b[32m INFO\u001b[0m scoring progress \u001b[3mdone\u001b[0m\u001b[2m=\u001b[0m256 \u001b[3mtotal\u001b[0m\u001b[2m=\u001b[0m256 \u001b[3mrate\u001b[0m\u001b[2m=\u001b[0m\"41782\" \u001b[3meta_s\u001b[0m\u001b[2m=\u001b[0m\"0\"\n"
+    }
+  ]
+}

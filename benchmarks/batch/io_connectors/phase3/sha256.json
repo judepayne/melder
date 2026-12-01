@@ -1,0 +1,11 @@
+{
+  "REPORT.md": "568269f339c654c5bcb7d74834814d4380e1fa130079385cf6a64761c0d6c2fc",
+  "acceptance.json": "f2e2b041f7687512ed78c716dca9055a3f0351b388dd31f57c9ca9895bf8ba87",
+  "acceptance.py": "f35c641fd3480d1cc5abcf767a6285dcaae5a6d104b36a6fc73e8a19af6657c9",
+  "analyze.py": "bbf6f27fdea83cce7acb1418ed77706628a2db4b4568b73cd9dac5a35c672d87",
+  "capture.py": "2ac47ce3c365474d5494b81e123d6331912c162b6b4ae9c1aa0aa08238c6ca3d",
+  "environment.json": "deaadd10b81f00de86257fdd5dc3ecc9e9619be82c79bb9bf14a17566ece02d8",
+  "followup.py": "67f1c9be3e168060121131d7def14113b0fc4272b13317a3e637abe6da3a0c7d",
+  "results.json": "a364904ad1a5112fd0943c5180cc7f175d80f9d97559bc7d550ed2c4526cf37b",
+  "summary.json": "94b8d85edaa95d1bacfd41933cea0b5ae180ef144cf8cdd51ada5df7b6eed724"
+}

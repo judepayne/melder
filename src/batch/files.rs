@@ -14,10 +14,39 @@ pub fn run_file_batch(
     verbose: bool,
     limit: Option<usize>,
 ) -> anyhow::Result<()> {
-    if cfg.batch.db_path.is_some() {
-        run_sqlite(cfg, dry_run, verbose, limit)
+    run_file_batch_at(cfg, dry_run, verbose, limit, Path::new("."))
+}
+
+/// Run file and command bindings relative to the configuration directory.
+pub fn run_file_batch_at(
+    cfg: crate::config::Config,
+    dry_run: bool,
+    verbose: bool,
+    limit: Option<usize>,
+    cwd: &Path,
+) -> anyhow::Result<()> {
+    let cwd = if cwd.is_absolute() {
+        cwd.to_owned()
     } else {
-        run_memory(cfg, dry_run, verbose, limit)
+        std::env::current_dir()?.join(cwd)
+    };
+    let cwd = cwd.as_path();
+    // Only child processes use the config directory. Legacy file bindings retain their paths.
+    let run_id = format!(
+        "{}-{}",
+        std::process::id(),
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)?
+            .as_nanos()
+    );
+    if dry_run && (cfg.datasets.a.source.is_some() || cfg.datasets.b.source.is_some()) {
+        eprintln!("Dry run: command sources will not be opened; record counts unavailable");
+        return Ok(());
+    }
+    if cfg.batch.db_path.is_some() {
+        run_sqlite(cfg, dry_run, verbose, limit, cwd, &run_id)
+    } else {
+        run_memory(cfg, dry_run, verbose, limit, cwd, &run_id)
     }
 }
 
@@ -27,6 +56,8 @@ fn run_memory(
     dry_run: bool,
     verbose: bool,
     limit: Option<usize>,
+    cwd: &Path,
+    run_id: &str,
 ) -> anyhow::Result<()> {
     // Load state: A records + A combined index + encoder pool
     let opts = crate::state::LoadOptions {
@@ -34,7 +65,7 @@ fn run_memory(
         batch_mode: true,
     };
 
-    let state = match crate::state::state::load_state(cfg, &opts) {
+    let state = match crate::state::state::load_state_at(cfg, &opts, cwd, run_id) {
         Ok(s) => s,
         Err(e) => {
             anyhow::bail!("Failed to load state: {}", e);
@@ -87,8 +118,13 @@ fn run_memory(
 
     // Load B records and insert into store + build B embedding index
     let b_start = std::time::Instant::now();
-    let b_ids =
-        crate::state::state::ingest_batch_file(state.store.as_ref(), &state.config, Side::B)?;
+    let b_ids = crate::state::state::ingest_batch_at(
+        state.store.as_ref(),
+        &state.config,
+        Side::B,
+        cwd,
+        run_id,
+    )?;
     eprintln!(
         "Loaded {} B records in {:.1}s",
         b_ids.len(),
@@ -102,7 +138,7 @@ fn run_memory(
         &state.config,
         false,
         state.encoder_pool.as_ref(),
-        Some(Path::new(&state.config.datasets.b.path)),
+        crate::state::state::batch_input_fingerprint(&state.config, Side::B),
     )?;
 
     // Open match log for batch event-sourcing.
@@ -225,7 +261,7 @@ fn run_memory(
 
     // The engine has completed publication; project decisions from final membership.
     let manifest = crate::output::OutputManifest::from_config(&state.config);
-    let report = match crate::output::build::build_batch_run_outputs(
+    let report = match crate::output::build::build_batch_run_outputs_with_sinks(
         state.store.as_ref(),
         &crossmap,
         &result,
@@ -236,6 +272,7 @@ fn run_memory(
         sl_path.as_deref(),
         None,
         crate::output::build::LegacyOutputPolicy::Replay,
+        command_sinks(&state.config, cwd, run_id)?,
     ) {
         Ok(r) => r,
         Err(e) => {
@@ -264,6 +301,8 @@ fn run_sqlite(
     dry_run: bool,
     verbose: bool,
     limit: Option<usize>,
+    cwd: &Path,
+    run_id: &str,
 ) -> anyhow::Result<()> {
     let Some(db_path_str) = cfg.batch.db_path.as_ref().cloned() else {
         anyhow::bail!("SQLite batch mode requires batch.db_path in config");
@@ -316,47 +355,47 @@ fn run_sqlite(
         }
     };
 
-    // Stream + bulk-load A records (only one chunk in memory at a time)
-    let a_path = cfg.datasets.a.path.clone();
-    let a_id_field = cfg.datasets.a.id_field.clone();
-    let a_required = cfg.required_fields_a.clone();
-    let a_format = cfg.datasets.a.format.clone();
-    let a_count = match sqlite_store.try_bulk_load(Side::A, |cb| {
-        crate::data::try_stream_dataset(
-            Path::new(&a_path),
-            &a_id_field,
-            &a_required,
-            a_format.as_deref(),
-            10_000,
-            cb,
-        )
-    }) {
-        Ok(n) => n,
-        Err(e) => {
-            anyhow::bail!("Failed to load A dataset: {}", e);
+    let ingest = |side| -> anyhow::Result<usize> {
+        let (dataset, fields) = if side == Side::A {
+            (&cfg.datasets.a, &cfg.required_fields_a)
+        } else {
+            (&cfg.datasets.b, &cfg.required_fields_b)
+        };
+        if let Some(_source) = &dataset.source {
+            #[cfg(feature = "connector-ipc")]
+            {
+                let mut source = crate::batch::connector::CommandSource::new(
+                    _source.command.clone(),
+                    cwd.to_owned(),
+                    side,
+                    run_id.to_owned(),
+                );
+                return Ok(sqlite_store.try_bulk_load_unique(side, |insert| {
+                    crate::batch::io::ingest_source_chunks(
+                        &mut source,
+                        side,
+                        &dataset.id_field,
+                        |rows| insert(rows).map_err(|e| e.to_string()),
+                    )
+                    .map_err(|e| crate::error::DataError::Parse(e.to_string()))
+                })?);
+            }
+            #[cfg(not(feature = "connector-ipc"))]
+            anyhow::bail!("command connectors feature is disabled");
         }
+        Ok(sqlite_store.try_bulk_load(side, |cb| {
+            crate::data::try_stream_dataset(
+                Path::new(&dataset.path),
+                &dataset.id_field,
+                fields,
+                dataset.format.as_deref(),
+                10_000,
+                cb,
+            )
+        })?)
     };
-
-    // Stream + bulk-load B records
-    let b_path = cfg.datasets.b.path.clone();
-    let b_id_field = cfg.datasets.b.id_field.clone();
-    let b_required = cfg.required_fields_b.clone();
-    let b_format = cfg.datasets.b.format.clone();
-    let b_count = match sqlite_store.try_bulk_load(Side::B, |cb| {
-        crate::data::try_stream_dataset(
-            Path::new(&b_path),
-            &b_id_field,
-            &b_required,
-            b_format.as_deref(),
-            10_000,
-            cb,
-        )
-    }) {
-        Ok(n) => n,
-        Err(e) => {
-            anyhow::bail!("Failed to load B dataset: {}", e);
-        }
-    };
+    let a_count = ingest(Side::A)?;
+    let b_count = ingest(Side::B)?;
 
     // Load crossmap
     let crossmap_path = cfg.cross_map.path.as_deref().unwrap_or("crossmap.csv");
@@ -459,7 +498,7 @@ fn run_sqlite(
     let out_db_path = cfg.output.db_path.as_deref().map(Path::new);
 
     let manifest = crate::output::OutputManifest::from_config(&cfg);
-    let direct_report = crate::output::build::build_batch_run_outputs(
+    let direct_report = crate::output::build::build_batch_run_outputs_with_sinks(
         store.as_ref(),
         &sqlite_crossmap,
         &result,
@@ -470,6 +509,7 @@ fn run_sqlite(
         sl_path.as_deref(),
         result.stats.assignment.is_none().then_some(&cfg),
         crate::output::build::LegacyOutputPolicy::Scratch,
+        command_sinks(&cfg, cwd, run_id)?,
     )
     .map_err(|e| anyhow::anyhow!(e.to_string()))?;
     let save_cm = crate::crossmap::MemoryCrossMap::new();
@@ -732,5 +772,66 @@ struct ScratchDatabase(String);
 impl Drop for ScratchDatabase {
     fn drop(&mut self) {
         cleanup_sqlite(&self.0);
+    }
+}
+
+fn command_sinks(
+    cfg: &crate::config::Config,
+    cwd: &Path,
+    run_id: &str,
+) -> anyhow::Result<Vec<Box<dyn crate::batch::io::BatchSink>>> {
+    #[allow(unused_mut)]
+    let mut sinks: Vec<Box<dyn crate::batch::io::BatchSink>> = Vec::new();
+    for (index, sink) in cfg.output.sinks.iter().enumerate() {
+        #[cfg(feature = "connector-ipc")]
+        sinks.push(Box::new(
+            crate::batch::connector::CommandSink::new(
+                sink.command.clone(),
+                cwd.to_owned(),
+                sink.dataset.into(),
+                run_id.to_owned(),
+            )
+            .at_index(index),
+        ));
+        #[cfg(not(feature = "connector-ipc"))]
+        {
+            let _ = (index, sink, cwd, run_id);
+            anyhow::bail!("command connectors feature is disabled");
+        }
+    }
+    Ok(sinks)
+}
+
+#[cfg(test)]
+mod connector_runner_tests {
+    use super::*;
+
+    #[test]
+    fn dry_run_never_launches_commands_or_creates_scratch() -> anyhow::Result<()> {
+        let dir = tempfile::tempdir()?;
+        let yaml = r#"
+job: { name: dry }
+thresholds: { auto_match: 0.9, review_floor: 0.5 }
+datasets:
+  a: { source: { command: [definitely-not-an-executable] }, id_field: id }
+  b: { source: { command: [definitely-not-an-executable] }, id_field: id }
+output:
+  sinks:
+    - { dataset: relationships, command: [definitely-not-an-executable] }
+blocking: { enabled: false }
+match_fields:
+  - { field_a: name, field_b: name, method: fuzzy, weight: 1.0 }
+"#;
+        for scratch in [None, Some("scratch.db".to_owned())] {
+            let mut cfg: crate::config::Config = serde_yaml::from_str(yaml)?;
+            cfg.batch.db_path = scratch;
+            run_file_batch_at(cfg, true, false, None, dir.path())?;
+        }
+        assert_eq!(
+            std::fs::read_dir(dir.path())?.count(),
+            0,
+            "dry run must not launch commands or create scratch/output files"
+        );
+        Ok(())
     }
 }

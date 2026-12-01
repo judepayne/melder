@@ -153,6 +153,16 @@ impl std::fmt::Debug for MatchState {
 
 /// Load the full match state: datasets, caches, encoder pool.
 pub fn load_state(config: Config, opts: &LoadOptions) -> Result<MatchState, MelderError> {
+    load_state_at(config, opts, Path::new("."), "legacy")
+}
+
+/// Load state with connector working directory and shared run identity.
+pub fn load_state_at(
+    config: Config,
+    opts: &LoadOptions,
+    cwd: &Path,
+    run_id: &str,
+) -> Result<MatchState, MelderError> {
     let start = Instant::now();
 
     // 1. Create encoder (local or remote — branch on config). Batch mode
@@ -166,7 +176,7 @@ pub fn load_state(config: Config, opts: &LoadOptions) -> Result<MatchState, Meld
 
     if opts.batch_mode {
         let store = Arc::new(MemoryStore::new(&config.blocking));
-        let ids_a = ingest_batch_file(store.as_ref(), &config, Side::A)?;
+        let ids_a = ingest_batch_at(store.as_ref(), &config, Side::A, cwd, run_id)?;
         let combined_index_a = vectordb::build_or_load_store_index(
             &config.vector_backend,
             Some(&config.embeddings.a_cache_dir),
@@ -175,10 +185,10 @@ pub fn load_state(config: Config, opts: &LoadOptions) -> Result<MatchState, Meld
             &config,
             true,
             encoder_pool.as_ref(),
-            Some(Path::new(&config.datasets.a.path)),
+            batch_input_fingerprint(&config, Side::A),
         )?;
         let (ids_b, combined_index_b) = if opts.load_b {
-            let ids = ingest_batch_file(store.as_ref(), &config, Side::B)?;
+            let ids = ingest_batch_at(store.as_ref(), &config, Side::B, cwd, run_id)?;
             let index = vectordb::build_or_load_store_index(
                 &config.vector_backend,
                 config.embeddings.b_cache_dir.as_deref(),
@@ -187,7 +197,7 @@ pub fn load_state(config: Config, opts: &LoadOptions) -> Result<MatchState, Meld
                 &config,
                 false,
                 encoder_pool.as_ref(),
-                Some(Path::new(&config.datasets.b.path)),
+                batch_input_fingerprint(&config, Side::B),
             )?;
             (Some(ids), index)
         } else {
@@ -229,7 +239,7 @@ pub fn load_state(config: Config, opts: &LoadOptions) -> Result<MatchState, Meld
         true,
         encoder_pool.as_ref(),
         false,
-        Some(Path::new(&config.datasets.a.path)),
+        batch_input_fingerprint(&config, Side::A),
     )?;
 
     // 4. Optionally load dataset B
@@ -258,7 +268,7 @@ pub fn load_state(config: Config, opts: &LoadOptions) -> Result<MatchState, Meld
             false,
             encoder_pool.as_ref(),
             false,
-            Some(Path::new(&config.datasets.b.path)),
+            batch_input_fingerprint(&config, Side::B),
         )?;
 
         (Some(recs), Some(ids), idx)
@@ -294,6 +304,72 @@ pub fn load_state(config: Config, opts: &LoadOptions) -> Result<MatchState, Meld
         combined_index_b,
         encoder_pool,
     })
+}
+
+/// File fingerprints are trusted only for file-backed sources.
+pub(crate) fn batch_input_fingerprint(config: &Config, side: Side) -> Option<&Path> {
+    let dataset = if side == Side::A {
+        &config.datasets.a
+    } else {
+        &config.datasets.b
+    };
+    if dataset.source.is_some() {
+        None
+    } else {
+        Some(Path::new(&dataset.path))
+    }
+}
+
+/// Ingest the configured source directly into the authoritative store.
+pub(crate) fn ingest_batch_at(
+    store: &dyn RecordStore,
+    config: &Config,
+    side: Side,
+    cwd: &Path,
+    run_id: &str,
+) -> Result<Vec<String>, MelderError> {
+    let dataset = if side == Side::A {
+        &config.datasets.a
+    } else {
+        &config.datasets.b
+    };
+    if let Some(source) = &dataset.source {
+        #[cfg(feature = "connector-ipc")]
+        {
+            let mut source = crate::batch::connector::CommandSource::new(
+                source.command.clone(),
+                cwd.to_owned(),
+                side,
+                run_id.to_owned(),
+            );
+            crate::batch::io::ingest_source(&mut source, side, &dataset.id_field, |id, record| {
+                if store
+                    .insert(side, &id, &record)
+                    .map_err(|e| e.to_string())?
+                    .is_some()
+                {
+                    return Err(format!("duplicate record ID: {id}"));
+                }
+                store
+                    .blocking_insert(side, &id, &record)
+                    .map_err(|e| e.to_string())
+            })
+            .map_err(|e| MelderError::Other(anyhow::anyhow!(e)))?;
+            let mut ids = store
+                .ids(side)
+                .map_err(|e| MelderError::Other(anyhow::anyhow!(e)))?;
+            ids.sort();
+            return Ok(ids);
+        }
+        #[cfg(not(feature = "connector-ipc"))]
+        {
+            let _ = (source, cwd, run_id);
+            return Err(MelderError::Other(anyhow::anyhow!(
+                "command connectors feature is disabled"
+            )));
+        }
+    }
+    ingest_batch_file(store, config, side)
 }
 
 /// Stream a file into the existing store, retaining only its sorted ID index.
@@ -382,6 +458,95 @@ match_fields:
                 ))
             ),
             "memory file ingestion must reject duplicate IDs"
+        );
+        Ok(())
+    }
+}
+
+#[cfg(all(test, feature = "connector-ipc", unix))]
+mod command_ingestion_tests {
+    use super::*;
+    use arrow_array::{RecordBatch, StringArray};
+    use arrow_ipc::writer::StreamWriter;
+    use arrow_schema::{DataType, Field, Schema};
+
+    #[test]
+    fn file_and_command_share_authoritative_store() -> anyhow::Result<()> {
+        let dir = tempfile::tempdir()?;
+        let file = dir.path().join("a.csv");
+        std::fs::write(&file, "id,name\na,Acme\n")?;
+        let schema = Arc::new(Schema::new(vec![
+            Field::new("id", DataType::Utf8, false),
+            Field::new("name", DataType::Utf8, false),
+        ]));
+        let batch = RecordBatch::try_new(
+            schema.clone(),
+            vec![
+                Arc::new(StringArray::from(vec!["b"])),
+                Arc::new(StringArray::from(vec!["Acme"])),
+            ],
+        )?;
+        let mut bytes = Vec::new();
+        {
+            let mut writer = StreamWriter::try_new(&mut bytes, &schema)?;
+            writer.write(&batch)?;
+            writer.finish()?;
+        }
+        std::fs::write(dir.path().join("source.arrow"), bytes)?;
+        let mut config: Config = serde_yaml::from_str(
+            r#"
+job: { name: mixed }
+thresholds: { auto_match: 0.9, review_floor: 0.5 }
+datasets:
+  a: { path: unused, id_field: id }
+  b: { source: { command: [/bin/cat, source.arrow] }, id_field: id }
+blocking: { enabled: false }
+match_fields:
+  - { field_a: name, field_b: name, method: fuzzy, weight: 1.0 }
+"#,
+        )?;
+        config.datasets.a.path = file.to_string_lossy().into_owned();
+        let store = MemoryStore::new(&config.blocking);
+        assert_eq!(
+            ingest_batch_at(&store, &config, Side::A, dir.path(), "mixed")?,
+            vec!["a"]
+        );
+        assert_eq!(
+            ingest_batch_at(&store, &config, Side::B, dir.path(), "mixed")?,
+            vec!["b"]
+        );
+        config.required_fields_a = vec!["name".into()];
+        config.required_fields_b = vec!["name".into()];
+        let (sqlite, _, _writer) = crate::store::sqlite::open_sqlite(
+            &dir.path().join("scratch.db"),
+            &config.blocking,
+            None,
+            &config.required_fields_a,
+            &config.required_fields_b,
+        )?;
+        assert_eq!(
+            ingest_batch_at(&sqlite, &config, Side::A, dir.path(), "mixed")?,
+            vec!["a"]
+        );
+        assert_eq!(
+            ingest_batch_at(&sqlite, &config, Side::B, dir.path(), "mixed")?,
+            vec!["b"]
+        );
+        assert_eq!(
+            sqlite
+                .get(Side::B, "b")?
+                .and_then(|r| r.get("name").cloned()),
+            Some("Acme".into())
+        );
+        assert!(
+            batch_input_fingerprint(&config, Side::B).is_none(),
+            "command output cannot trust a file fingerprint"
+        );
+        assert_eq!(
+            store
+                .get(Side::B, "b")?
+                .and_then(|r| r.get("name").cloned()),
+            Some("Acme".into())
         );
         Ok(())
     }
