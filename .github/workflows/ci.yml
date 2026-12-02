@@ -11,8 +11,22 @@ env:
   RUST_BACKTRACE: 1
   ORT_NUM_THREADS: 1
 
+  HF_HOME: ${{ github.workspace }}/.ci-encoder-model
+
 jobs:
+  encoder-model:
+    name: Prepare verified encoder model
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/cache@v5
+        with:
+          path: ${{ env.HF_HOME }}
+          key: encoder-model-${{ hashFiles('scripts/ci/prepare_encoder_model.sh') }}
+      - run: bash scripts/ci/prepare_encoder_model.sh
+
   connector-features:
+    needs: encoder-model
     name: Connector feature isolation (${{ matrix.features }})
     runs-on: ubuntu-latest
     strategy:
@@ -26,6 +40,13 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - &restore-model
+        name: Restore verified encoder model
+        uses: actions/cache/restore@v5
+        with:
+          path: ${{ env.HF_HOME }}
+          key: encoder-model-${{ hashFiles('scripts/ci/prepare_encoder_model.sh') }}
+          fail-on-cache-miss: true
       - name: Test isolated feature combination
         shell: bash
         run: |
@@ -58,6 +79,7 @@ jobs:
         run: python scripts/ci/package_smoke.py
 
   test:
+    needs: encoder-model
     name: Test
     runs-on: ubuntu-latest
     steps:
@@ -69,11 +91,7 @@ jobs:
         with:
           cache-on-failure: true
 
-      # Cache the ONNX model download so encoding tests don't hit the network
-      - uses: actions/cache@v5
-        with:
-          path: ~/.cache/huggingface
-          key: fastembed-model-${{ runner.os }}
+      - *restore-model
 
       # gpu-encode excluded: requires platform-specific ORT dylib not on CI.
       - name: cargo test
@@ -135,10 +153,7 @@ jobs:
           cache-on-failure: true
           shared-key: perf-build
 
-      - uses: actions/cache@v5
-        with:
-          path: ~/.cache/huggingface
-          key: fastembed-model-${{ runner.os }}
+      - *restore-model
 
       - name: Install Python dependencies for data generation
         run: pip install faker pandas pyarrow
@@ -281,10 +296,7 @@ jobs:
           cache-on-failure: true
           shared-key: perf-build
 
-      - uses: actions/cache@v5
-        with:
-          path: ~/.cache/huggingface
-          key: fastembed-model-${{ runner.os }}
+      - *restore-model
 
       - name: Install Python dependencies
         run: pip install faker pandas pyarrow
